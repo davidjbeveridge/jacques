@@ -1,0 +1,35 @@
+schemaVersion: 1
+kind: uis-penpot-export-bundle
+x-fixture: true
+source:
+  file: ../../sources/penpot-export.json
+  application: penpot
+  digest: sha256:7ef08ba64f1ead0cea112c1f17ed1e8335647eae4d079ad03347565a8e1e59f3
+  projectId: project.redacted
+  x-provider-reference: do-not-serialize
+assets:
+  - id: brand.logo.primary
+    sourceName: Primary Logo
+    semanticRole: brand-mark
+    x-provider-node: do-not-serialize
+    exports:
+      - format: svg
+        path: ../../exports/svg/logo-primary.svg
+        digest: sha256:5c83416f4c196d525729a9d6442f523ab715ddec01a549df02d1b7b557b5717a
+        viewBox: "0 0 24 24"
+        accessibility:
+          title: Brand logo
+          description: Primary brand mark
+        provenance:
+          pageId: page.redacted
+          nodeId: node.redacted
+          x-provider-export: do-not-serialize
+      - format: png
+        path: ../../exports/png/logo-primary.png
+        digest: sha256:4fad9e133dc132a1dec99cdfae2c29c58efe418afcdf9e792d93906750b6d3f1
+        dimensions:
+          width: 1586
+          height: 992
+      - format: pdf
+        path: ../../exports/pdf/logo-primary.pdf
+        digest: sha256:abcc008227d4360afbd0b746dc362f25695893ace05dd9f6627a396d1fa2bf2f

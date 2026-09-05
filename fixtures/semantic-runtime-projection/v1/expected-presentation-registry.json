@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.1",
+  "kind": "uis-presentation-registry",
+  "id": "semantic-runtime-projection",
+  "version": "0.1.0",
+  "defaultMode": "light",
+  "modes": [
+    {
+      "id": "light"
+    },
+    {
+      "id": "dark",
+      "extends": "light"
+    }
+  ],
+  "capabilityProfiles": [
+    {
+      "id": "react-web"
+    },
+    {
+      "id": "vue-web"
+    },
+    {
+      "id": "solid-web"
+    },
+    {
+      "id": "svelte-web"
+    },
+    {
+      "id": "react-native"
+    },
+    {
+      "id": "swiftui-ios"
+    },
+    {
+      "id": "compose-android"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "react-web"
+    },
+    {
+      "id": "vue-web"
+    },
+    {
+      "id": "solid-web"
+    },
+    {
+      "id": "svelte-web"
+    },
+    {
+      "id": "react-native"
+    },
+    {
+      "id": "swiftui-ios"
+    },
+    {
+      "id": "compose-android"
+    }
+  ],
+  "variables": [
+    {
+      "id": "color.canvas",
+      "type": "color",
+      "kind": "color",
+      "ownership": "brand-derived",
+      "derivesFrom": "brand.color.canvas",
+      "resolution": {
+        "base": {
+          "kind": "brand-color",
+          "id": "brand-blue"
+        },
+        "modeOverrides": {
+          "dark": {
+            "kind": "brand-color",
+            "id": "neutral-ink"
+          }
+        },
+        "profileOverrides": {}
+      },
+      "allowedScopes": [],
+      "constraints": []
+    },
+    {
+      "id": "color.content",
+      "type": "color",
+      "kind": "color",
+      "ownership": "application-owned",
+      "resolution": {
+        "base": {
+          "kind": "literal",
+          "value": "#ffffff"
+        },
+        "modeOverrides": {
+          "dark": {
+            "kind": "literal",
+            "value": "#f7fafc"
+          }
+        },
+        "profileOverrides": {}
+      },
+      "allowedScopes": [],
+      "constraints": []
+    },
+    {
+      "id": "typography.ui-family",
+      "type": "font-family",
+      "kind": "font-family",
+      "ownership": "brand-derived",
+      "derivesFrom": "brand.typography.ui",
+      "resolution": {
+        "base": {
+          "kind": "brand-font-family",
+          "id": "ui"
+        },
+        "modeOverrides": {},
+        "profileOverrides": {}
+      },
+      "allowedScopes": [],
+      "constraints": []
+    },
+    {
+      "id": "layout.page-gutter",
+      "type": "dimension",
+      "kind": "length",
+      "ownership": "application-owned",
+      "resolution": {
+        "base": {
+          "kind": "literal",
+          "value": "24px"
+        },
+        "modeOverrides": {},
+        "profileOverrides": {
+          "compose-android": {
+            "kind": "literal",
+            "value": "19px"
+          },
+          "react-native": {
+            "kind": "literal",
+            "value": "16px"
+          },
+          "react-web": {
+            "kind": "literal",
+            "value": "24px"
+          },
+          "solid-web": {
+            "kind": "literal",
+            "value": "20px"
+          },
+          "svelte-web": {
+            "kind": "literal",
+            "value": "18px"
+          },
+          "swiftui-ios": {
+            "kind": "literal",
+            "value": "17px"
+          },
+          "vue-web": {
+            "kind": "literal",
+            "value": "22px"
+          }
+        }
+      },
+      "allowedScopes": [],
+      "constraints": [
+        {
+          "kind": "unit",
+          "value": "px"
+        }
+      ]
+    },
+    {
+      "id": "motion.feedback-duration",
+      "type": "duration",
+      "kind": "duration",
+      "ownership": "application-owned",
+      "resolution": {
+        "base": {
+          "kind": "literal",
+          "value": "160ms"
+        },
+        "modeOverrides": {
+          "dark": {
+            "kind": "literal",
+            "value": "200ms"
+          }
+        },
+        "profileOverrides": {
+          "compose-android": {
+            "kind": "literal",
+            "value": "210ms"
+          },
+          "react-native": {
+            "kind": "literal",
+            "value": "180ms"
+          },
+          "swiftui-ios": {
+            "kind": "literal",
+            "value": "220ms"
+          }
+        }
+      },
+      "allowedScopes": [],
+      "constraints": [
+        {
+          "kind": "unit",
+          "value": "ms"
+        }
+      ]
+    }
+  ],
+  "approvedBrandOverrides": []
+}

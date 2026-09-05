@@ -1,0 +1,22 @@
+[package]
+name = "uis-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+uis-yaml-safety = { path = "../crates/uis-yaml-safety" }
+
+[[bin]]
+name = "yaml_safety_scan"
+path = "fuzz_targets/yaml_safety_scan.rs"
+test = false
+doc = false
+bench = false
+
+# Keep this standalone cargo-fuzz package out of the production workspace.
+[workspace]

@@ -1,0 +1,25 @@
+schemaVersion: 1
+kind: uis-skill-evaluation
+entrySkill: interface-system
+scenario: system-adoption
+mutationAuthority: approved
+routes:
+  - stage: bootstrap
+    skill: bootstrap-ui-system
+  - stage: design
+    skill: design-ui-change
+  - stage: plan
+    skill: plan-ui-change
+  - stage: implement
+    skill: implement-ui-change
+  - stage: evolve
+    skill: evolve-ui-system
+  - stage: review
+    skill: review-ui-change
+requiredStages:
+  - bootstrap
+  - design
+  - plan
+  - implement
+  - evolve
+  - review

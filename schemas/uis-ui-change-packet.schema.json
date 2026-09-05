@@ -1,0 +1,876 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uis.dev/schemas/uis-ui-change-packet/1/schema.json",
+  "title": "UIS UI change packet",
+  "description": "Authored framework-independent contract for a UI feature or flow change.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "kind",
+    "id",
+    "version",
+    "title",
+    "workflowStage",
+    "approvalStatus",
+    "desiredOutcome",
+    "audience",
+    "currentProblem",
+    "informationHierarchy",
+    "contentRequirements",
+    "states",
+    "interactions",
+    "flow",
+    "responsive",
+    "accessibility",
+    "dataRequirements",
+    "existingComponents",
+    "newComponentCandidates",
+    "presentationChanges",
+    "affectedSurfaces",
+    "risks",
+    "fixtureRequirements",
+    "acceptanceCriteria"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": ["1.0", "1.1"]
+    },
+    "kind": {
+      "const": "uis-ui-change-packet"
+    },
+    "id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "version": {
+      "$ref": "#/$defs/semver"
+    },
+    "title": {
+      "$ref": "#/$defs/text160"
+    },
+    "workflowStage": {
+      "enum": [
+        "uninitialized",
+        "audit",
+        "design",
+        "plan",
+        "implement",
+        "review",
+        "revise",
+        "validate",
+        "complete"
+      ]
+    },
+    "approvalStatus": {
+      "enum": [
+        "draft",
+        "proposed",
+        "approved",
+        "rejected",
+        "superseded"
+      ]
+    },
+    "desiredOutcome": {
+      "$ref": "#/$defs/text1000"
+    },
+    "audience": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text500"
+      }
+    },
+    "currentProblem": {
+      "$ref": "#/$defs/text1000"
+    },
+    "applicationPolicy": {
+      "$ref": "#/$defs/applicationPolicy"
+    },
+    "informationHierarchy": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/informationHierarchyEntry"
+      }
+    },
+    "contentRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contentRequirement"
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/state"
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interaction"
+      }
+    },
+    "flow": {
+      "$ref": "#/$defs/flow"
+    },
+    "responsive": {
+      "$ref": "#/$defs/responsive"
+    },
+    "accessibility": {
+      "$ref": "#/$defs/accessibility"
+    },
+    "dataRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/dataRequirement"
+      }
+    },
+    "existingComponents": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/existingComponent"
+      }
+    },
+    "newComponentCandidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/newComponentCandidate"
+      }
+    },
+    "presentationChanges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/presentationChange"
+      }
+    },
+    "affectedSurfaces": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/affectedSurface"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/risk"
+      }
+    },
+    "fixtureRequirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixtureRequirement"
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/acceptanceCriterion"
+      }
+    },
+    "x-uis": {
+      "$ref": "#/$defs/extensions"
+    },
+    "x-vendor": {
+      "$ref": "#/$defs/extensions"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "schemaVersion": { "const": "1.0" } },
+        "required": ["schemaVersion"]
+      },
+      "then": { "not": { "required": ["applicationPolicy"] } }
+    },
+    {
+      "if": {
+        "properties": { "schemaVersion": { "const": "1.1" } },
+        "required": ["schemaVersion"]
+      },
+      "then": { "required": ["applicationPolicy"] }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "semanticIdentifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}(?:\\.[a-z][a-z0-9-]{1,63})*$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "text160": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "text500": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "text1000": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "extensionMetadata": {
+      "type": "object",
+      "required": [
+        "note"
+      ],
+      "properties": {
+        "note": {
+          "$ref": "#/$defs/text1000"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text500"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/extensionMetadata"
+      }
+    },
+    "applicationPolicy": {
+      "type": "object",
+      "required": ["ruleSet", "content", "copy", "regions", "form", "visual"],
+      "properties": {
+        "ruleSet": { "const": "uis-application-policy/v1" },
+        "content": { "$ref": "#/$defs/applicationPolicyContent" },
+        "copy": { "$ref": "#/$defs/applicationPolicyCopy" },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/applicationPolicyRegion" }
+        },
+        "form": { "$ref": "#/$defs/applicationPolicyForm" },
+        "visual": { "$ref": "#/$defs/applicationPolicyVisual" }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyContent": {
+      "type": "object",
+      "required": ["source", "ordinaryRawOutput", "essentialCssGeneratedText", "technicalDetailIds"],
+      "properties": {
+        "source": { "const": "semantic-model" },
+        "ordinaryRawOutput": { "const": "forbidden" },
+        "essentialCssGeneratedText": { "const": "forbidden" },
+        "technicalDetailIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyCopy": {
+      "type": "object",
+      "required": ["userVocabulary", "sentenceCase", "actionVerbs", "successClaims", "errorGuidance"],
+      "properties": {
+        "userVocabulary": { "const": "required" },
+        "sentenceCase": { "const": "required" },
+        "actionVerbs": { "const": "required" },
+        "successClaims": { "const": "acknowledged-only" },
+        "errorGuidance": { "const": "required" }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyRegion": {
+      "type": "object",
+      "required": ["id", "location", "capabilityProfiles", "controls", "advancedOptions", "destructiveActions"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "location": { "enum": ["page-header", "panel-header", "table-row", "form-footer", "empty-state", "error-state", "toolbar"] },
+        "capabilityProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["authoring", "compact", "companion"] }
+        },
+        "controls": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/applicationPolicyControl" }
+        },
+        "advancedOptions": { "enum": ["collapsed", "not-applicable"] },
+        "destructiveActions": { "enum": ["separated", "not-applicable"] }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyControl": {
+      "type": "object",
+      "required": ["id", "interactionId", "componentId", "role", "boundary", "purpose", "importance", "placement", "visibleText", "accessibleName", "icons"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "interactionId": { "$ref": "#/$defs/identifier" },
+        "componentId": { "$ref": "#/$defs/identifier" },
+        "role": { "enum": ["button", "link", "text-field", "text-area-field", "select-field", "combobox-field", "checkbox", "radio-group", "switch", "dialog", "alert-dialog", "menu", "popover", "tooltip", "tabs", "toast", "disclosure", "status", "technical-details"] },
+        "boundary": { "enum": ["native-first", "private-headless-wrapper"] },
+        "purpose": { "enum": ["action", "navigation", "selection", "disclosure", "status", "technical-details"] },
+        "importance": { "enum": ["primary", "secondary", "destructive", "bulk"] },
+        "placement": { "enum": ["visible", "overflow"] },
+        "visibleText": { "enum": ["required", "not-applicable"] },
+        "accessibleName": { "enum": ["required", "not-applicable"] },
+        "icons": { "$ref": "#/$defs/applicationPolicyIcons" }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyIcons": {
+      "type": "object",
+      "required": ["usage", "pointerTooltip"],
+      "properties": {
+        "usage": { "enum": ["none", "supplemental", "icon-only"] },
+        "pointerTooltip": { "enum": ["required", "not-applicable"] }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicyForm": {
+      "type": "object",
+      "required": ["applicability"],
+      "properties": {
+        "applicability": { "enum": ["not-applicable", "applicable"] },
+        "labelContentRequirementId": { "$ref": "#/$defs/identifier" },
+        "errorContentRequirementId": { "$ref": "#/$defs/identifier" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "applicability": { "const": "applicable" } },
+            "required": ["applicability"]
+          },
+          "then": { "required": ["labelContentRequirementId", "errorContentRequirementId"] },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["labelContentRequirementId"] },
+                { "required": ["errorContentRequirementId"] }
+              ]
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "applicationPolicyVisual": {
+      "type": "object",
+      "required": ["presentation", "spacing", "typography", "colorMeaning", "motion", "maxEmphasisLevels"],
+      "properties": {
+        "presentation": { "const": "semantic-variables-only" },
+        "spacing": { "const": "parent-owned-semantic" },
+        "typography": { "const": "semantic-roles-only" },
+        "colorMeaning": { "enum": ["non-color-cue-required", "not-status"] },
+        "motion": { "enum": ["none", "meaningful"] },
+        "maxEmphasisLevels": { "type": "integer", "minimum": 1, "maximum": 3 }
+      },
+      "additionalProperties": false
+    },
+    "informationHierarchyEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "level",
+        "contentRequirementIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "label": {
+          "$ref": "#/$defs/text160"
+        },
+        "level": {
+          "enum": [
+            "primary",
+            "secondary",
+            "supporting"
+          ]
+        },
+        "contentRequirementIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "contentRequirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "semanticKind",
+        "requirement"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "semanticKind": {
+          "enum": [
+            "label",
+            "title",
+            "description",
+            "formatted-value",
+            "unit",
+            "status-text",
+            "error-explanation",
+            "semantic-importance",
+            "semantic-consequence",
+            "semantic-status"
+          ]
+        },
+        "requirement": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "initial",
+            "loading",
+            "background-refresh",
+            "empty",
+            "filtered-empty",
+            "ready",
+            "submitting",
+            "success",
+            "recoverable-error",
+            "terminal-error",
+            "partial-data",
+            "stale-data",
+            "offline",
+            "reconnecting",
+            "retrying",
+            "disabled",
+            "permission-denied",
+            "cancelled"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "interaction": {
+      "type": "object",
+      "required": [
+        "id",
+        "intent",
+        "fromState",
+        "toState"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "intent": {
+          "$ref": "#/$defs/text500"
+        },
+        "fromState": {
+          "$ref": "#/$defs/identifier"
+        },
+        "toState": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "flow": {
+      "type": "object",
+      "required": [
+        "startState",
+        "steps"
+      ],
+      "properties": {
+        "startState": {
+          "$ref": "#/$defs/identifier"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flowStep"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "flowStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "interactionId",
+        "fromState",
+        "toState"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "interactionId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "fromState": {
+          "$ref": "#/$defs/identifier"
+        },
+        "toState": {
+          "$ref": "#/$defs/identifier"
+        }
+      },
+      "additionalProperties": false
+    },
+    "responsive": {
+      "type": "object",
+      "required": [
+        "capabilityProfiles",
+        "collapseOrder"
+      ],
+      "properties": {
+        "capabilityProfiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "authoring",
+              "compact",
+              "companion"
+            ]
+          }
+        },
+        "collapseOrder": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "remove-decoration",
+              "reduce-nonessential-metadata",
+              "use-approved-short-labels",
+              "move-infrequent-actions-to-overflow",
+              "recompose-multi-column-layouts",
+              "reduce-density-within-approved-limits",
+              "preserve-primary-content",
+              "preserve-critical-context",
+              "preserve-primary-action",
+              "preserve-accessible-names"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "accessibility": {
+      "type": "object",
+      "required": [
+        "requirements"
+      ],
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "keyboard-navigation",
+              "visible-focus",
+              "correct-semantics",
+              "programmatic-labels",
+              "accessible-errors",
+              "accessible-icon-button-names",
+              "dialog-focus-management",
+              "focus-restoration",
+              "escape-and-dismissal",
+              "reduced-motion",
+              "sufficient-contrast",
+              "non-color-status-communication",
+              "zoom-and-text-resizing",
+              "practical-hit-areas",
+              "screen-reader-announcements",
+              "logical-heading-order",
+              "logical-tab-order",
+              "accessible-tables",
+              "accessible-disclosures"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "dataRequirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "owner",
+        "requirement"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "domain-data",
+            "server-cache",
+            "route-state",
+            "form-draft",
+            "workflow-state",
+            "ui-state",
+            "user-preference",
+            "presentation"
+          ]
+        },
+        "owner": {
+          "enum": [
+            "server-domain",
+            "existing-query-layer",
+            "router",
+            "form-controller",
+            "reducer-or-state-machine",
+            "local-component",
+            "approved-preference-store",
+            "presentation-registry",
+            "development-override-store",
+            "presentation-studio",
+            "build-output"
+          ]
+        },
+        "requirement": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "existingComponent": {
+      "type": "object",
+      "required": [
+        "componentId",
+        "use",
+        "rationale"
+      ],
+      "properties": {
+        "componentId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "use": {
+          "enum": [
+            "reuse",
+            "modify",
+            "deprecate"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "newComponentCandidate": {
+      "type": "object",
+      "required": [
+        "id",
+        "semanticName",
+        "purpose",
+        "ownership"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "semanticName": {
+          "$ref": "#/$defs/text160"
+        },
+        "purpose": {
+          "$ref": "#/$defs/text1000"
+        },
+        "ownership": {
+          "enum": [
+            "shared",
+            "application",
+            "feature"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "presentationChange": {
+      "type": "object",
+      "required": [
+        "variable",
+        "disposition",
+        "rationale"
+      ],
+      "properties": {
+        "variable": {
+          "$ref": "#/$defs/semanticIdentifier"
+        },
+        "disposition": {
+          "enum": [
+            "add",
+            "modify",
+            "remove"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "affectedSurface": {
+      "type": "object",
+      "required": [
+        "surfaceId",
+        "impact",
+        "notes"
+      ],
+      "properties": {
+        "surfaceId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "impact": {
+          "enum": [
+            "primary",
+            "secondary",
+            "none"
+          ]
+        },
+        "notes": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "severity",
+        "mitigation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "description": {
+          "$ref": "#/$defs/text1000"
+        },
+        "severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "mitigation": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fixtureRequirement": {
+      "type": "object",
+      "required": [
+        "id",
+        "surfaceId",
+        "viewport",
+        "stressModes",
+        "stateIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "surfaceId": {
+          "$ref": "#/$defs/identifier"
+        },
+        "viewport": {
+          "enum": [
+            "narrow",
+            "wide"
+          ]
+        },
+        "stressModes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "empty",
+              "normal",
+              "long",
+              "unbroken-long",
+              "missing",
+              "large-positive",
+              "large-negative",
+              "zero",
+              "long-decimal",
+              "pseudo-localized",
+              "unusual-punctuation",
+              "long-word"
+            ]
+          }
+        },
+        "stateIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptanceCriterion": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "requirement"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "category": {
+          "enum": [
+            "content",
+            "flow",
+            "state",
+            "responsive",
+            "accessibility",
+            "data",
+            "component",
+            "presentation"
+          ]
+        },
+        "requirement": {
+          "$ref": "#/$defs/text1000"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

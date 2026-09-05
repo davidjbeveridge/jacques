@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "uis-adapter-conformance-fixture-manifest/v1",
+  "kind": "uis-adapter-conformance-fixture-manifest",
+  "id": "vue-vite",
+  "surface": "vue",
+  "framework": "vite",
+  "hostProfile": "vite",
+  "fixtureRoot": "fixtures/vue-css-modules",
+  "fixtureFiles": [
+    {"path": "fixtures/vue-css-modules/index.html", "sha256": "sha256:bf42e84f550491075d9b4459e889deb1ddf801125c4c5c8b583ef75c24a1eabf"},
+    {"path": "fixtures/vue-css-modules/package-lock.json", "sha256": "sha256:011ae418694424d5ef6c301dad43ec8c29e8e8334431cfc93ba8516648099079"},
+    {"path": "fixtures/vue-css-modules/package.json", "sha256": "sha256:80cf0a3b1146479aa87912ff30d57b1cec09be9f266ad63294f995befe58e8a5"},
+    {"path": "fixtures/vue-css-modules/server.mjs", "sha256": "sha256:b9fb0acf0d603a18ed7a4ebad164bb7f2fe3498b463915ad0037659b54b6ef74"},
+    {"path": "fixtures/vue-css-modules/src/App.vue", "sha256": "sha256:9a62694ed3e279ee48e5a67615821dbd46b58ddb738d1d251a1a4195295055ed"},
+    {"path": "fixtures/vue-css-modules/src/components/AccountSummary.module.css", "sha256": "sha256:08a93a67c4ca2f42a793ab55929fcbe96592311ce5ad3eeb0dd4c3d527f64bd1"},
+    {"path": "fixtures/vue-css-modules/src/components/AccountSummary.vue", "sha256": "sha256:64ac9a9cb7cbd0f7ea044cf8758093823cf6db5d50e97f97753c3db2b70ac29b"},
+    {"path": "fixtures/vue-css-modules/src/components/BehaviorFrame.module.css", "sha256": "sha256:84255bc6f006c953e41ec6b86894cf132445e4cc25dbff362ef04731d393b32c"},
+    {"path": "fixtures/vue-css-modules/src/components/BehaviorFrame.vue", "sha256": "sha256:dab0829727392d76ec04b1e5c34d574bccfb70664508fd3647b31b7abf07c416"},
+    {"path": "fixtures/vue-css-modules/src/entry-client.ts", "sha256": "sha256:10bf6118a71aacdf34ad86acddf3eb060f02e0753177fec7ae6998b392c520e0"},
+    {"path": "fixtures/vue-css-modules/src/entry-server.ts", "sha256": "sha256:84020e0b506db6eaa2343f4f9a10bd2ec3fe8ab153ebf49f5d6e4e4f96906da4"},
+    {"path": "fixtures/vue-css-modules/src/main.ts", "sha256": "sha256:9964e4bd4caf93eb63b001a5ac8d9ffbeffa2ed9cc0948475d1e376ff41bdff8"},
+    {"path": "fixtures/vue-css-modules/src/uis.dev-bridge.ts", "sha256": "sha256:bd39f2e257a348a539e38f514e23af41807300392be015680602ae570cdf32ca"},
+    {"path": "fixtures/vue-css-modules/src/uis.presentation.generated.css", "sha256": "sha256:a7e2219b56e43792d688c3cdafc588eb9b8d8a5cf1eac44c72d88096e8940c98"},
+    {"path": "fixtures/vue-css-modules/ssr.html", "sha256": "sha256:c58bd8e7de0d27d020c62ae5ba4c0f5717ac41a49696c9e451d79e2aaca248fa"},
+    {"path": "fixtures/vue-css-modules/vite.config.ts", "sha256": "sha256:865405b920ba08b5d281ecbc48b1112c429b1761202f0a6013e3b9d11e324486"},
+    {"path": "fixtures/vue-css-modules/vite.ssr-client.config.ts", "sha256": "sha256:91e93a2a2ebac1f0fcd6f08088566933e65c28b74e20084174dc8e052d55c569"}
+  ],
+  "sourceFacts": [
+    {"path": "fixtures/vue-css-modules/package.json", "sha256": "sha256:80cf0a3b1146479aa87912ff30d57b1cec09be9f266ad63294f995befe58e8a5", "syntax": "vite-package"},
+    {"path": "fixtures/vue-css-modules/src/App.vue", "sha256": "sha256:9a62694ed3e279ee48e5a67615821dbd46b58ddb738d1d251a1a4195295055ed", "syntax": "vue-sfc"},
+    {"path": "fixtures/vue-css-modules/src/components/BehaviorFrame.vue", "sha256": "sha256:dab0829727392d76ec04b1e5c34d574bccfb70664508fd3647b31b7abf07c416", "syntax": "vue-sfc"}
+  ],
+  "adapterDescriptor": "fixtures/adapter-conformance/v1/vue-vite-adapter-descriptor.json",
+  "report": "fixtures/adapter-conformance/v1/vue-vite-report.json",
+  "execution": {"runner": "not-implemented", "sideEffects": "none", "hostScan": false}
+}

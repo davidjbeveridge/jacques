@@ -1,0 +1,33 @@
+schemaVersion: "1.0"
+kind: uis-brand-snapshot
+id: semantic-runtime-projection-brand
+version: 0.1.0
+provenance:
+  sourceId: semantic-runtime-projection-fixture
+  sourceKind: local
+  sourceRevision: fixture-v1
+  contentHash: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+colors:
+  - id: brand-blue
+    value: "#0F4C81"
+    name: Fixture blue
+    description: Primary fixture brand color.
+  - id: neutral-ink
+    value: "#102B3A"
+    name: Fixture ink
+    description: Dark-mode fixture neutral.
+typography:
+  families:
+    - id: ui
+      family: Inter
+      role: Interface text
+assets: []
+character:
+  icon: []
+  motion: []
+  illustration: []
+  photography: []
+voiceTone:
+  voice: []
+  tone: []
+semanticRoles: []

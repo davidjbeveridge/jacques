@@ -1,0 +1,8 @@
+schemaVersion: "1"
+kind: uis-asset-intake
+id: primary-logo
+provenance: author-declared
+asset:
+  path: assets/primary-logo.svg
+  format: svg
+  sha256: sha256:085c4455e57e29b22bda41bc9fe5e94dda378d996b0863c30e6601ccd89dfcbb

@@ -1,0 +1,23 @@
+[package]
+name = "uis-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "uis-mcp"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+uis-core = { path = "../uis-core" }
+uis-runtime = { path = "../uis-runtime" }
+uis-types = { path = "../uis-types" }
+
+[dev-dependencies]
+sha2.workspace = true
+
+[lints]
+workspace = true

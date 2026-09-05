@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "uis-adapter-conformance-fixture-manifest/v1",
+  "kind": "uis-adapter-conformance-fixture-manifest",
+  "id": "solid-vite",
+  "surface": "solid",
+  "framework": "vite",
+  "hostProfile": "vite",
+  "fixtureRoot": "fixtures/solid-css-modules",
+  "fixtureFiles": [
+    {"path": "fixtures/solid-css-modules/index.html", "sha256": "sha256:38abcac3f85733bcdf81ea3d129888d313e321781c098bbc5e90c0b8edda46eb"},
+    {"path": "fixtures/solid-css-modules/package-lock.json", "sha256": "sha256:e8e6e33255f88a3b0dbae3549a306b21183b6bd745a02c55edbf9a3be2362ad7"},
+    {"path": "fixtures/solid-css-modules/package.json", "sha256": "sha256:c3e9a21aa868547f49fc6933689371cfc6b9ccbbafde2ee8458b5e0241c5b440"},
+    {"path": "fixtures/solid-css-modules/server.mjs", "sha256": "sha256:c0ebd51df413beb2c70891bd4d27257eed787251675715c212168ba71e74b01d"},
+    {"path": "fixtures/solid-css-modules/src/App.tsx", "sha256": "sha256:bafaeffd16a47988705805c6844fb3ecefdd11896385fe495ba36f58c1003695"},
+    {"path": "fixtures/solid-css-modules/src/components/AccountSummary.module.css", "sha256": "sha256:d6f5d74faeb2a44a888e68cafb7b847108fafac7a3450655564482555ad1f28e"},
+    {"path": "fixtures/solid-css-modules/src/components/AccountSummary.tsx", "sha256": "sha256:b58132425a1f2637360791a68411a8d8f7866b1956bbda0bef390ecc810a2031"},
+    {"path": "fixtures/solid-css-modules/src/components/BehaviorBoundary.tsx", "sha256": "sha256:9dd04c6ab167ba713cf8f53c9fc61348df0ab812d048ded8893e9992ac59ce67"},
+    {"path": "fixtures/solid-css-modules/src/entry-client.tsx", "sha256": "sha256:5206db7e0a79296d8a6a376a75dc095dab42ed61ab4a9fc8805e6496a95713e1"},
+    {"path": "fixtures/solid-css-modules/src/entry-server.tsx", "sha256": "sha256:6b8c35de13644a5d6fff6afdeb93837e8b3e351253d547bf0e994c3e7a338cd5"},
+    {"path": "fixtures/solid-css-modules/src/main.tsx", "sha256": "sha256:ed1da920defb1fcaf13ecadc71405c1077aa87687c795d51b8e397d7c608c2b4"},
+    {"path": "fixtures/solid-css-modules/src/uis.dev-bridge.ts", "sha256": "sha256:852f0d7a5cbec615e42b524f88fa26adce541f5fd4fe79bed3dfa24d37aa02a0"},
+    {"path": "fixtures/solid-css-modules/src/uis.presentation.generated.css", "sha256": "sha256:d898dad1d037ad96d75edc99d2f324801f89c65fe37c8ec5e6babb935c22f948"},
+    {"path": "fixtures/solid-css-modules/ssr.html", "sha256": "sha256:8103de1748d0dffe0db4b7a4144c26d214a4c5da0dd73a5a16acf94cebc0cd41"},
+    {"path": "fixtures/solid-css-modules/vite.config.ts", "sha256": "sha256:75e4bafd5be384e090691dc5965c9538766cc8b90775adcecee78a0da54849b3"},
+    {"path": "fixtures/solid-css-modules/vite.ssr-client.config.ts", "sha256": "sha256:205a62fe00f939d9400d8fd0491dea0b6717323daec9cdde5ae928222404a20b"},
+    {"path": "fixtures/solid-css-modules/vite.ssr-server.config.ts", "sha256": "sha256:20535471c98f49aa09f2e77d2558429a3c194557a8e8ceb24eda7593db16b55f"}
+  ],
+  "sourceFacts": [
+    {"path": "fixtures/solid-css-modules/package.json", "sha256": "sha256:c3e9a21aa868547f49fc6933689371cfc6b9ccbbafde2ee8458b5e0241c5b440", "syntax": "vite-package"},
+    {"path": "fixtures/solid-css-modules/src/App.tsx", "sha256": "sha256:bafaeffd16a47988705805c6844fb3ecefdd11896385fe495ba36f58c1003695", "syntax": "solid-jsx-component"}
+  ],
+  "adapterDescriptor": "fixtures/adapter-conformance/v1/solid-vite-adapter-descriptor.json",
+  "report": "fixtures/adapter-conformance/v1/solid-vite-report.json",
+  "execution": {"runner": "not-implemented", "sideEffects": "none", "hostScan": false}
+}

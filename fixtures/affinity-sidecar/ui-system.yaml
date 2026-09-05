@@ -1,0 +1,15 @@
+schemaVersion: "1.0"
+kind: uis-manifest
+id: affinity-sidecar-fixture
+version: 0.1.0
+repository:
+  role: application-system
+  topology: embedded
+design:
+  entryPoints:
+    - DESIGN.md
+policy:
+  profile: uis
+  releaseChannel: development
+surfaces: []
+generated: []

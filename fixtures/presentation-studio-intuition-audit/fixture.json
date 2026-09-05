@@ -1,0 +1,12 @@
+{
+  "fixtureId": "presentation-studio-explicit-demo",
+  "target": "studio/presentation-studio/#uis-demo=1",
+  "entryCondition": "Open the explicit local demo only; do not inspect source, DOM, accessibility tree, console, network, or docs before the cold visual pass.",
+  "primaryTask": "Change the primary action color, see the preview, recover from a bad value, and open the review-only packet.",
+  "successCondition": "A valid preview change is visible and the review dialog makes clear that repository application is unavailable.",
+  "mode": "audit",
+  "permittedSideEffects": "none",
+  "hostScan": false,
+  "requiredGates": ["Discover", "Understand", "Act", "Recover", "Confirm"],
+  "evidenceSchema": "uis-interface-intuition-evidence/v1"
+}

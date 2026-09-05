@@ -1,0 +1,16 @@
+schemaVersion: "1.0"
+kind: uis-presentation-registry
+id: dtcg-alias
+version: 0.1.0
+defaultMode: base
+modes:
+  - id: base
+variables:
+  - id: color.brand.primary
+    type: color
+    values:
+      base: "#102b3a"
+  - id: color.text.primary
+    type: color
+    values:
+      base: "{color.brand.primary}"

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uis.dev/schemas/uis-component-registry/1.0/schema.json",
+  "title": "UIS component registry",
+  "description": "Versioned authored index of component contracts. It is a reference artifact and does not authorize promotion, mutation, source crawling, or external repository access.",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "id", "version", "components"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "uis-component-registry" },
+    "id": { "$ref": "#/$defs/identifier" },
+    "version": { "$ref": "#/$defs/semver" },
+    "components": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/entry" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "semanticReference": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}(?:\\.[a-z][a-z0-9-]{1,63})*$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "path": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[^\\\\\\x00-\\x1f]+$" },
+    "consumer": {
+      "type": "object", "required": ["id", "versionRequirement"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "versionRequirement": { "type": "string", "minLength": 1, "maxLength": 200 } },
+      "additionalProperties": false
+    },
+    "entry": {
+      "type": "object", "required": ["id", "contractPath", "contractVersion", "status", "ownership", "layer", "consumers", "impactRoots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "contractPath": { "$ref": "#/$defs/path" },
+        "contractVersion": { "$ref": "#/$defs/semver" },
+        "status": { "enum": ["planned", "active", "deprecated", "retired"] },
+        "ownership": { "enum": ["shared", "application", "feature"] },
+        "layer": { "enum": ["foundation", "layout-primitive", "interactive-primitive", "application-pattern", "feature-component"] },
+        "consumers": { "type": "array", "items": { "$ref": "#/$defs/consumer" } },
+        "impactRoots": { "type": "array", "items": { "$ref": "#/$defs/semanticReference" } }
+      },
+      "additionalProperties": false
+    }
+  }
+}

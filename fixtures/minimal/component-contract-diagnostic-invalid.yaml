@@ -1,0 +1,52 @@
+schemaVersion: "9.9"
+kind: uis-component-contract
+id: button
+version: 0.1.0
+semanticName: Button
+ownership: feature
+layer: interactive-primitive
+purpose: Performs one clearly labelled semantic action.
+contentSlots:
+  - id: label
+    semanticKind: label
+    required: true
+    overflowPolicy: wrap
+behavior:
+  variants: [primary]
+  sizes: [default]
+  polymorphism: forbidden
+states:
+  - id: ready
+    kind: ready
+events:
+  - id: activate
+    intent: Requests the component's labelled action.
+accessibility:
+  requirements: [keyboard-navigation]
+responsive:
+  capabilityProfiles: [authoring]
+  collapseOrder: [preserve-primary-action]
+platformBehavior:
+  - platform: web
+    behaviors: [native-focus]
+fixtures:
+  - id: button-ready-normal
+    stressModes:
+      - empty
+      - normal
+      - long
+      - unbroken-long
+      - missing
+      - large-positive
+      - large-negative
+      - zero
+      - long-decimal
+      - pseudo-localized
+      - unusual-punctuation
+      - long-word
+    states: [ready]
+presentationVariables: [action.primary.background]
+implementations: []
+consumers: []
+deprecation:
+  status: active

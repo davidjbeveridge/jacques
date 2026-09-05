@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1",
+  "kind": "uis-mcp-design-source-snapshot",
+  "provider": {"id": "redacted-provider", "version": "1.0"},
+  "upstream": {"sourceRefSha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  "capture": {"method": "resource", "protocolRevision": "2025-01", "capturedAt": "2026-08-27T12:34:56Z"},
+  "trust": "external-unverified",
+  "artifacts": [
+    {
+      "id": "design-document",
+      "type": "design-md",
+      "mediaType": "text/markdown",
+      "sha256": "sha256:2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+      "evidence": {"kind": "base64", "payload": "aGVsbG8="}
+    }
+  ],
+  "capabilities": [{"id": "read-design", "status": "manual"}],
+  "losses": []
+}

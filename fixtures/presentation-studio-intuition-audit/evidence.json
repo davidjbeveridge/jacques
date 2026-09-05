@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "uis-interface-intuition-evidence/v1",
+  "status": "complete",
+  "fixture": "presentation-studio-explicit-demo",
+  "mode": "audit",
+  "sideEffects": "none",
+  "hostScan": false,
+  "coldVisualPass": [
+    {
+      "id": "cold-desktop",
+      "artifact": "artifacts/cold-desktop-1280x720.jpg",
+      "firstScreenInterpretation": "This appears to be Presentation Studio for editing a Primary action color and seeing a resolved component preview. The visible hexadecimal VALUE field is the likely starting control, while the Continue preview CTA is a competing visual action."
+    }
+  ],
+  "capturedArtifacts": [
+    {
+      "id": "mobile-layout",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/cold-mobile-390x844.jpg",
+      "observation": "At 390 by 844 the editor stacks before the preview, header actions wrap, and the value field remains visible; this viewport capture followed the desktop journey and is not an independent cold reading."
+    },
+    {
+      "id": "valid-color",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/valid-color-committed.jpg",
+      "observation": "Entering #3355ff and pressing Enter changed the preview CTA, made the preview state pending, and enabled Review changes."
+    },
+    {
+      "id": "invalid-color",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/invalid-color.jpg",
+      "observation": "Entering not-a-color showed a red error state with six-digit hexadecimal correction guidance."
+    },
+    {
+      "id": "invalid-recovered",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/invalid-color-escape-recovered.jpg",
+      "observation": "Escape restored #3355ff and retained the pending preview rather than losing the accepted change."
+    },
+    {
+      "id": "review-dialog",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/review-dialog.jpg",
+      "observation": "Review changes opened a dialog that described a nonpersistent local preview and visibly disabled repository application."
+    },
+    {
+      "id": "review-recovered",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/review-dialog-escape-recovered.jpg",
+      "observation": "Escape closed the review dialog and kept the pending preview available."
+    },
+    {
+      "id": "mobile-no-overflow",
+      "evidenceType": "behavioral",
+      "artifact": "artifacts/mobile-no-horizontal-overflow.jpg",
+      "observation": "At 390 pixels wide, attempted horizontal scrolling did not move the page or reveal clipping."
+    }
+  ],
+  "journey": [
+    {
+      "gate": "Discover",
+      "status": "observed",
+      "evidenceIds": ["cold-desktop"],
+      "observation": "The screen purpose and likely value-field starting action were discernible after reading the visible labels."
+    },
+    {
+      "gate": "Understand",
+      "status": "observed",
+      "evidenceIds": ["cold-desktop", "review-dialog"],
+      "observation": "Visible instructions explain nonpersistent preview behavior, but daemon and persistence terminology adds avoidable interpretation work."
+    },
+    {
+      "gate": "Act",
+      "status": "observed",
+      "evidenceIds": ["valid-color"],
+      "observation": "A valid color change committed with the visible Enter instruction and visibly updated the preview."
+    },
+    {
+      "gate": "Recover",
+      "status": "observed",
+      "evidenceIds": ["invalid-color", "invalid-recovered", "review-recovered"],
+      "observation": "The invalid color gave visible correction guidance; Escape recovered the accepted preview and later closed the review dialog."
+    },
+    {
+      "gate": "Confirm",
+      "status": "observed",
+      "evidenceIds": ["valid-color", "review-dialog"],
+      "observation": "The changed CTA color, pending status, enabled review control, and review dialog redundantly confirmed the preview-only result."
+    }
+  ],
+  "reportPath": "report.md"
+}

@@ -1,0 +1,95 @@
+schemaVersion: "1.0"
+kind: uis-component-contract
+id: button
+version: 0.1.0
+semanticName: Button
+ownership: shared
+layer: interactive-primitive
+purpose: Performs one clearly labelled semantic action.
+contentSlots:
+  - id: label
+    semanticKind: label
+    required: true
+    overflowPolicy: wrap
+behavior:
+  variants:
+    - primary
+    - secondary
+    - quiet
+    - danger
+  sizes:
+    - compact
+    - default
+    - large
+  polymorphism: forbidden
+states:
+  - id: ready
+    kind: ready
+  - id: loading
+    kind: loading
+  - id: disabled
+    kind: disabled
+events:
+  - id: activate
+    intent: Requests the component's labelled action.
+accessibility:
+  requirements:
+    - keyboard-navigation
+    - visible-focus
+    - correct-semantics
+    - programmatic-labels
+    - practical-hit-areas
+responsive:
+  capabilityProfiles:
+    - authoring
+    - compact
+    - companion
+  collapseOrder:
+    - preserve-primary-action
+    - preserve-accessible-names
+platformBehavior:
+  - platform: web
+    behaviors:
+      - native-focus
+  - platform: react-native
+    behaviors:
+      - native-accessibility
+fixtures:
+  - id: button-ready-normal
+    stressModes:
+      - empty
+      - normal
+      - long
+      - unbroken-long
+      - missing
+      - large-positive
+      - large-negative
+      - zero
+      - long-decimal
+      - pseudo-localized
+      - unusual-punctuation
+      - long-word
+    states:
+      - ready
+  - id: button-loading-invalid
+    stressModes:
+      - normal
+    states:
+      - undeclared-state
+  - id: button-disabled-normal
+    stressModes:
+      - normal
+    states:
+      - disabled
+presentationVariables:
+  - action.primary.background
+  - action.primary.foreground
+  - control.height.default
+implementations: []
+consumers: []
+deprecation:
+  status: active
+x-example-vendor:
+  note: Retained provenance metadata only; not a styling or rendering API.
+  tags:
+    - fixture

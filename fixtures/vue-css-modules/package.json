@@ -1,0 +1,20 @@
+{
+  "name": "uis-vue-vite-bindings-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:ssr": "vite build --config vite.ssr-client.config.ts --outDir dist/client --manifest && vite build --ssr src/entry-server.ts --outDir dist/server",
+    "serve:ssr": "node server.mjs"
+  },
+  "dependencies": {
+    "@vue/server-renderer": "3.5.13",
+    "vue": "3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.1",
+    "vite": "6.4.3"
+  }
+}

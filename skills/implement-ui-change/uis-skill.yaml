@@ -1,0 +1,15 @@
+schemaVersion: 1
+skill: implement-ui-change
+provides:
+  - implementation.web
+  - implementation.native
+  - implementation.testing
+accepts:
+  - change-packet
+  - component-contract
+produces:
+  - implementation
+  - evidence
+mutatesRepository: true
+supportedHosts:
+  - codex

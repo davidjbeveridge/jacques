@@ -1,0 +1,294 @@
+schemaVersion: "1.0"
+kind: uis-normativity-classifications
+source: docs/UIS-SPEC.md
+sourceByteLength: 106412
+sourceSha256: sha256:6156ba0ad729519012c4eb5b91169ea7d35afd805aefc043b775e8f6251a6a91
+requirementsLedger: docs/requirements.yaml
+releaseGates: docs/RELEASE-GATES.md
+candidates:
+  - id: CAND-001
+    sourceStartLine: 268
+    sourceEndLine: 278
+    sourceHash: sha256:a22568823a4f419e76fcfdb9bfa48d15a9332e8f9161b3e237eaa9b0a9024c8f
+    rawSourceHash: sha256:0f8a7662e338fde7cc372d41e227a434e2450d5b8f4a82b4ca7b754f3698ac4d
+    disposition: linked-restatement
+    references:
+      - kind: requirement
+        id: SPEC-005
+    rationale: "The conditional divergence examples explain the already-indexed requirement that divergence be explicit and documented."
+  - id: CAND-002
+    sourceStartLine: 513
+    sourceEndLine: 531
+    sourceHash: sha256:8548b5fb7adfa9f70b816a5f08d75651d8c86fcbc03fc2e25ed6f57e30282e2e
+    rawSourceHash: sha256:da5a9c933b009234ed617d907c9d993ab6d28a2b25c4bf6e7107aaaea7ec9c54
+    disposition: explanatory
+    references: []
+    rationale: "This is a descriptive field inventory; it does not itself impose a separately testable conformance obligation."
+  - id: CAND-003
+    sourceStartLine: 555
+    sourceEndLine: 566
+    sourceHash: sha256:ca3ea32b43deec7760c180cb229f40bb227f3e66a1d246b9a824045d114b2348
+    rawSourceHash: sha256:3d2b649c2e51d22905f267f6cd7a8019c3aff5589c654aae48aded86fa9207c7
+    disposition: explanatory
+    references: []
+    rationale: "This is a descriptive adapter-descriptor field inventory, not an independent source obligation."
+  - id: CAND-004
+    sourceStartLine: 622
+    sourceEndLine: 622
+    sourceHash: sha256:e167ea944fae3d14187adb7128c262b20f13ce7e13f7e7ff19a2064524e28bbb
+    rawSourceHash: sha256:e167ea944fae3d14187adb7128c262b20f13ce7e13f7e7ff19a2064524e28bbb
+    disposition: explanatory
+    references: []
+    rationale: "The heading introduces a SHOULD-level suggested DESIGN.md structure and does not elevate it to a MUST-level contract."
+  - id: CAND-005
+    sourceStartLine: 787
+    sourceEndLine: 787
+    sourceHash: sha256:ef103a2346aad5984a6496e8c96425642e098066123b5cc6a92111d540cdc76e
+    rawSourceHash: sha256:ef103a2346aad5984a6496e8c96425642e098066123b5cc6a92111d540cdc76e
+    disposition: explanatory
+    references: []
+    rationale: "This narrows scope by stating that package publication is not a requirement."
+  - id: CAND-006
+    sourceStartLine: 1112
+    sourceEndLine: 1112
+    sourceHash: sha256:d8580ee2a948fbb0176aa2f2a086a2e0da27780bcfcab9f11775ff7005c899ac
+    rawSourceHash: sha256:d8580ee2a948fbb0176aa2f2a086a2e0da27780bcfcab9f11775ff7005c899ac
+    disposition: explanatory
+    references: []
+    rationale: "This is an ordinary-use scope clarification rather than a positive implementation obligation."
+  - id: CAND-007
+    sourceStartLine: 1457
+    sourceEndLine: 1457
+    sourceHash: sha256:29d03007c3a9182a36baebbe0add3a2020d6ee054ec0b726cea8706a5b064fc6
+    rawSourceHash: sha256:29d03007c3a9182a36baebbe0add3a2020d6ee054ec0b726cea8706a5b064fc6
+    disposition: linked-restatement
+    references:
+      - kind: requirement
+        id: SPEC-029
+    rationale: "The heading is immediately fulfilled by the indexed MUST include adapter list."
+  - id: CAND-008
+    sourceStartLine: 1829
+    sourceEndLine: 1829
+    sourceHash: sha256:d4b2af7fbf773e82ff125b83cb5d33327f0733193fd6352a400dc22d9f788101
+    rawSourceHash: sha256:d4b2af7fbf773e82ff125b83cb5d33327f0733193fd6352a400dc22d9f788101
+    disposition: linked-restatement
+    references:
+      - kind: requirement
+        id: SPEC-043
+    rationale: "The heading names the subject of the adjacent indexed MUST rule for presentation variables."
+  - id: CAND-009
+    sourceStartLine: 2067
+    sourceEndLine: 2067
+    sourceHash: sha256:049b7ed35b91321762ce082f79f3db8317912f10f6fab3d7c030e1d3f8888fe5
+    rawSourceHash: sha256:049b7ed35b91321762ce082f79f3db8317912f10f6fab3d7c030e1d3f8888fe5
+    disposition: linked-restatement
+    references:
+      - kind: requirement
+        id: SPEC-047
+    rationale: "The heading names the adjacent indexed MUST Studio feature inventory."
+  - id: CAND-010
+    sourceStartLine: 2629
+    sourceEndLine: 2636
+    sourceHash: sha256:275b4e81d5b377ddfcd25ab80d966b6b3b76faf6c5579fbb38e64873b46c2ebb
+    rawSourceHash: sha256:5f30ac3e497014a77099daa4a25aa7d3f839c3d9f7a142bf6b6410dfc106c7e3
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-001
+    rationale: "The ordered audit sequence is a separately testable skill workflow beyond preserving only the cold-pass predicate."
+  - id: CAND-011
+    sourceStartLine: 3435
+    sourceEndLine: 3435
+    sourceHash: sha256:aafa715c08657ad9eb1e512801b83b65833ffa75121a62861a58817490317f76
+    rawSourceHash: sha256:aafa715c08657ad9eb1e512801b83b65833ffa75121a62861a58817490317f76
+    disposition: explanatory
+    references: []
+    rationale: "The heading introduces a conceptual data-flow diagram and does not state an additional conformance test."
+  - id: CAND-012
+    sourceStartLine: 3570
+    sourceEndLine: 3581
+    sourceHash: sha256:afe29626de7a96d107cb0a50309c771c0398c3156e98d54461938b8ba0514f84
+    rawSourceHash: sha256:1f15f0d413c88e7a3c26f2e26a709108016352ba78e6cc0dee6c5e9c4534ab73
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-002
+    rationale: "The Required control-density inventory defines independently testable application-policy constraints."
+  - id: CAND-013
+    sourceStartLine: 3681
+    sourceEndLine: 3694
+    sourceHash: sha256:5a74db7b127c3cb97bb24349c400a970c44e0da4d1cadefa1a01402104bc3c1b
+    rawSourceHash: sha256:224db7961102564581cbed6aee7d62b1087fe54abab847c8c15529e8ce1c96d1
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-003
+    rationale: "The form rules add concrete behavior and copy constraints beyond the adjacent every-field inventory."
+  - id: CAND-014
+    sourceStartLine: 3721
+    sourceEndLine: 3734
+    sourceHash: sha256:5dd60ad301628e8e7bf5bdabaf9e55d9d06b30b3f1f5f0322a08d0dcf63c16e0
+    rawSourceHash: sha256:cdc1c852186b07ff822252fe9ff162f05c18c0893d44a317a0ddd17101378ff6
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-004
+    rationale: "The required stress-fixture matrix is a separately testable validation obligation."
+  - id: CAND-015
+    sourceStartLine: 3774
+    sourceEndLine: 3779
+    sourceHash: sha256:f8c85fca7c1a6de389e59ce24b50189cb8681161f6436ce773ecf5ed3df85ea1
+    rawSourceHash: sha256:c82ba52dfcf5ca8d30464c8e236952f58befb857d34d36bffb122032fba77a97
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-005
+    rationale: "The surfaces laws establish separately testable visual-policy constraints."
+  - id: CAND-016
+    sourceStartLine: 3783
+    sourceEndLine: 3788
+    sourceHash: sha256:1f95fc44290964ae056c4aef0f09ccd5229ebf46160b75cb581b69acf9c991ec
+    rawSourceHash: sha256:0855bb1c798e9487d381a310f781491aa0d7949fb5f57f2df085a05013e3b68d
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-006
+    rationale: "The color rules include an explicit readability obligation not captured by an uppercase block."
+  - id: CAND-017
+    sourceStartLine: 3801
+    sourceEndLine: 3808
+    sourceHash: sha256:cc4c5e88d1cafe0236e861b1246799e1f2cdac410f1859d9f8e815c8471b8259
+    rawSourceHash: sha256:d9725a8d132c5749a60c18d8b14966fc9f99797554bf87257c56ce447cf0b19d
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-007
+    rationale: "The visual-noise test states a standalone screen-level policy with explicit removal criteria."
+  - id: CAND-018
+    sourceStartLine: 3905
+    sourceEndLine: 3905
+    sourceHash: sha256:68039a1e1d7145864b87f6d14c29d96a7fe3ae215e764758b79cbb3d38cc02dc
+    rawSourceHash: sha256:68039a1e1d7145864b87f6d14c29d96a7fe3ae215e764758b79cbb3d38cc02dc
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-008
+    rationale: "This requires automated accessibility checks while preserving a non-automated review boundary."
+  - id: CAND-019
+    sourceStartLine: 3929
+    sourceEndLine: 3939
+    sourceHash: sha256:613b7da18000b4897017bc8efdc50fea70157e8f5218de0043b62cd4c360103a
+    rawSourceHash: sha256:7c2ae1c51d5c84db702bc7c74fa81e94b9572da60de2fc076ff6a2ee29a89f50
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-009
+    rationale: "The state-ownership rules define a standalone ownership and preview-isolation policy."
+  - id: CAND-020
+    sourceStartLine: 4297
+    sourceEndLine: 4314
+    sourceHash: sha256:1105a81a70aa42695edf74570b705411cc4606f052d85c1f4a77bbcafb28ea0b
+    rawSourceHash: sha256:05e29d25188510a43c37aa4ab0ed3ca1becee2703f7f74da7ded6c79d961ac5f
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-010
+    rationale: "The fail-when inventory is a distinct runtime-check contract with explicit failure conditions."
+  - id: CAND-021
+    sourceStartLine: 4444
+    sourceEndLine: 4444
+    sourceHash: sha256:547f8ce8444260e378ca07aaf1db5c444b825edc3d099b64a34694960feef521
+    rawSourceHash: sha256:547f8ce8444260e378ca07aaf1db5c444b825edc3d099b64a34694960feef521
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-011
+    rationale: "Specific feedback is a separately testable visual-review rubric requirement."
+  - id: CAND-022
+    sourceStartLine: 4525
+    sourceEndLine: 4525
+    sourceHash: sha256:a965633442f0a86f5b3847b84bb8bc2a235cd6e1dfd25e643249d678910554cf
+    rawSourceHash: sha256:a965633442f0a86f5b3847b84bb8bc2a235cd6e1dfd25e643249d678910554cf
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-012
+    rationale: "This declares that mechanical checks are gates, beyond the provider-thinness rule in the uppercase ledger."
+  - id: CAND-023
+    sourceStartLine: 4816
+    sourceEndLine: 4826
+    sourceHash: sha256:d4936a22e816ddef75684b38a6ade7f934224ad76cc1f006f86e49c3ffdde5bb
+    rawSourceHash: sha256:6b2ab0371e4e1f5dc0dca316c009a3a7128199992b4958fe7ff20528d65eabe9
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-013
+    rationale: "The property-test invariants are distinct validation obligations with directly checkable failure cases."
+  - id: CAND-024
+    sourceStartLine: 4847
+    sourceEndLine: 4847
+    sourceHash: sha256:0e073c03f8a838e9594ea66064732bd6a3451c0d60c1e8758efb5626a40b847a
+    rawSourceHash: sha256:0e073c03f8a838e9594ea66064732bd6a3451c0d60c1e8758efb5626a40b847a
+    disposition: release-gate
+    references:
+      - kind: release-gate
+        id: RG-043
+    rationale: "The fixture-repository inventory is owned by the named production release gate."
+  - id: CAND-025
+    sourceStartLine: 4976
+    sourceEndLine: 4976
+    sourceHash: sha256:f43432e9394abef592255a1a32652bfa15eb69ffea7905468d9f73f21523f360
+    rawSourceHash: sha256:f43432e9394abef592255a1a32652bfa15eb69ffea7905468d9f73f21523f360
+    disposition: release-gate
+    references:
+      - kind: release-gate
+        id: RG-046
+    rationale: "Equivalent normalized output is the explicit reproducibility gate predicate."
+  - id: CAND-026
+    sourceStartLine: 5276
+    sourceEndLine: 5276
+    sourceHash: sha256:da0f73510877ed80e1bc039d071f8979c7f5ee8135c0a1c3d8f509cc482981f8
+    rawSourceHash: sha256:da0f73510877ed80e1bc039d071f8979c7f5ee8135c0a1c3d8f509cc482981f8
+    disposition: explanatory
+    references: []
+    rationale: "This is a phased migration-scope instruction, not a product conformance requirement."
+  - id: CAND-027
+    sourceStartLine: 5332
+    sourceEndLine: 5332
+    sourceHash: sha256:66781163fe6f81b4d5a14be7cfdc4683d81b97fa85c42446647073eb1980cb08
+    rawSourceHash: sha256:66781163fe6f81b4d5a14be7cfdc4683d81b97fa85c42446647073eb1980cb08
+    disposition: release-gate
+    references:
+      - kind: release-gate
+        id: RG-000
+    rationale: "This is the aggregate completion predicate for the section-75 acceptance categories."
+  - id: CAND-028
+    sourceStartLine: 5441
+    sourceEndLine: 5441
+    sourceHash: sha256:178a25e9a2e1085dc841e952bad518e3f7d13f351288e0a39a6dba5d81b775de
+    rawSourceHash: sha256:178a25e9a2e1085dc841e952bad518e3f7d13f351288e0a39a6dba5d81b775de
+    disposition: release-gate
+    references:
+      - kind: release-gate
+        id: RG-000
+    rationale: "The Definition of Done heading introduces the aggregate production-release gate."
+  - id: CAND-029
+    sourceStartLine: 5546
+    sourceEndLine: 5557
+    sourceHash: sha256:a3222b15a0f2750a9626557e1c47e19516c4467f9cde25c603bf35daa7af8e04
+    rawSourceHash: sha256:89d70167e148e2a4ef2a7535c1737581ce93a7b176e82e32e9838764238a828e
+    disposition: independent
+    references:
+      - kind: requirement
+        id: IMP-014
+    rationale: "The Studio decision hierarchy contains a distinct baseline-governance prohibition."
+  - id: CAND-030
+    sourceStartLine: 5583
+    sourceEndLine: 5583
+    sourceHash: sha256:66d449ddb907cb726b3f4520a79cbab0bbf4a03fd9c673eb100fadb1ecd9c378
+    rawSourceHash: sha256:66d449ddb907cb726b3f4520a79cbab0bbf4a03fd9c673eb100fadb1ecd9c378
+    disposition: linked-restatement
+    references:
+      - kind: requirement
+        id: SPEC-023
+    rationale: "This final governing principle restates the indexed prohibition on universal application component libraries."

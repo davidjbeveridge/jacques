@@ -1,0 +1,17 @@
+[package]
+name = "uis-adapter-web"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure deterministic Vue, Solid, and Svelte static adapter foundation for UIS"
+
+[dependencies]
+semver.workspace = true
+serde_json.workspace = true
+uis-adapter-api = { path = "../uis-adapter-api" }
+uis-core = { path = "../uis-core" }
+uis-types = { path = "../uis-types" }
+
+[lints]
+workspace = true

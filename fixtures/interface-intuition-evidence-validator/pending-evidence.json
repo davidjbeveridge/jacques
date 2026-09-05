@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "uis-interface-intuition-evidence/v1",
+  "status": "pending",
+  "fixture": "validator-only-pending-fixture",
+  "mode": "audit",
+  "sideEffects": "none",
+  "hostScan": false,
+  "reason": "Synthetic refusal fixture; it is not audit evidence."
+}

@@ -1,0 +1,6 @@
+schemaVersion: 1
+kind: uis-html-intake
+html:
+  path: artifacts/local-capture.html
+  contentType: text/html
+  digest: sha256:787cce2ed7d8ed71be1ee248681e7b340e183c5dc287ea5d8373f513e65dcdfa

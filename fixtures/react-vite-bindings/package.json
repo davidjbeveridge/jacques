@@ -1,0 +1,18 @@
+{
+  "name": "uis-react-vite-bindings-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:ssr": "vite build --config vite.ssr-client.config.js --outDir dist/client --manifest && vite build --ssr src/entry-server.jsx --outDir dist/server",
+    "serve:ssr": "node server.mjs"
+  },
+  "dependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}

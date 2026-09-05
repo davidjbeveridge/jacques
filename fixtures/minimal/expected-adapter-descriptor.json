@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-adapter-descriptor",
+  "adapter": {
+    "id": "uis/react",
+    "version": "0.1.0"
+  },
+  "protocolVersions": [
+    "1.0.0"
+  ],
+  "capabilities": [
+    "detect",
+    "inspect",
+    "indexComponents",
+    "generatePresentationBindings",
+    "installDevBridge",
+    "validateStaticStructure",
+    "buildFixturePlan",
+    "capturePlan",
+    "testPlan"
+  ],
+  "surfaces": [
+    "react"
+  ],
+  "requiredExecutables": [
+    {
+      "name": "node",
+      "versionRequirement": ">=20"
+    }
+  ],
+  "paths": {
+    "read": [
+      "apps/web",
+      "packages/ui"
+    ],
+    "write": [
+      "apps/web/.uis"
+    ]
+  },
+  "discoveryStatus": "declared"
+}

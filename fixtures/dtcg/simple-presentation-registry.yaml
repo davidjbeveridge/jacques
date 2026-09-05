@@ -1,0 +1,24 @@
+schemaVersion: "1.0"
+kind: uis-presentation-registry
+id: dtcg-simple
+version: 0.1.0
+defaultMode: base
+modes:
+  - id: base
+variables:
+  - id: color.brand.primary
+    type: color
+    values:
+      base: "#102B3A"
+  - id: color.brand.overlay
+    type: color
+    values:
+      base: "#0e749080"
+  - id: space.layout.md
+    type: dimension
+    values:
+      base: "16px"
+  - id: typography.ui.family
+    type: fontFamily
+    values:
+      base: "Inter, ui-sans-serif, system-ui"

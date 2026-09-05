@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "uis-adapter-conformance-report/v1",
+  "kind": "uis-adapter-conformance-report",
+  "scope": {
+    "id": "vue-vite",
+    "surfaceFamily": "web",
+    "hostProfile": "vite",
+    "fixtureManifest": {"path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484"}
+  },
+  "adapter": {
+    "id": "uis/vue",
+    "version": "0.1.0",
+    "descriptorPath": "fixtures/adapter-conformance/v1/vue-vite-adapter-descriptor.json",
+    "descriptorSha256": "sha256:d304540b33a734050c0f852fd6fa279c3e5b58cab4eb78feb5091769b8a0460d",
+    "surface": "vue",
+    "framework": "vite"
+  },
+  "execution": {"mode": "static-fixture-evaluation", "runner": "not-implemented", "sideEffects": "none", "hostScan": false},
+  "baselineVerdict": "nonConformant",
+  "checks": [
+    {"requirement": "framework-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "surface-root-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "component-indexing", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "design-system-ownership-detection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
+    {"requirement": "import-boundary-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "presentation-binding-generation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "development-preview-override-application", "status": "unsupported", "evidence": [], "gapReason": "requires-runtime"},
+    {"requirement": "component-inspection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
+    {"requirement": "fixture-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "screenshot-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "static-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "native-or-framework-build-invocation", "status": "unsupported", "evidence": [], "gapReason": "requires-build-toolchain"},
+    {"requirement": "generated-file-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]},
+    {"requirement": "idempotent-installation", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
+    {"requirement": "safe-failure-when-unsupported", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json", "sha256": "sha256:42bd3964a4ba89f4b160ca9d14fe125b9131141cf865de107cd1e185da3d1484", "sanitization": "notRequired"}]}
+  ]
+}

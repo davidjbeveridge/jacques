@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-presentation-registry",
+  "id": "minimal-presentation",
+  "version": "0.1.0",
+  "defaultMode": "light",
+  "modes": [
+    {
+      "id": "light"
+    },
+    {
+      "id": "dark",
+      "extends": "light"
+    }
+  ],
+  "variables": [
+    {
+      "id": "color.canvas",
+      "type": "color",
+      "values": {
+        "dark": "#102b3a",
+        "light": "#ffffff"
+      },
+      "editable": true,
+      "projections": {
+        "css": {
+          "customProperty": "--uis-color-canvas"
+        }
+      }
+    },
+    {
+      "id": "color.text.primary",
+      "type": "color",
+      "values": {
+        "dark": "#f7fafc",
+        "light": "#102b3a"
+      },
+      "editable": true
+    }
+  ],
+  "x-example-vendor": {
+    "preserved": true
+  }
+}

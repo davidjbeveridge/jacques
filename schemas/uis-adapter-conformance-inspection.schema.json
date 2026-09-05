@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uis.dev/schemas/uis-adapter-conformance-inspection/1/schema.json",
+  "title": "UIS adapter conformance inspection v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "outcome", "limits", "report"],
+  "properties": {
+    "schemaVersion": {"const": "uis-adapter-conformance-inspection/v1"},
+    "kind": {"const": "uis-adapter-conformance-inspection"},
+    "outcome": {"enum": ["valid", "invalid"]},
+    "reportDigest": {"$ref": "#/$defs/digest"},
+    "summary": {"$ref": "#/$defs/summary"},
+    "limits": {"$ref": "#/$defs/limits"},
+    "report": {"$ref": "#/$defs/diagnostics"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"outcome": {"const": "valid"}}},
+      "then": {
+        "required": ["reportDigest", "summary"],
+        "properties": {"report": {"properties": {"diagnostics": {"maxItems": 0}}}}
+      },
+      "else": {
+        "not": {"anyOf": [{"required": ["reportDigest"]}, {"required": ["summary"]}]},
+        "properties": {"report": {"properties": {"diagnostics": {"minItems": 1}}}}
+      }
+    }
+  ],
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reportBytes", "evidenceFiles", "evidenceBytes", "fixtureTreeFiles", "fixtureTreeDepth", "fixtureTreeBytes"],
+      "properties": {
+        "reportBytes": {"const": 262144},
+        "evidenceFiles": {"const": 122},
+        "evidenceBytes": {"const": 1048576},
+        "fixtureTreeFiles": {"const": 32},
+        "fixtureTreeDepth": {"const": 8},
+        "fixtureTreeBytes": {"const": 4194304}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baselineVerdict", "counts", "runner"],
+      "properties": {
+        "baselineVerdict": {"enum": ["nonConformant", "incomplete"]},
+        "runner": {"const": "not-implemented"},
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["passed", "failed", "unsupported", "notRun"],
+          "properties": {
+            "passed": {"type": "integer", "minimum": 0, "maximum": 15},
+            "failed": {"type": "integer", "minimum": 0, "maximum": 15},
+            "unsupported": {"type": "integer", "minimum": 0, "maximum": 15},
+            "notRun": {"type": "integer", "minimum": 0, "maximum": 15}
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostics"],
+      "properties": {
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "message"],
+            "properties": {
+              "code": {"type": "string", "pattern": "^UIS-ADAPTER-CONFORMANCE-[0-9]{3}$"},
+              "severity": {"const": "error"},
+              "message": {"type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[ -~]+$"},
+              "pointer": {"type": "string", "pattern": "^/[A-Za-z0-9/_-]+$"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

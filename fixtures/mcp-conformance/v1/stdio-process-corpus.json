@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "uis-mcp-stdio-process-corpus/v1",
+  "kind": "uis-mcp-stdio-process-corpus",
+  "workspaceIdentity": "minimal-v1",
+  "scenarios": [
+    {
+      "id": "lifecycle-lf",
+      "input": "standalone-lifecycle-lf",
+      "expectedTranscript": "standalone-lifecycle-lf"
+    },
+    {
+      "id": "lifecycle-crlf",
+      "input": "standalone-lifecycle-crlf",
+      "expectedTranscript": "standalone-lifecycle-crlf"
+    },
+    {
+      "id": "partial-eof",
+      "input": "standalone-partial-eof",
+      "expectedTranscript": "standalone-partial-eof"
+    },
+    {
+      "id": "empty",
+      "input": "standalone-empty",
+      "expectedTranscript": "standalone-empty"
+    },
+    {
+      "id": "invalid-utf8",
+      "input": "standalone-invalid-utf8",
+      "expectedTranscript": "standalone-invalid-utf8"
+    },
+    {
+      "id": "exact-limit",
+      "input": "standalone-exact-limit",
+      "expectedTranscript": "standalone-exact-limit"
+    },
+    {
+      "id": "oversized-drain",
+      "input": "standalone-oversized-drain",
+      "expectedTranscript": "standalone-oversized-drain"
+    },
+    {
+      "id": "rejections",
+      "input": "standalone-rejections",
+      "expectedTranscript": "standalone-rejections"
+    },
+    {
+      "id": "lifecycle-refusals",
+      "input": "standalone-lifecycle-refusals",
+      "expectedTranscript": "standalone-lifecycle-refusals"
+    }
+  ]
+}

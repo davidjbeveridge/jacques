@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "uis-workspace-graph/v1",
+  "workspaceId": "graph-workspace",
+  "repositories": [
+    {
+      "id": "design-repo",
+      "role": "design-system",
+      "topology": "monorepo",
+      "path": "packages/design",
+      "source": "declared-workspace"
+    },
+    {
+      "id": "graph-workspace",
+      "role": "mixed",
+      "topology": "monorepo",
+      "path": ".",
+      "source": "self-repository"
+    },
+    {
+      "id": "remote-repo",
+      "role": "mixed",
+      "topology": "microfrontend",
+      "path": "apps/remotes",
+      "source": "declared-workspace"
+    }
+  ],
+  "systems": [
+    {
+      "id": "graph-workspace",
+      "version": "1.0.0",
+      "repositoryId": "graph-workspace",
+      "path": ".",
+      "source": "self-system"
+    },
+    {
+      "id": "primitives",
+      "kind": "design-contract",
+      "version": "1.2.0",
+      "repositoryId": "design-repo",
+      "path": "packages/design/contracts",
+      "source": "declared-workspace"
+    },
+    {
+      "id": "ui-kit",
+      "kind": "design-system",
+      "version": "1.3.0",
+      "repositoryId": "design-repo",
+      "path": "packages/design/ui",
+      "source": "declared-workspace"
+    }
+  ],
+  "relationships": [
+    {
+      "consumerId": "ui-kit",
+      "consumerKind": "system",
+      "systemId": "primitives",
+      "versionRequirement": "^1.2"
+    },
+    {
+      "consumerId": "remote",
+      "consumerKind": "surface",
+      "systemId": "primitives",
+      "versionRequirement": "^1.2"
+    },
+    {
+      "consumerId": "web",
+      "consumerKind": "surface",
+      "systemId": "ui-kit",
+      "versionRequirement": "^1.3"
+    }
+  ]
+}

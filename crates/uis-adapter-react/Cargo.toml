@@ -1,0 +1,16 @@
+[package]
+name = "uis-adapter-react"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure deterministic React and CSS Modules adapter foundation for UIS"
+
+[dependencies]
+serde_json.workspace = true
+uis-adapter-api = { path = "../uis-adapter-api" }
+uis-core = { path = "../uis-core" }
+uis-types = { path = "../uis-types" }
+
+[lints]
+workspace = true

@@ -1,0 +1,11 @@
+schemaVersion: 1
+kind: uis-screenshot-intake
+screenshot:
+  path: artifacts/local-preview.jpg
+  format: jpeg
+  digest: sha256:3e92c9334791dec0fc2f1959239e521d0726a50cf724419fc5fc527ed3155322
+  width: 1280
+  height: 720
+  provenance:
+    origin: local-manual
+    capturedAt: "2026-08-27T00:00:00Z"

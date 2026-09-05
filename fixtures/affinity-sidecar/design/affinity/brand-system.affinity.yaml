@@ -1,0 +1,23 @@
+schemaVersion: 1
+kind: uis-affinity-sidecar
+source:
+  file: ../../sources/brand-system.afdesign
+  application: affinity
+  digest: sha256:a22511adb24abe8ad410fbaf0b1f8d1347c9c602c7a10ea80a606775543510c3
+assets:
+  - id: brand.logo.primary
+    sourceName: Primary Logo
+    semanticRole: brand-mark
+    requiredVariants: [default]
+    exports:
+      - variant: default
+        format: svg
+        path: ../../exports/svg/logo-primary.svg
+        digest: sha256:acd2caa6ca4381ea3e3a4ca037adc50654db3172d24702277f70d383d8394e47
+        viewBox: "0 0 24 24"
+        allowedFonts: []
+        allowedRawColors: ["#102b3a"]
+        allowRasterEmbedding: false
+        accessibility:
+          title: Brand logo
+          description: Primary brand mark

@@ -1,0 +1,8 @@
+{
+  "components": [
+    "AccountCard"
+  ],
+  "execution": "not-implemented",
+  "kind": "uis-compose-preview-plan",
+  "surfaceRoot": "app/src/main"
+}

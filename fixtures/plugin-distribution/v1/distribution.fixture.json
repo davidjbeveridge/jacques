@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "uis-plugin-distribution-fixture",
+  "plugin": "plugins/interface-system-plugin",
+  "genericSkillSource": "plugins/interface-system-plugin/skills",
+  "host": "fixture-host",
+  "evaluationMappings": [
+    {
+      "scenario": "naive-ui-change",
+      "source": "fixtures/skill-evaluation/naive-ui-change-approved.yaml",
+      "sha256": "7952470ed174eae51e690db4dda3d279b16c654a75f067e909592a2ba8cc3ded"
+    },
+    {
+      "scenario": "system-adoption",
+      "source": "fixtures/skill-evaluation/system-adoption-approved.yaml",
+      "sha256": "fbfbea45fdf47e1fa7a3bd9194187a737fd69503ce68b72dc7efa6370e8a8eab"
+    }
+  ]
+}

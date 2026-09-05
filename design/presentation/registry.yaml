@@ -1,0 +1,74 @@
+schemaVersion: "1.0"
+kind: uis-presentation-registry
+id: uis-presentation
+version: 0.1.0
+defaultMode: light
+modes:
+  - id: light
+  - id: dark
+    extends: light
+variables:
+  - id: color.canvas
+    type: color
+    values:
+      light: "#f7fafc"
+      dark: "#102b3a"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-color-canvas
+  - id: color.surface
+    type: color
+    values:
+      light: "#ffffff"
+      dark: "#173b4b"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-color-surface
+  - id: color.text.primary
+    type: color
+    values:
+      light: "#102b3a"
+      dark: "#f7fafc"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-color-text-primary
+  - id: color.action.primary
+    type: color
+    values:
+      light: "#0e7490"
+      dark: "#67e8f9"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-color-action-primary
+  - id: space.layout.default
+    type: dimension
+    values:
+      light: "16px"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-space-layout-default
+  - id: space.layout.compact
+    type: dimension
+    values:
+      light: "{space.layout.default}"
+      dark: "{space.layout.default}"
+    editable: true
+  - id: typography.ui.family
+    type: fontFamily
+    values:
+      light: "Inter, ui-sans-serif, system-ui, sans-serif"
+    editable: false
+    projections:
+      css:
+        customProperty: --uis-font-ui
+x-uis:
+  authority: local-registry
+  exchangeProfiles:
+    - strict-stitch
+    - extended-uis
+    - dtcg-2025.10

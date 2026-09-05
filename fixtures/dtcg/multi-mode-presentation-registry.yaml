@@ -1,0 +1,14 @@
+schemaVersion: "1.0"
+kind: uis-presentation-registry
+id: dtcg-multi-mode
+version: 0.1.0
+defaultMode: light
+modes:
+  - id: light
+  - id: dark
+variables:
+  - id: color.canvas
+    type: color
+    values:
+      light: "#ffffff"
+      dark: "#102b3a"

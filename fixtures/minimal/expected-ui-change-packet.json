@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-ui-change-packet",
+  "id": "strategy-results",
+  "version": "0.1.0",
+  "title": "Clarify strategy-results status",
+  "workflowStage": "design",
+  "approvalStatus": "draft",
+  "desiredOutcome": "Users can tell whether a strategy run is active and what to do next.",
+  "audience": [
+    "authenticated trader"
+  ],
+  "currentProblem": "The current status label is ambiguous.",
+  "informationHierarchy": [
+    {
+      "id": "run-status",
+      "label": "Run status",
+      "level": "primary",
+      "contentRequirementIds": [
+        "current-status"
+      ]
+    },
+    {
+      "id": "supporting-context",
+      "label": "Supporting context",
+      "level": "supporting",
+      "contentRequirementIds": [
+        "last-update"
+      ]
+    }
+  ],
+  "contentRequirements": [
+    {
+      "id": "current-status",
+      "semanticKind": "status-text",
+      "requirement": "Clearly state active, complete, or failed."
+    },
+    {
+      "id": "last-update",
+      "semanticKind": "formatted-value",
+      "requirement": "Present the last update time with its timezone."
+    }
+  ],
+  "states": [
+    {
+      "id": "loading",
+      "kind": "loading",
+      "description": "Results are being requested."
+    },
+    {
+      "id": "ready",
+      "kind": "ready",
+      "description": "Current results are available."
+    },
+    {
+      "id": "recoverable-error",
+      "kind": "recoverable-error",
+      "description": "Results could not be refreshed; retry remains available."
+    }
+  ],
+  "interactions": [
+    {
+      "id": "results-received",
+      "intent": "Present the requested results when they arrive.",
+      "fromState": "loading",
+      "toState": "ready"
+    },
+    {
+      "id": "fetch-failed",
+      "intent": "Explain that results could not be refreshed and offer retry.",
+      "fromState": "loading",
+      "toState": "recoverable-error"
+    },
+    {
+      "id": "retry",
+      "intent": "Request a safe refresh of strategy results.",
+      "fromState": "recoverable-error",
+      "toState": "loading"
+    }
+  ],
+  "flow": {
+    "startState": "loading",
+    "steps": [
+      {
+        "id": "load-failed",
+        "interactionId": "fetch-failed",
+        "fromState": "loading",
+        "toState": "recoverable-error"
+      },
+      {
+        "id": "retry-results",
+        "interactionId": "retry",
+        "fromState": "recoverable-error",
+        "toState": "loading"
+      },
+      {
+        "id": "load-complete",
+        "interactionId": "results-received",
+        "fromState": "loading",
+        "toState": "ready"
+      }
+    ]
+  },
+  "responsive": {
+    "capabilityProfiles": [
+      "authoring",
+      "compact"
+    ],
+    "collapseOrder": [
+      "reduce-nonessential-metadata",
+      "preserve-primary-content",
+      "preserve-critical-context",
+      "preserve-primary-action",
+      "preserve-accessible-names"
+    ]
+  },
+  "accessibility": {
+    "requirements": [
+      "correct-semantics",
+      "non-color-status-communication",
+      "screen-reader-announcements",
+      "zoom-and-text-resizing"
+    ]
+  },
+  "dataRequirements": [
+    {
+      "id": "strategy-result",
+      "kind": "domain-data",
+      "owner": "server-domain",
+      "requirement": "Current run status and last-update timestamp."
+    },
+    {
+      "id": "refresh-state",
+      "kind": "server-cache",
+      "owner": "existing-query-layer",
+      "requirement": "Refresh, stale, retry, and error state."
+    }
+  ],
+  "existingComponents": [
+    {
+      "componentId": "status-banner",
+      "use": "reuse",
+      "rationale": "It communicates the current status with explanatory content."
+    },
+    {
+      "componentId": "button",
+      "use": "reuse",
+      "rationale": "It provides the retry action with a visible label."
+    }
+  ],
+  "newComponentCandidates": [],
+  "presentationChanges": [
+    {
+      "variable": "status.info.foreground",
+      "disposition": "modify",
+      "rationale": "The status must remain distinct without relying on color alone."
+    }
+  ],
+  "affectedSurfaces": [
+    {
+      "surfaceId": "web",
+      "impact": "primary",
+      "notes": "The initial change is designed for the web surface."
+    }
+  ],
+  "risks": [
+    {
+      "id": "stale-status",
+      "description": "A delayed result could be presented as current.",
+      "severity": "high",
+      "mitigation": "Preserve refresh state and show the last update time."
+    }
+  ],
+  "fixtureRequirements": [
+    {
+      "id": "strategy-results-loading-narrow",
+      "surfaceId": "web",
+      "viewport": "narrow",
+      "stressModes": [
+        "normal"
+      ],
+      "stateIds": [
+        "loading"
+      ]
+    },
+    {
+      "id": "strategy-results-ready-wide",
+      "surfaceId": "web",
+      "viewport": "wide",
+      "stressModes": [
+        "empty",
+        "normal",
+        "long",
+        "unbroken-long",
+        "missing",
+        "large-positive",
+        "large-negative",
+        "zero",
+        "long-decimal",
+        "pseudo-localized",
+        "unusual-punctuation",
+        "long-word"
+      ],
+      "stateIds": [
+        "ready"
+      ]
+    },
+    {
+      "id": "strategy-results-error-wide",
+      "surfaceId": "web",
+      "viewport": "wide",
+      "stressModes": [
+        "normal"
+      ],
+      "stateIds": [
+        "recoverable-error"
+      ]
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "status-is-explicit",
+      "category": "content",
+      "requirement": "A user can distinguish active, complete, and failed status without color alone."
+    },
+    {
+      "id": "retry-is-safe",
+      "category": "state",
+      "requirement": "Retry is available only from recoverable failure and does not duplicate a submission."
+    },
+    {
+      "id": "compact-preserves-meaning",
+      "category": "responsive",
+      "requirement": "Compact presentation retains the status, primary action, and accessible names."
+    }
+  ],
+  "x-uis": {},
+  "x-vendor": {
+    "provenance": {
+      "note": "Provenance metadata only; not a review result or rendering API.",
+      "references": [],
+      "tags": [
+        "fixture"
+      ]
+    }
+  }
+}

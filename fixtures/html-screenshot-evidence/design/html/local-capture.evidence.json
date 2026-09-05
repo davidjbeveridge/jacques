@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "kind": "uis-html-screenshot-evidence",
+  "source": {
+    "descriptor": "design/html/local-capture.html.yaml",
+    "path": "artifacts/local-capture.html",
+    "digest": "sha256:787cce2ed7d8ed71be1ee248681e7b340e183c5dc287ea5d8373f513e65dcdfa",
+    "structure": {
+      "hasDoctype": true,
+      "elements": {
+        "body": 1,
+        "button": 1,
+        "head": 1,
+        "html": 1,
+        "main": 1,
+        "section": 1,
+        "style": 1
+      },
+      "warnings": []
+    }
+  },
+  "server": {
+    "path": "/fixture.html"
+  },
+  "viewport": {
+    "width": 960,
+    "height": 640,
+    "deviceScaleFactor": 1
+  },
+  "dom": {
+    "title": "UIS local HTML capture evidence",
+    "mainCount": 1,
+    "headingText": "Local rendering fixture",
+    "buttonText": "Continue",
+    "statusText": "Ready"
+  },
+  "accessibility": {
+    "heading": {
+      "role": "heading",
+      "name": "Local rendering fixture",
+      "level": 1
+    },
+    "button": {
+      "role": "button",
+      "name": "Continue"
+    },
+    "status": {
+      "role": "status",
+      "live": "polite",
+      "atomic": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-adapter-descriptor",
+  "adapter": {"id": "uis/solid", "version": "0.1.0"},
+  "protocolVersions": ["1.0.0"],
+  "capabilities": [
+    "detect",
+    "indexComponents",
+    "generatePresentationBindings",
+    "validateStaticStructure",
+    "buildFixturePlan",
+    "capturePlan",
+    "testPlan"
+  ],
+  "surfaces": ["solid"],
+  "requiredExecutables": [],
+  "paths": {
+    "read": ["package.json", "src", "vite.config.js", "vite.config.ts"],
+    "write": [".ui-system", "src"]
+  },
+  "discoveryStatus": "declared"
+}

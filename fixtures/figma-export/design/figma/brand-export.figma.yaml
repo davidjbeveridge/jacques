@@ -1,0 +1,31 @@
+schemaVersion: 1
+kind: uis-figma-export-bundle
+x-fixture: true
+source:
+  file: ../../sources/figma-export.json
+  application: figma
+  digest: sha256:7a795d7a3fc176355457f4f5124e5eb847980dc3a769987150e0be1093586044
+  projectId: project.redacted
+  x-provider-reference: do-not-serialize
+assets:
+  - id: brand.logo.primary
+    sourceName: Primary Logo
+    semanticRole: brand-mark
+    x-provider-node: do-not-serialize
+    exports:
+      - format: svg
+        path: ../../exports/svg/logo-primary.svg
+        digest: sha256:5b07580aae4d21b9f454fddf049fe1797fb2b219fa36ac2141139eefab527fbd
+        viewBox: "0 0 24 24"
+        accessibility:
+          title: Brand logo
+        provenance:
+          pageId: page.redacted
+          nodeId: node.redacted
+      - format: png
+        path: ../../exports/png/logo-primary.png
+        digest: sha256:d2a3265802d4093fb544dcfe613c10c3f857ed964f117b261baeb20a46b8903f
+        dimensions: { width: 1, height: 1 }
+      - format: pdf
+        path: ../../exports/pdf/logo-primary.pdf
+        digest: sha256:eadef7418e14af08d4dab416d408d94121199f49e60eed1caa7a6bec3b16ebe0

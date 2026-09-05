@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "kind": "uis-generic-skill-distribution",
+  "source": "plugins/interface-system-plugin/skills",
+  "skills": [
+    "interface-system",
+    "bootstrap-ui-system",
+    "design-ui-change",
+    "plan-ui-change",
+    "implement-ui-change",
+    "evolve-ui-system",
+    "review-ui-change"
+  ],
+  "hostEvidence": "fixture-host-only"
+}

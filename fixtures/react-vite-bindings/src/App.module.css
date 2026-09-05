@@ -1,0 +1,10 @@
+.surface {
+  background: var(--uis-color-surface);
+  color: var(--uis-color-text-primary);
+  font-family: var(--uis-typography-ui-family);
+  padding: var(--uis-space-layout-default);
+}
+
+.title {
+  color: var(--uis-color-action-primary);
+}

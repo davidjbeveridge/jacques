@@ -1,0 +1,181 @@
+{
+  "schemaVersion": "1",
+  "kind": "uis-semantic-resolution-matrix",
+  "inputIdentities": {
+    "color.canvas": "brand.color.canvas",
+    "color.content": null,
+    "layout.page-gutter": null,
+    "motion.feedback-duration": null,
+    "typography.ui-family": "brand.typography.ui"
+  },
+  "cells": [
+    {
+      "surfaceId": "react-web",
+      "modeId": "light",
+      "capabilityProfileId": "react-web",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "24px",
+        "motion.feedback-duration": "160ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "react-web",
+      "modeId": "dark",
+      "capabilityProfileId": "react-web",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "24px",
+        "motion.feedback-duration": "200ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "vue-web",
+      "modeId": "light",
+      "capabilityProfileId": "vue-web",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "22px",
+        "motion.feedback-duration": "160ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "vue-web",
+      "modeId": "dark",
+      "capabilityProfileId": "vue-web",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "22px",
+        "motion.feedback-duration": "200ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "solid-web",
+      "modeId": "light",
+      "capabilityProfileId": "solid-web",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "20px",
+        "motion.feedback-duration": "160ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "solid-web",
+      "modeId": "dark",
+      "capabilityProfileId": "solid-web",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "20px",
+        "motion.feedback-duration": "200ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "svelte-web",
+      "modeId": "light",
+      "capabilityProfileId": "svelte-web",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "18px",
+        "motion.feedback-duration": "160ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "svelte-web",
+      "modeId": "dark",
+      "capabilityProfileId": "svelte-web",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "18px",
+        "motion.feedback-duration": "200ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "react-native",
+      "modeId": "light",
+      "capabilityProfileId": "react-native",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "16px",
+        "motion.feedback-duration": "180ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "react-native",
+      "modeId": "dark",
+      "capabilityProfileId": "react-native",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "16px",
+        "motion.feedback-duration": "180ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "swiftui-ios",
+      "modeId": "light",
+      "capabilityProfileId": "swiftui-ios",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "17px",
+        "motion.feedback-duration": "220ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "swiftui-ios",
+      "modeId": "dark",
+      "capabilityProfileId": "swiftui-ios",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "17px",
+        "motion.feedback-duration": "220ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "compose-android",
+      "modeId": "light",
+      "capabilityProfileId": "compose-android",
+      "values": {
+        "color.canvas": "#0F4C81",
+        "color.content": "#ffffff",
+        "layout.page-gutter": "19px",
+        "motion.feedback-duration": "210ms",
+        "typography.ui-family": "Inter"
+      }
+    },
+    {
+      "surfaceId": "compose-android",
+      "modeId": "dark",
+      "capabilityProfileId": "compose-android",
+      "values": {
+        "color.canvas": "#102B3A",
+        "color.content": "#f7fafc",
+        "layout.page-gutter": "19px",
+        "motion.feedback-duration": "210ms",
+        "typography.ui-family": "Inter"
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+.frame {
+  border: 2px solid var(--uis-color-action-primary);
+  padding: var(--uis-space-layout-compact);
+}

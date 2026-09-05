@@ -1,0 +1,53 @@
+[workspace]
+members = [
+  "crates/uis-types",
+  "crates/uis-yaml-safety",
+  "crates/uis-core",
+  "crates/uis-runtime",
+  "crates/uis-daemon",
+  "crates/uis-cli",
+  "crates/uis-mcp",
+  "crates/uis-adapter-api",
+  "crates/uis-adapter-react",
+  "crates/uis-adapter-native",
+  "crates/uis-adapter-web",
+  "crates/uis-adapter-react-native",
+  "crates/uis-adapter-tauri",
+  "crates/uis-interop-affinity",
+  "crates/uis-adapter-conformance",
+  "crates/uis-interop-mcp-source",
+  "crates/uis-interop-penpot",
+  "crates/uis-interop-figma",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["UIS contributors"]
+repository = "https://example.invalid/uis"
+
+[workspace.dependencies]
+ctrlc = { version = "3.5.2", features = ["termination"] }
+jsonschema = { version = "0.48.5", default-features = false }
+getrandom = "0.3.4"
+quick-xml = "0.41.0"
+proptest = "=1.11.0"
+semver = { version = "1.0.27", features = ["serde"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+sha2 = "0.10.9"
+rustix = { version = "1.1.4", default-features = false, features = ["std", "fs", "process", "rand"] }
+yaml_serde = "0.10.7"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"

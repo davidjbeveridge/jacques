@@ -1,0 +1,23 @@
+[package]
+name = "uis-yaml-safety"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+libyaml-rs = "0.3.0"
+
+# This crate is the narrowly scoped, reviewed exception to the workspace-wide
+# unsafe-code prohibition. Its only unsafe operations wrap libyaml token
+# scanning; it exposes a safe boolean API and never composes YAML values.
+[lints.rust]
+unsafe_code = "allow"
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"

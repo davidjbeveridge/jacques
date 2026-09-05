@@ -1,0 +1,19 @@
+{
+  "name": "uis-solid-vite-bindings-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:ssr": "vite build --config vite.ssr-client.config.ts --outDir dist/client --manifest && vite build --config vite.ssr-server.config.ts --ssr src/entry-server.tsx --outDir dist/server",
+    "serve:ssr": "node server.mjs"
+  },
+  "dependencies": {
+    "solid-js": "1.9.15"
+  },
+  "devDependencies": {
+    "vite": "6.4.3",
+    "vite-plugin-solid": "2.11.14"
+  }
+}

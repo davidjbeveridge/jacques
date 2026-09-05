@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "uis-interface-intuition-evidence/v1",
+  "status": "complete",
+  "fixture": "validator-only-fixture",
+  "mode": "audit",
+  "sideEffects": "none",
+  "hostScan": false,
+  "coldVisualPass": [
+    {
+      "id": "cold-1",
+      "artifact": "cold-pass.txt",
+      "firstScreenInterpretation": "Validator-only syntax exercise; not an audit observation."
+    }
+  ],
+  "capturedArtifacts": [
+    {
+      "id": "behavior-1",
+      "evidenceType": "behavioral",
+      "artifact": "behavioral.txt",
+      "observation": "Validator-only syntax exercise; not an audit observation."
+    }
+  ],
+  "journey": [
+    { "gate": "Discover", "status": "observed", "evidenceIds": ["cold-1"], "observation": "Validator-only syntax exercise; not an audit observation." },
+    { "gate": "Understand", "status": "untested", "evidenceIds": [] },
+    { "gate": "Act", "status": "observed", "evidenceIds": ["behavior-1"], "observation": "Validator-only syntax exercise; not an audit observation." },
+    { "gate": "Recover", "status": "untested", "evidenceIds": [] },
+    { "gate": "Confirm", "status": "untested", "evidenceIds": [] }
+  ],
+  "reportPath": "required-headings.md"
+}

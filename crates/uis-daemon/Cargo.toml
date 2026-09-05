@@ -1,0 +1,21 @@
+[package]
+name = "uis-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+uis-core = { path = "../uis-core" }
+uis-runtime = { path = "../uis-runtime" }
+uis-types = { path = "../uis-types" }
+
+[dev-dependencies]
+socket2 = "0.5.10"
+
+[lints]
+workspace = true

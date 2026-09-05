@@ -1,0 +1,66 @@
+schemaVersion: "1.0"
+kind: uis-brand-snapshot
+id: example-brand
+version: 0.1.0
+provenance:
+  sourceId: fixture-brand-source
+  sourceKind: local
+  sourceRevision: fixture-1
+  contentHash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+colors:
+  - id: brand-blue
+    value: "#0F4C81"
+    name: Brand blue
+    description: Primary brand recognition color retained from the fixture source.
+  - id: neutral-ink
+    value: "#102B3A"
+    name: Neutral ink
+    description: Default dark brand neutral retained from the fixture source.
+typography:
+  families:
+    - id: ui
+      family: Inter
+      role: Interface text
+    - id: display
+      family: Fraunces
+      role: Editorial display
+  guidance:
+    - id: legible-interface
+      guidance: Prefer clear, readable interface typography over decorative display treatments.
+assets:
+  - id: primary-logo
+    kind: logo
+    path: assets/brand/primary-logo.svg
+    description: Primary fixture logo asset.
+character:
+  icon:
+    - id: clear-icons
+      guidance: Icons are restrained and supplement visible text.
+  motion:
+    - id: restrained-motion
+      guidance: Motion communicates change and respects reduced-motion preferences.
+  illustration:
+    - id: purposeful-illustration
+      guidance: Illustration clarifies a concept rather than decorating empty space.
+  photography:
+    - id: documentary-photography
+      guidance: Photography is candid, specific, and avoids generic stock imagery.
+voiceTone:
+  voice:
+    - id: direct-voice
+      guidance: Write plainly and precisely.
+  tone:
+    - id: calm-tone
+      guidance: Stay calm and constructive when explaining a consequence.
+semanticRoles:
+  - id: trusted-action
+    description: Communicates a reliable, deliberate primary action across media.
+    appliesTo:
+      - color
+      - typography
+      - icon
+x-vendor:
+  fixture:
+    note: Synthetic fixture provenance only; not a live brand-source assertion.
+    tags:
+      - fixture

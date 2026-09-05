@@ -1,0 +1,8 @@
+schemaVersion: "1"
+kind: uis-asset-intake
+id: guide-pdf
+provenance: author-declared
+asset:
+  path: assets/guide.pdf
+  format: pdf
+  sha256: sha256:4f0721b2855d0ba9449d707e357a71b818155573a87bd0b3bb57f66627230175

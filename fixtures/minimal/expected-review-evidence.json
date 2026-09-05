@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-review-evidence",
+  "bundle": {
+    "id": "strategy-results-review",
+    "path": "fixtures/minimal/review-bundle-strategy-results.yaml",
+    "sha256": "e5d50cd5334d529063793ce11c8cbc4b121603c3109a0e8cdb2708e9587020d8"
+  },
+  "materials": [
+    {
+      "id": "packet",
+      "path": "fixtures/minimal/ui-change-packet-strategy-results.yaml",
+      "sha256": "e67a4481e5121f63e6235868b160a20e6c2483e4b3bf5498b516fc2bea0da00a"
+    },
+    {
+      "id": "implementation-plan",
+      "path": "docs/BUILD-PLAN.md",
+      "sha256": "b22f5a74d1c23b35c48db53aac3ab467453896a32f4f8963504d8f327f18d4ed"
+    },
+    {
+      "id": "code-diff",
+      "path": "review/strategy-results/code.diff",
+      "sha256": "202a1296762316edb8f5a04bdbd4e0b6ac55a24282cb5e2c06343d72508f19af"
+    },
+    {
+      "id": "presentation-diff",
+      "path": "review/strategy-results/presentation.diff",
+      "sha256": "914d5de21d5400ada39c2393c7f30c95d05a299a30ae7ce26d998dc6a05cf27f"
+    },
+    {
+      "id": "contract-diff",
+      "path": "review/strategy-results/component-contract.diff",
+      "sha256": "adc7fd90c5c352c6846c4e5747aec77cd5a51ac968acec4d6df86ad26830dfc9"
+    },
+    {
+      "id": "before-wide",
+      "path": "review/strategy-results/before-wide.png",
+      "sha256": "23184bc1e1d6e6a30798a60c4a95abb4cb0c591666b9ddcd12dccc2142306359"
+    },
+    {
+      "id": "after-wide",
+      "path": "review/strategy-results/after-wide.png",
+      "sha256": "577d39a462715052fa0dc4ac41b522d850d27dc8c407e43f7e3f7764980734df"
+    },
+    {
+      "id": "visual-diff-wide",
+      "path": "review/strategy-results/wide.diff.png",
+      "sha256": "cf2031395d16129cff31d6a0aa6770bf59b734d0b76a9cc5059b4066d3bb377a"
+    },
+    {
+      "id": "accessibility-report",
+      "path": "review/strategy-results/accessibility.md",
+      "sha256": "86bdf1860b15462f85fdf6415720fc9e4d10d715d9590211665f77774390cf02"
+    },
+    {
+      "id": "overflow-report",
+      "path": "review/strategy-results/overflow.md",
+      "sha256": "096bd2cf0b47670f6ca0925e8660a2405ab15bd9b9a78c1908985fa0ba7954cc"
+    },
+    {
+      "id": "content-quality-report",
+      "path": "review/strategy-results/content-quality.md",
+      "sha256": "28730dc532a77918f797c88a938838453b0ce37b39c9f748c20667613481f108"
+    },
+    {
+      "id": "responsive-report",
+      "path": "review/strategy-results/responsive.md",
+      "sha256": "964cde4131b3926790352cd9a3b1295bd725a6a062b016749d80d499e6d22d8f"
+    },
+    {
+      "id": "consumer-impact-report",
+      "path": "review/strategy-results/consumer-impact.md",
+      "sha256": "9fea582982ba808a673304aec7eda2d015a8299cf8648b9686b3e243c5c32bf3"
+    },
+    {
+      "id": "external-skill-finding",
+      "path": "review/strategy-results/novice-audit.md",
+      "sha256": "416b7d529af5a3f847dfd5b750f388138662616790d8b5ceb71a186a5769e0b8"
+    }
+  ]
+}

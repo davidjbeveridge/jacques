@@ -1,0 +1,1 @@
+fixture-external-skill-finding

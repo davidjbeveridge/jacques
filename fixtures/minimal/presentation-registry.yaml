@@ -1,0 +1,27 @@
+schemaVersion: "1.0"
+kind: uis-presentation-registry
+id: minimal-presentation
+version: 0.1.0
+defaultMode: light
+modes:
+  - id: light
+  - id: dark
+    extends: light
+variables:
+  - id: color.canvas
+    type: color
+    values:
+      light: "#ffffff"
+      dark: "#102b3a"
+    editable: true
+    projections:
+      css:
+        customProperty: --uis-color-canvas
+  - id: color.text.primary
+    type: color
+    values:
+      light: "#102b3a"
+      dark: "#f7fafc"
+    editable: true
+x-example-vendor:
+  preserved: true

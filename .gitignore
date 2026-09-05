@@ -1,0 +1,23 @@
+/target/
+/fuzz/artifacts/
+/studio/presentation-studio/node_modules/
+/studio/presentation-studio/dist/
+/studio/presentation-studio/*.tsbuildinfo
+/studio/presentation-studio/vite.config.js
+/studio/presentation-studio/vite.config.d.ts
+/.ui-system/cache/
+/.ui-system/sessions/
+/.ui-system/previews/
+/.ui-system/captures/
+/.ui-system/locks/
+.DS_Store
+
+# Development dependencies and host-local state
+**/node_modules/
+**/target/
+**/.next/
+**/dist/
+.env
+.env.*
+!.env.example
+/.ui-system/

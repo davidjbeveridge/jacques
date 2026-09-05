@@ -1,0 +1,14 @@
+schemaVersion: "1"
+kind: uis-context-packet
+id: local-ui-context
+consumers:
+  - stitch
+  - claude
+  - codex
+  - cursor
+  - github-copilot
+materials:
+  - id: interaction-principles
+    path: fixtures/context-packet/v1/materials/interaction-principles.md
+    sha256: sha256:b2d5737faae71d18bc0e8d8791beee29ac2b03520076d06f19a42330834e9361
+x-authoring-note: checked-in-local-only

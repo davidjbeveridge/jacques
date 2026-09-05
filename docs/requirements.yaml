@@ -1,0 +1,1465 @@
+schemaVersion: "1.0"
+kind: uis-requirements
+source: docs/UIS-SPEC.md
+coverage: reconciled-blocks
+requirements:
+  - id: SPEC-001
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 43
+    sourceEndLine: 54
+    sourceHash: sha256:37b8e4114d1e44c02641017b9f0248cd88dd1a1cdce9ed9d20ac640882022ece
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-002
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 123
+    sourceEndLine: 158
+    sourceHash: sha256:b3ecd05a4d676309d44d6557c715fc582b7d579d875560877e66ca5255b3d335
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-003
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 164
+    sourceEndLine: 194
+    sourceHash: sha256:29400ff6d7664b070592702685c91fc3cd174d096de7db620c0359d3d12f2200
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-004
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 260
+    sourceEndLine: 260
+    sourceHash: sha256:aebbf94962bdd63b3cb31fc731c664098d1395897ca4bf2142501f80563697d4
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-005
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 280
+    sourceEndLine: 280
+    sourceHash: sha256:ec00cdabd7b1bef93643a87b3415a35f210a8318d4e19b9f354cef100234f61f
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-006
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 284
+    sourceEndLine: 288
+    sourceHash: sha256:e28163774608002537e9c7884726033ab0cebcb23fb429f4a75448e541028436
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-007
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 314
+    sourceEndLine: 314
+    sourceHash: sha256:8a7d9ed861a7bba61e18c26d33d90c6b0e40741426ab1d4af0e5ee7bc4631d5e
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-008
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 322
+    sourceEndLine: 322
+    sourceHash: sha256:d7f0cb21cb5645426350223b414a52628dd90ea96f04834d632fce5cd778f41f
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-009
+    owner: governance
+    modality: must
+    status: planned
+    sourceStartLine: 363
+    sourceEndLine: 381
+    sourceHash: sha256:b55320e585cd00347d29f608c1b09728b9ffe69f6a4e51273879cd26b5abac72
+    acceptance:
+      - id: phase-0-acceptance
+        evidence: phase-0-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-010
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 427
+    sourceEndLine: 427
+    sourceHash: sha256:e8a6692da5b04a467f9d02bf7d521ca37d57c612cb109f13c20f21e6a2a811c2
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-011
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 591
+    sourceEndLine: 591
+    sourceHash: sha256:a7e8c82a009f5335676d1d6a709e0c1f2cd5e95bebba4c04a1f622be441fe3d8
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-012
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 597
+    sourceEndLine: 597
+    sourceHash: sha256:4af7af3d867e23d83a8796d82ccfbb2078721a2ede04ba83285dbc19a874fe45
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-013
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 650
+    sourceEndLine: 650
+    sourceHash: sha256:7a0c06d5c9bd25693421c2674f68d0dd148f35ce433ef19ad90b6adf2cf75e1c
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-014
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 668
+    sourceEndLine: 668
+    sourceHash: sha256:4eaac78a982ed75008648778731b104aac4c08d9f44c8a079e93495d5e640850
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-015
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 672
+    sourceEndLine: 672
+    sourceHash: sha256:56c2a7306b57e2668d4a143bf347805cc4a62c43553ca6a6fdbaa6a2f392646c
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-016
+    owner: design-contracts
+    modality: must
+    status: planned
+    sourceStartLine: 688
+    sourceEndLine: 693
+    sourceHash: sha256:835794a02e37b2e494cc22d796eb2dbc9f257f82d26f019d2661e0dfbd84966d
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-017
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 762
+    sourceEndLine: 762
+    sourceHash: sha256:14639ac5935e6d30935f37df71aea477926572a75f3fecb8c69268965396dd6a
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-018
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 772
+    sourceEndLine: 772
+    sourceHash: sha256:c42ceb02401448b059f9337a0cab59f4c2d6b2eae606055c6101393b2f59c514
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-019
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 778
+    sourceEndLine: 778
+    sourceHash: sha256:77ee945eae613c886f1159ce6f40ae7cfa40a5f2c6e3fb8688dac0e520769cfd
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-020
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 845
+    sourceEndLine: 852
+    sourceHash: sha256:4872d17c34b0fd9a0199aac48c92dbfcd39307516749c3ed49eebd1fe2e45dcf
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-021
+    owner: repository-protocol
+    modality: must
+    status: planned
+    sourceStartLine: 1013
+    sourceEndLine: 1023
+    sourceHash: sha256:fcf6349c7fb540f1e6a6ecd60a39c520bbd83814bb898c9deaf73a8415e5c1eb
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-022
+    owner: kernel-runtime
+    modality: must
+    status: planned
+    sourceStartLine: 1031
+    sourceEndLine: 1031
+    sourceHash: sha256:f00d3c3c246b0fb47b75d28113f429d0c2f681096106f6c624dcebc14512b0bd
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-023
+    owner: kernel-runtime
+    modality: must
+    status: planned
+    sourceStartLine: 1093
+    sourceEndLine: 1093
+    sourceHash: sha256:9b40389eefc17f059b44a3a386eadc89d88a0cadc3b99db20c27d39169a9fe8d
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-024
+    owner: adapter-sdk
+    modality: must
+    status: planned
+    sourceStartLine: 1181
+    sourceEndLine: 1181
+    sourceHash: sha256:9057934d71c872fb6a07787d2edc6d36321a6eecdc4ed7223141f006f0b1a7c5
+    acceptance:
+      - id: phase-4-acceptance
+        evidence: phase-4-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-025
+    owner: adapter-sdk
+    modality: must
+    status: planned
+    sourceStartLine: 1245
+    sourceEndLine: 1261
+    sourceHash: sha256:6e3fbc39edfaef63a23879acf0765f468a1b8d55f1f2931d312597f1499058fc
+    acceptance:
+      - id: phase-4-acceptance
+        evidence: phase-4-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-026
+    owner: adapter-sdk
+    modality: must
+    status: planned
+    sourceStartLine: 1330
+    sourceEndLine: 1330
+    sourceHash: sha256:6cb332f9bd034845720d6f54473c9680715c400d837b1410eebf781dd0602fd9
+    acceptance:
+      - id: phase-4-acceptance
+        evidence: phase-4-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-027
+    owner: adapter-sdk
+    modality: must
+    status: planned
+    sourceStartLine: 1365
+    sourceEndLine: 1365
+    sourceHash: sha256:5e249980d0e577a6461495e4a2ccfaaa9b9c5ef59306b550ab52ca569444663d
+    acceptance:
+      - id: phase-4-acceptance
+        evidence: phase-4-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-028
+    owner: adapter-sdk
+    modality: must
+    status: planned
+    sourceStartLine: 1371
+    sourceEndLine: 1378
+    sourceHash: sha256:66666326e271d0c77844033a527df0ec73cf31f02d5d1fced8983506bfea5a06
+    acceptance:
+      - id: phase-4-acceptance
+        evidence: phase-4-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-029
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1459
+    sourceEndLine: 1471
+    sourceHash: sha256:5cc5b601a53cbea75a122730e7495764f3fa0c87851a8db051ca64b63d2ce136
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-030
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1510
+    sourceEndLine: 1515
+    sourceHash: sha256:6e576d53e65251858f53a99b9f7ae317dd1f72406c0e3b273b4ac8fc5fda9490
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-031
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1548
+    sourceEndLine: 1548
+    sourceHash: sha256:11b21344e3d1f34e18a409d55256cb1394484411cc96fae6cd580677062cba7e
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-032
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1573
+    sourceEndLine: 1573
+    sourceHash: sha256:a1454a6bcf12585fc6e35c81fac583c2bf094a086f41e3dd0f8f7dad625d7e33
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-033
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1584
+    sourceEndLine: 1596
+    sourceHash: sha256:7f6eabc7b0261e2426c847bf03be34889ae3e832a50956de43093f984dbe4095
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-034
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1600
+    sourceEndLine: 1600
+    sourceHash: sha256:b83ded5ed7f330d54038e1ee025a85d8410e4fd5b01df8d048b0de05e6d51c47
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-035
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1612
+    sourceEndLine: 1612
+    sourceHash: sha256:b92a1b260ba85186381a5a9dbcf72a837977e7ebb3173dfa8559c35664e119ed
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-036
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1640
+    sourceEndLine: 1640
+    sourceHash: sha256:efc6a3e911beee53ac5676ddb8938ad3469c9ed5cf3a77ca5cde735f24e5ea23
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-037
+    owner: design-source-interop
+    modality: must
+    status: planned
+    sourceStartLine: 1672
+    sourceEndLine: 1672
+    sourceHash: sha256:161eabcca24a20640ae928d2b8acd2a3ec9bce65e06302fb7808421c4d81e731
+    acceptance:
+      - id: phase-9-acceptance
+        evidence: phase-9-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-038
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1745
+    sourceEndLine: 1745
+    sourceHash: sha256:9ced19950e8480e631f27a32cb71e114e458b65af5a85f266004fbc392b4f72a
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-039
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1747
+    sourceEndLine: 1747
+    sourceHash: sha256:c38891281860f4bdc21b03307d986b2b1d944443a15f1ae6b2833854e576346d
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-040
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1771
+    sourceEndLine: 1771
+    sourceHash: sha256:a136712421c3a38f4fc59822aded926d25d7d1ae4ce7dcba1c96f80d64811e7c
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-041
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1775
+    sourceEndLine: 1782
+    sourceHash: sha256:834f239af5123283b5eb459035bff5142a7bc0923cd3faecc044118e1acf8b1a
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-042
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1786
+    sourceEndLine: 1795
+    sourceHash: sha256:2802e809e675a09f83351644b89cd5f6a1405f84047f6a20dd306d9d60525f08
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-043
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1831
+    sourceEndLine: 1841
+    sourceHash: sha256:e42cb397943d83a71e1b437c10b6c36cde6d076b33df04cd3869b7b2ccb85f13
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-044
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1937
+    sourceEndLine: 1937
+    sourceHash: sha256:93ebfa8c7159b796ea590a4c56789bc8badbfd1e4f026f0eae65358f5a464351
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-045
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 1957
+    sourceEndLine: 1957
+    sourceHash: sha256:80b753a832b5c81888f28ec9253afb2b3f9ad7a04600778dca0e4732c27c995b
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-046
+    owner: brand-registry
+    modality: must
+    status: planned
+    sourceStartLine: 2008
+    sourceEndLine: 2008
+    sourceHash: sha256:ad5f50b5f994f6110e10025d6ab74f7b9a0be87db340724f03ced029711548c5
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-047
+    owner: presentation-studio
+    modality: must
+    status: planned
+    sourceStartLine: 2069
+    sourceEndLine: 2092
+    sourceHash: sha256:b15039b907d3c67f836b92dc3083e0394f887b9689ea279279864a8232c5a82f
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-048
+    owner: presentation-studio
+    modality: must
+    status: planned
+    sourceStartLine: 2125
+    sourceEndLine: 2131
+    sourceHash: sha256:6b9f108c57a72f95e96f8a4593393a561731cab94d70a182efc548cc5bc4d99a
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-049
+    owner: presentation-studio
+    modality: must
+    status: planned
+    sourceStartLine: 2161
+    sourceEndLine: 2172
+    sourceHash: sha256:f712f2f5a18191aaa826128f6987768a2da21374e8b6f2551be739250fecc48e
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-050
+    owner: presentation-studio
+    modality: must
+    status: planned
+    sourceStartLine: 2176
+    sourceEndLine: 2185
+    sourceHash: sha256:33ad715eaa9d8a08207ae72fe27e598b007b732090098c1e01a4d13341637c61
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-051
+    owner: presentation-studio
+    modality: must
+    status: planned
+    sourceStartLine: 2187
+    sourceEndLine: 2187
+    sourceHash: sha256:b9440fd25771aeaf6de4e56ca7f7e2cb3e6cad1131e61e6aed5ae610cadd35b0
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-052
+    owner: uis-mcp
+    modality: must
+    status: planned
+    sourceStartLine: 2203
+    sourceEndLine: 2203
+    sourceHash: sha256:84435dba373434d82e583007de470f3e627c8c40e49db5401ecb38a4188dca47
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-053
+    owner: uis-mcp
+    modality: must
+    status: planned
+    sourceStartLine: 2207
+    sourceEndLine: 2215
+    sourceHash: sha256:5a9e6bd8e0397f5aaab403bb2cf4a0cc17e9bffae7ebe28b60a3fd100beae4b8
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-054
+    owner: uis-mcp
+    modality: must
+    status: planned
+    sourceStartLine: 2276
+    sourceEndLine: 2284
+    sourceHash: sha256:fd5e9f98c1c6ec9bbd04a0bd0e9b8560a4b6509923b23a20e59ed78dfa6e0569
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-055
+    owner: uis-cli
+    modality: must
+    status: planned
+    sourceStartLine: 2302
+    sourceEndLine: 2302
+    sourceHash: sha256:063fd27a6c4ef1265dc4d94b54c577e3fbe0e5389809ab979588b399482b49c5
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-056
+    owner: uis-cli
+    modality: must
+    status: planned
+    sourceStartLine: 2313
+    sourceEndLine: 2313
+    sourceHash: sha256:631408c140bef8394e853aefd87acdc2b7a0f1b279b84eb9ff9c48c43c43e843
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-057
+    owner: uis-cli
+    modality: must
+    status: planned
+    sourceStartLine: 2320
+    sourceEndLine: 2320
+    sourceHash: sha256:f6366d53dfa7c521403cbe7fe363d7f594d334a48735ee291de4790cc5bc91d3
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-058
+    owner: skills-plugin
+    modality: must
+    status: planned
+    sourceStartLine: 2572
+    sourceEndLine: 2572
+    sourceHash: sha256:da04394d665b81fd01c24bc28c991c6ebd6652f08ca60fb2ec1be73c881dbaf4
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-059
+    owner: skills-plugin
+    modality: must
+    status: planned
+    sourceStartLine: 2627
+    sourceEndLine: 2627
+    sourceHash: sha256:04214a061a6b3030eef69426efe23e36c48c7e3454f1f00285e07531f05833d1
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-060
+    owner: skills-plugin
+    modality: must
+    status: planned
+    sourceStartLine: 2638
+    sourceEndLine: 2638
+    sourceHash: sha256:c43bda597fa8fd0e9c70fada55905d191095ec30c0493a86c97c47443b6ed1ad
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-061
+    owner: harness-integration
+    modality: must
+    status: planned
+    sourceStartLine: 2741
+    sourceEndLine: 2741
+    sourceHash: sha256:9beac50974b62f71a2bebea09db0935ee53dc9a9a146cefec7caaef33abd4152
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-062
+    owner: harness-integration
+    modality: must
+    status: planned
+    sourceStartLine: 2743
+    sourceEndLine: 2743
+    sourceHash: sha256:383f073206f4085098df80f8972ff938b9a231a86e4423a18d44ddb4cee03bc5
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-063
+    owner: harness-integration
+    modality: must
+    status: planned
+    sourceStartLine: 2758
+    sourceEndLine: 2768
+    sourceHash: sha256:eaa81144d8c3972ce5497afb86aca5c0137bf6c28b93d13b53d1efa457da2932
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-064
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3148
+    sourceEndLine: 3148
+    sourceHash: sha256:a7fcc30a46c1b8707e4fb4acadc4a40c2f39c8ec8164b006d637505167543be9
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-065
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3150
+    sourceEndLine: 3150
+    sourceHash: sha256:4c37771223b7619252c230f79b6d0cb456279b217d35b9072d088e1664c4b3dc
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-066
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3199
+    sourceEndLine: 3199
+    sourceHash: sha256:f0109c05eef9eaf52691a44ee899802be14a2670b2e97de1e67e4a286035fecc
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-067
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3314
+    sourceEndLine: 3322
+    sourceHash: sha256:351c84a4d826bd9a890afd5a1a9878d41080735c68b706736080226496d4b045
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-068
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3389
+    sourceEndLine: 3401
+    sourceHash: sha256:70868e110428de3a7bfffcfa0e5c55a2fe4800e11d425df9baf77f37e27e50e9
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-069
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3422
+    sourceEndLine: 3433
+    sourceHash: sha256:665656e8f684d53a54e48b5fe34ca58ec76bde4307ac83a2685c3cfe0cbdbdd5
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-070
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3453
+    sourceEndLine: 3453
+    sourceHash: sha256:9ab242c6a04a68136c2435d3dffc5afc498fccb51ff50f4f01a0120b616f5256
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-071
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3459
+    sourceEndLine: 3459
+    sourceHash: sha256:084a552c95335b59d9667303ca82ec72b17b753604be8a4a399e8b0e113bb5af
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-072
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3465
+    sourceEndLine: 3484
+    sourceHash: sha256:6cad7cb1d9c018def47ab5fe74532caaaad9d81fd212e2566ec4b30bf90d273b
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-073
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3598
+    sourceEndLine: 3598
+    sourceHash: sha256:1f31cd93444f171c025f7ef1ebdd97aa88ff9cbfc6bae9d5e21593925b0105e9
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-074
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3666
+    sourceEndLine: 3679
+    sourceHash: sha256:b1fdbf0661c812600b1984b6ff54e447361593c2fc11bc98a1c03d7292223f09
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-075
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 3883
+    sourceEndLine: 3903
+    sourceHash: sha256:894aa40223f91015bd32c50ea27e43410e0efc530946bf5aabf31490ce2f46f9
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-076
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 4018
+    sourceEndLine: 4043
+    sourceHash: sha256:960ee0f6a71f019739bc58797cf50dd0eb2fe77d6749e0fa90682e325bbb9ddf
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-077
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 4092
+    sourceEndLine: 4105
+    sourceHash: sha256:043656051c3468846fe307959a1a12f09b488980ceae9648657575b2fa083742
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-078
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 4147
+    sourceEndLine: 4172
+    sourceHash: sha256:7c8817983d5033330e48e17cbb735172a285557d2a18e46682fa2df42cb68e78
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-079
+    owner: application-policy
+    modality: must
+    status: planned
+    sourceStartLine: 4176
+    sourceEndLine: 4176
+    sourceHash: sha256:4947a70325d2771ad31e1b89648e9e4d632ebf418fc1a78ecfc73509b7b84376
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-080
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4207
+    sourceEndLine: 4207
+    sourceHash: sha256:bfd63ed94bf3dc379cced4cb0d63127bbfbcdac5cde05a11d03d93e1ceaff8d3
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-081
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4253
+    sourceEndLine: 4269
+    sourceHash: sha256:91c64ee49b8d8dfdf6c5cdda7f71f34562bed872a200e138d0d1a65701bc48f1
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-082
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4343
+    sourceEndLine: 4343
+    sourceHash: sha256:99e124a085a8ca8f139ffa01d1fa99c276dcc7962aebf1e036f453567f65c2e5
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-083
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4345
+    sourceEndLine: 4345
+    sourceHash: sha256:1f2193ce92459f8d9f9c572d732895cc98d5bebcc8b639dba84c9d8495c8e297
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-084
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4450
+    sourceEndLine: 4450
+    sourceHash: sha256:6ffd023a68d82c94a11e8cfccda412bb318f9b1bfac70091cb25b10236401690
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-085
+    owner: validation-ci
+    modality: must
+    status: planned
+    sourceStartLine: 4507
+    sourceEndLine: 4507
+    sourceHash: sha256:1489c3be0f4fb2780a41e6f593e4f5a435a1894e9a764d1af5a629973487e620
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-086
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4533
+    sourceEndLine: 4540
+    sourceHash: sha256:4c54005541f520deade27a8518f57b56348633c1e87b28a8e2c7724d2571bb20
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-087
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4560
+    sourceEndLine: 4560
+    sourceHash: sha256:25a3101df741f790014f8ecace691e2a6f174babd5f322416678ce5af562cfbd
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-088
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4564
+    sourceEndLine: 4571
+    sourceHash: sha256:93ada7ea5585d9062481f5e74fed7590d2c202f387a7e485e9008eb335c31964
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-089
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4573
+    sourceEndLine: 4573
+    sourceHash: sha256:737ccf38d6a478cafcb48602829d1cb2227607019ed436a560d963d7d4710614
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-090
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4581
+    sourceEndLine: 4590
+    sourceHash: sha256:e28063205cbd39637b1ba693b5e4358e897ff10eab1e5dde9632621abce1d946
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-091
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4594
+    sourceEndLine: 4594
+    sourceHash: sha256:c601aaad4a757f6e31d8c768e23deb5c8aca378e42940ec886e307f22866512a
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-092
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4637
+    sourceEndLine: 4643
+    sourceHash: sha256:09b936651877b4285a99532faea511167b394cf3821c3bd34c3bd9e18880a32f
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-093
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4669
+    sourceEndLine: 4675
+    sourceHash: sha256:8f7ba3901a9589c49123c9c7c691166f72b35278374b232ddd7b6b2a508e303d
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-094
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4681
+    sourceEndLine: 4681
+    sourceHash: sha256:5d0041d7e0d625a34f64dc5a83536cb235ac13cef94ef4150edcc2170db8aeaf
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-095
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4695
+    sourceEndLine: 4695
+    sourceHash: sha256:5b45593320cabe86b1d716b6ea59f1adbd82ed90e433c1801df7b54bbb21ddff
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-096
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4705
+    sourceEndLine: 4716
+    sourceHash: sha256:003b00ae480c3fea2e1f96694cb9e20dc6abefd970e9def50f28f9c8f5b72d1f
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-097
+    owner: runtime-security
+    modality: must
+    status: planned
+    sourceStartLine: 4729
+    sourceEndLine: 4736
+    sourceHash: sha256:f4a1ec280dad2fdeb299bb84c754870a0b28f9fec7ed1c95d1e8db1fbb420bfe
+    acceptance:
+      - id: phase-1-acceptance
+        evidence: phase-1-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: SPEC-098
+    owner: distribution
+    modality: must
+    status: planned
+    sourceStartLine: 4785
+    sourceEndLine: 4785
+    sourceHash: sha256:f485be4e3fc5351eb55403c75b6b0575432a071be4d69f83d6e3d2ff8113daae
+    acceptance:
+      - id: phase-11-acceptance
+        evidence: phase-11-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+
+# Independently classified commitments use the source-preserving candidate
+# ledger for range/hash validation. They are not uppercase-block entries.
+independentRequirements:
+  - id: IMP-001
+    owner: skills-plugin
+    modality: implicit
+    status: planned
+    sourceStartLine: 2629
+    sourceEndLine: 2636
+    sourceHash: sha256:275b4e81d5b377ddfcd25ab80d966b6b3b76faf6c5579fbb38e64873b46c2ebb
+    acceptance:
+      - id: phase-3-acceptance
+        evidence: phase-3-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-002
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3570
+    sourceEndLine: 3581
+    sourceHash: sha256:afe29626de7a96d107cb0a50309c771c0398c3156e98d54461938b8ba0514f84
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-003
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3681
+    sourceEndLine: 3694
+    sourceHash: sha256:5a74db7b127c3cb97bb24349c400a970c44e0da4d1cadefa1a01402104bc3c1b
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-004
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 3721
+    sourceEndLine: 3734
+    sourceHash: sha256:5dd60ad301628e8e7bf5bdabaf9e55d9d06b30b3f1f5f0322a08d0dcf63c16e0
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-005
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3774
+    sourceEndLine: 3779
+    sourceHash: sha256:f8c85fca7c1a6de389e59ce24b50189cb8681161f6436ce773ecf5ed3df85ea1
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-006
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3783
+    sourceEndLine: 3788
+    sourceHash: sha256:1f95fc44290964ae056c4aef0f09ccd5229ebf46160b75cb581b69acf9c991ec
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-007
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3801
+    sourceEndLine: 3808
+    sourceHash: sha256:cc4c5e88d1cafe0236e861b1246799e1f2cdac410f1859d9f8e815c8471b8259
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-008
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 3905
+    sourceEndLine: 3905
+    sourceHash: sha256:68039a1e1d7145864b87f6d14c29d96a7fe3ae215e764758b79cbb3d38cc02dc
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-009
+    owner: application-policy
+    modality: implicit
+    status: planned
+    sourceStartLine: 3929
+    sourceEndLine: 3939
+    sourceHash: sha256:613b7da18000b4897017bc8efdc50fea70157e8f5218de0043b62cd4c360103a
+    acceptance:
+      - id: phase-2-acceptance
+        evidence: phase-2-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-010
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 4297
+    sourceEndLine: 4314
+    sourceHash: sha256:1105a81a70aa42695edf74570b705411cc4606f052d85c1f4a77bbcafb28ea0b
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-011
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 4444
+    sourceEndLine: 4444
+    sourceHash: sha256:547f8ce8444260e378ca07aaf1db5c444b825edc3d099b64a34694960feef521
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-012
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 4525
+    sourceEndLine: 4525
+    sourceHash: sha256:a965633442f0a86f5b3847b84bb8bc2a235cd6e1dfd25e643249d678910554cf
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-013
+    owner: validation-ci
+    modality: implicit
+    status: planned
+    sourceStartLine: 4816
+    sourceEndLine: 4826
+    sourceHash: sha256:d4936a22e816ddef75684b38a6ade7f934224ad76cc1f006f86e49c3ffdde5bb
+    acceptance:
+      - id: phase-12-acceptance
+        evidence: phase-12-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md
+  - id: IMP-014
+    owner: presentation-studio
+    modality: implicit
+    status: planned
+    sourceStartLine: 5546
+    sourceEndLine: 5557
+    sourceHash: sha256:a3222b15a0f2750a9626557e1c47e19516c4467f9cde25c603bf35daa7af8e04
+    acceptance:
+      - id: phase-5-acceptance
+        evidence: phase-5-deterministic-evidence
+        refs:
+          - docs/BUILD-PLAN.md
+          - docs/RELEASE-GATES.md

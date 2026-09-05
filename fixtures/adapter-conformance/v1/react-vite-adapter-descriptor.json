@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "uis-adapter-descriptor",
+  "adapter": {
+    "id": "uis/react",
+    "version": "0.1.0"
+  },
+  "protocolVersions": [
+    "1.0.0"
+  ],
+  "capabilities": [
+    "detect",
+    "indexComponents",
+    "generatePresentationBindings",
+    "validateStaticStructure",
+    "buildFixturePlan",
+    "capturePlan",
+    "testPlan"
+  ],
+  "surfaces": [
+    "react"
+  ],
+  "requiredExecutables": [],
+  "paths": {
+    "read": [
+      "app",
+      "package.json",
+      "src",
+      "vite.config.js",
+      "vite.config.ts"
+    ],
+    "write": [
+      ".ui-system",
+      "app",
+      "src"
+    ]
+  },
+  "discoveryStatus": "declared"
+}

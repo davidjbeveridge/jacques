@@ -1,0 +1,8 @@
+schemaVersion: 1
+kind: uis-html-intake
+html:
+  path: artifacts/local-capture.html
+  contentType: text/html
+  digest: sha256:44b76b25dee30a1ba82c6386b383fe777a64a467a6084ad298e9535c1f48d345
+  x-fixture-note: retained-but-not-projected
+x-fixture: retained-but-not-projected

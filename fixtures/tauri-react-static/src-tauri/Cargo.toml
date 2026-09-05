@@ -1,0 +1,16 @@
+[package]
+name = "uis-tauri-react-fixture"
+version = "0.0.0"
+description = "Pinned UIS Tauri plus React desktop fixture"
+authors = ["UIS contributors"]
+license = "Apache-2.0"
+edition = "2024"
+rust-version = "1.85"
+
+[build-dependencies]
+tauri-build = "=2.6.3"
+
+[dependencies]
+tauri = { version = "=2.11.5", features = [] }
+
+[workspace]

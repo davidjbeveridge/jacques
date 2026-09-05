@@ -1,0 +1,68 @@
+schemaVersion: "1.0"
+kind: uis-review-bundle
+id: strategy-results-review
+version: 0.1.0
+title: Strategy results status review
+changePacket:
+  id: packet
+  path: fixtures/minimal/ui-change-packet-strategy-results.yaml
+  description: Authored change-packet reference.
+implementationPlan:
+  id: implementation-plan
+  path: docs/BUILD-PLAN.md
+  description: Authored implementation-plan reference.
+codeDiff:
+  id: code-diff
+  path: review/strategy-results/code.diff
+  description: Declared code-diff reference.
+presentationDiff:
+  id: presentation-diff
+  path: review/strategy-results/presentation.diff
+  description: Declared presentation-diff reference.
+componentContractDiff:
+  id: contract-diff
+  path: review/strategy-results/component-contract.diff
+  description: Declared component-contract-diff reference.
+beforeScreenshots:
+  - id: before-wide
+    comparisonId: wide-ready
+    path: review/strategy-results/before-wide.png
+    description: Declared before screenshot reference.
+afterScreenshots:
+  - id: after-wide
+    comparisonId: wide-ready
+    path: review/strategy-results/after-wide.png
+    description: Declared after screenshot reference.
+visualDiffs:
+  - id: visual-diff-wide
+    beforeScreenshotId: before-wide
+    afterScreenshotId: after-wide
+    path: review/strategy-results/wide.diff.png
+    description: Declared visual-diff reference.
+accessibilityReport:
+  id: accessibility-report
+  path: review/strategy-results/accessibility.md
+  description: Declared accessibility-report reference.
+overflowReport:
+  id: overflow-report
+  path: review/strategy-results/overflow.md
+  description: Declared overflow-report reference.
+contentQualityReport:
+  id: content-quality-report
+  path: review/strategy-results/content-quality.md
+  description: Declared content-quality-report reference.
+responsiveReport:
+  id: responsive-report
+  path: review/strategy-results/responsive.md
+  description: Declared responsive-report reference.
+consumerImpactReport:
+  id: consumer-impact-report
+  path: review/strategy-results/consumer-impact.md
+  description: Declared consumer-impact-report reference.
+externalSkillFindings:
+  - id: external-skill-finding
+    path: review/strategy-results/novice-audit.md
+    description: Declared external-skill finding reference.
+finalVerdict:
+  status: pending
+  rationale: Review material is indexed for a human reviewer; this declaration makes no evidence claim.

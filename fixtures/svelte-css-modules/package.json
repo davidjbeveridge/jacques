@@ -1,0 +1,14 @@
+{
+  "name": "uis-svelte-vite-bindings-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:ssr": "vite build --config vite.ssr-client.config.ts --outDir dist/client --manifest && vite build --config vite.ssr-server.config.ts --ssr src/entry-server.ts --outDir dist/server",
+    "serve:ssr": "node server.mjs"
+  },
+  "dependencies": { "svelte": "5.56.10" },
+  "devDependencies": { "@sveltejs/vite-plugin-svelte": "7.3.0", "vite": "8.2.2" }
+}

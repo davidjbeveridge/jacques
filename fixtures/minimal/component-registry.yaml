@@ -1,0 +1,17 @@
+schemaVersion: "1.0"
+kind: uis-component-registry
+id: product-components
+version: 1.0.0
+components:
+  - id: button
+    contractPath: fixtures/minimal/component-contract-button.yaml
+    contractVersion: 0.1.0
+    status: active
+    ownership: shared
+    layer: interactive-primitive
+    consumers:
+      - id: account-summary
+        versionRequirement: ">=0.1.0, <1.0.0"
+    impactRoots:
+      - presentation.action
+      - accessibility.focus

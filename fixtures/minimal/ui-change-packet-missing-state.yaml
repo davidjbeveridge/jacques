@@ -1,0 +1,58 @@
+schemaVersion: "1.0"
+kind: uis-ui-change-packet
+id: diagnostic-packet
+version: 0.1.0
+title: Validate missing fixture state
+workflowStage: design
+approvalStatus: draft
+desiredOutcome: A deterministic missing-state diagnostic.
+audience: [developer]
+currentProblem: The fixture names a state that does not exist.
+informationHierarchy: []
+contentRequirements: []
+states:
+  - id: ready
+    kind: ready
+    description: The screen is ready.
+interactions: []
+flow:
+  startState: ready
+  steps: []
+responsive:
+  capabilityProfiles: [authoring]
+  collapseOrder: [preserve-primary-content]
+accessibility:
+  requirements: [correct-semantics]
+dataRequirements: []
+existingComponents: []
+newComponentCandidates: []
+presentationChanges: []
+affectedSurfaces:
+  - surfaceId: web
+    impact: primary
+    notes: The fixture exists only for deterministic diagnostics.
+risks: []
+fixtureRequirements:
+  - id: missing-state-fixture
+    surfaceId: web
+    viewport: narrow
+    stateIds: [missing-state, ready]
+    stressModes:
+      - empty
+      - normal
+      - long
+      - unbroken-long
+      - missing
+      - large-positive
+      - large-negative
+      - zero
+      - long-decimal
+      - pseudo-localized
+      - unusual-punctuation
+      - long-word
+  - id: ready-wide-fixture
+    surfaceId: web
+    viewport: wide
+    stateIds: [ready]
+    stressModes: [normal]
+acceptanceCriteria: []
