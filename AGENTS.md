@@ -1,4 +1,36 @@
-# ChatGPT project context
+# UIS execution policy
+
+This is the durable source checkout. The original project mirror is preserved.
+`docs/EXECUTION-PLAN.md` controls current sequencing; `docs/UIS-SPEC.md` retains
+the full product scope. The older BUILD-PLAN remains traceability, not an
+instruction to resume an unbounded phase-completion loop.
+
+- One named milestone per run; no unbounded goal. Stop after verification or a
+  concrete blocker. No speculative scope growth or repeat audits.
+- Use deterministic search, generators, hashes, builds, tests and packaging
+  before agents. No LLM for a known mechanical transformation.
+- One coordinator and at most one implementation worker by default. New bounded
+  coordinators: Terra High for decisions, Medium for settled integration.
+  Current root settings are host-owned; do not claim or make global changes.
+- Worker: Luna Medium. Spark Medium for mechanical volume/inventories only when
+  available; do not silently replace exhausted Spark with a premium agent.
+- Terra High review only for a named consequential unresolved risk. Terra Ultra
+  for a concrete hard diagnosis; Sol Max only after demonstrated Terra failure.
+  No automatic model-review chain after deterministic checks pass.
+- Fresh compact worker packets: objective, files, exemplar, decisions,
+  exclusions, acceptance command, stop condition. No full-history forks, no
+  child delegation. Reuse one worker for at most one repair pass before triage.
+- Checkpoint at 12 cycles without an edit or relevant passing check; narrow the
+  approach. Avoid unchanged polling and repeated whole-plan/spec reads.
+- Gemini/local workers are optional until authenticated inventory and a pilot
+  pass. Never silently switch providers, spend reset credits, buy credits or
+  use a paid API fallback. Preserve quota for other projects.
+- Targeted checks while editing; affected integration gates once at close;
+  full gates at release or as required by the owning repository.
+- Preserve safe writes, drift checks and ownership. Keep application-specific
+  changes in the consumer and obey its own worktree and release requirements.
+
+## Historical project context
 
 This directory is a local mirror of the ChatGPT project “AI UI Work”.
 

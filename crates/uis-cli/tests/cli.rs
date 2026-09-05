@@ -9373,6 +9373,140 @@ fn stitch_import_refuses_linked_or_oversized_manifest_before_generic_workspace_l
     fs::remove_file(external).expect("external manifest should remove");
 }
 
+#[test]
+fn next_bindings_plan_apply_validate_reapply_and_drift_refusal() {
+    let root = next_bindings_workspace("next-bindings");
+    let workspace = root.to_str().expect("workspace path");
+    let plan_path = root.join("plan.json");
+    let plan = run_cli(&[
+        "generate",
+        "next-bindings",
+        "plan",
+        "--workspace",
+        workspace,
+        "--surface",
+        "web",
+        "--json",
+    ]);
+    assert!(
+        plan.status.success(),
+        "{}",
+        String::from_utf8_lossy(&plan.stderr)
+    );
+    let plan_json: serde_json::Value = serde_json::from_slice(&plan.stdout).expect("plan JSON");
+    assert_eq!(
+        plan_json["targetPath"],
+        "apps/web/app/uis.presentation.generated.css"
+    );
+    assert_eq!(plan_json["inputs"].as_array().expect("inputs").len(), 12);
+    fs::write(&plan_path, &plan.stdout).expect("plan write");
+    let apply = run_cli(&[
+        "generate",
+        "next-bindings",
+        "apply",
+        "--workspace",
+        workspace,
+        "--plan-file",
+        plan_path.to_str().expect("plan path"),
+        "--json",
+    ]);
+    assert!(apply.status.success());
+    let repeat = run_cli(&[
+        "generate",
+        "next-bindings",
+        "apply",
+        "--workspace",
+        workspace,
+        "--plan-file",
+        plan_path.to_str().expect("plan path"),
+        "--json",
+    ]);
+    assert!(repeat.status.success());
+    assert_eq!(
+        serde_json::from_slice::<serde_json::Value>(&repeat.stdout).expect("repeat JSON")["outcome"],
+        "unchanged"
+    );
+    assert!(
+        run_cli(&[
+            "generate",
+            "next-bindings",
+            "validate",
+            "--workspace",
+            workspace,
+            "--surface",
+            "web",
+            "--json"
+        ])
+        .status
+        .success()
+    );
+    fs::write(
+        root.join("apps/web/app/layout.tsx"),
+        "export default function RootLayout() {}\n",
+    )
+    .expect("layout drift");
+    assert!(
+        !run_cli(&[
+            "generate",
+            "next-bindings",
+            "apply",
+            "--workspace",
+            workspace,
+            "--plan-file",
+            plan_path.to_str().expect("plan path"),
+            "--json"
+        ])
+        .status
+        .success()
+    );
+    fs::write(
+        root.join("apps/web/app/layout.tsx"),
+        "import './uis.presentation.generated.css';\nexport default function RootLayout() {}\n",
+    )
+    .expect("layout restore");
+    fs::create_dir_all(root.join("apps/web/src/app")).expect("src app");
+    fs::write(
+        root.join("apps/web/src/app/layout.tsx"),
+        "import './uis.presentation.generated.css';\n",
+    )
+    .expect("mixed layout");
+    assert!(
+        !run_cli(&[
+            "generate",
+            "next-bindings",
+            "plan",
+            "--workspace",
+            workspace,
+            "--surface",
+            "web",
+            "--json"
+        ])
+        .status
+        .success()
+    );
+    fs::remove_dir_all(root.join("apps/web/src")).expect("remove mixed layout");
+    fs::write(
+        root.join("presentation-registry.yaml"),
+        include_str!("../../../design/presentation/registry.yaml")
+            .replace("defaultMode: light", "defaultMode: dark"),
+    )
+    .expect("registry drift");
+    assert!(
+        !run_cli(&[
+            "generate",
+            "next-bindings",
+            "apply",
+            "--workspace",
+            workspace,
+            "--plan-file",
+            plan_path.to_str().expect("plan path"),
+            "--json"
+        ])
+        .status
+        .success()
+    );
+}
+
 fn temporary_directory(label: &str) -> PathBuf {
     let sequence = TEST_SEQUENCE.fetch_add(1, Ordering::Relaxed);
     std::env::temp_dir().join(format!("uis-cli-{label}-{}-{sequence}", std::process::id()))
@@ -10111,6 +10245,65 @@ generated:
         }
         fs::copy(fixture.join(relative_path), destination).expect("fixture source should copy");
     }
+    root
+}
+
+fn next_bindings_workspace(label: &str) -> PathBuf {
+    let root = temporary_directory(label);
+    let surface = root.join("apps/web");
+    fs::create_dir_all(surface.join("app")).expect("app directory");
+    fs::create_dir_all(surface.join("src/app")).expect("src app directory");
+    fs::write(
+        root.join("ui-system.yaml"),
+        format!(
+            r#"schemaVersion: "1.0"
+kind: uis-manifest
+id: next-bindings-fixture
+version: 0.1.0
+repository:
+  role: application-system
+  topology: embedded
+design:
+  entryPoints:
+    - DESIGN.md
+  registry: presentation-registry.yaml
+policy:
+  profile: uis
+  releaseChannel: development
+surfaces:
+  - id: web
+    path: apps/web
+    adapter:
+      id: uis/react
+      version: 0.1.0
+    capabilityProfile: web-default
+generated:
+  - path: apps/web/app
+    owner: web
+"#
+        ),
+    )
+    .expect("manifest");
+    fs::write(
+        root.join("DESIGN.md"),
+        include_str!("../../../fixtures/minimal/DESIGN.md"),
+    )
+    .expect("design");
+    fs::write(
+        root.join("presentation-registry.yaml"),
+        include_str!("../../../design/presentation/registry.yaml"),
+    )
+    .expect("registry");
+    fs::write(
+        surface.join("package.json"),
+        r#"{"dependencies":{"next":"15","react":"19"}}"#,
+    )
+    .expect("package");
+    fs::write(
+        surface.join("app/layout.tsx"),
+        "import './uis.presentation.generated.css';\nexport default function RootLayout() {}\n",
+    )
+    .expect("layout");
     root
 }
 

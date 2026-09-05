@@ -16,7 +16,7 @@ harness and must not require replacing it.
 Use available read-only `uis` inspection, validation, registry, lockfile, and
 check commands to establish the baseline. Produce a bounded adoption or
 migration plan that names required decisions, affected surfaces, reversible
-steps, and validation evidence. Generate a patch only after explicit approval;
+steps, and validation evidence. Generate a patch when adoption or implementation is authorized in the session;
 add missing pointers rather than overwriting existing guidance. Hand approved
 design discovery to `design-ui-change`, implementation planning to
 `plan-ui-change`, and an independent check to `review-ui-change`.

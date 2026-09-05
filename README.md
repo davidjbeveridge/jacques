@@ -1,5 +1,9 @@
 # UIS
 
+Active work: **Studio adoption**, governed by [the bounded execution plan](docs/EXECUTION-PLAN.md).
+The full specification remains in scope. The legacy phase narrative below is
+reference material, not the next-task selector.
+
 UIS is the Agentic Interface System Toolkit: a local-first, deterministic
 system for defining, generating, validating, and evolving application interface
 systems across web and native surfaces.

@@ -3,8 +3,8 @@ use std::fs;
 use uis_adapter_api::{ResolvedPresentationInput, ResolvedPresentationValue};
 use uis_adapter_react::{
     CAPTURE_PLAN_PATH, DEV_BRIDGE_PATH, GENERATED_BINDINGS_PATH, ReactBuildSystem,
-    WorkspaceSnapshot, descriptor, detect, plan, plan_vite_dev_bridge,
-    plan_vite_presentation_bindings, project_resolved_presentation_bindings,
+    WorkspaceSnapshot, descriptor, detect, plan, plan_next_presentation_bindings,
+    plan_vite_dev_bridge, plan_vite_presentation_bindings, project_resolved_presentation_bindings,
 };
 use uis_core::{content_digest, validate_presentation_registry_yaml};
 
@@ -184,6 +184,63 @@ fn vite_binding_plan_is_deterministic_and_returns_only_the_css_artifact() {
         uis_core::content_digest(first.contents.as_bytes())
     );
     assert!(first.contents.contains("--uis-color-text: #102030;"));
+}
+
+#[test]
+fn next_binding_plan_accepts_exact_root_layout_and_targets_app() {
+    let snapshot = WorkspaceSnapshot::new([
+        (
+            "package.json".to_owned(),
+            r#"{"dependencies":{"next":"15","react":"19"}}"#.to_owned(),
+        ),
+        (
+            "app/layout.tsx".to_owned(),
+            "import './uis.presentation.generated.css';".to_owned(),
+        ),
+    ])
+    .expect("safe snapshot");
+    let artifact = plan_next_presentation_bindings(&snapshot, &registry()).expect("Next plan");
+    assert_eq!(artifact.path.as_str(), "app/uis.presentation.generated.css");
+}
+
+#[test]
+fn next_binding_plan_refuses_missing_ambiguous_or_unimported_layout() {
+    let package = r#"{"dependencies":{"next":"15","react":"19"}}"#;
+    for files in [
+        vec![
+            ("package.json".to_owned(), package.to_owned()),
+            (
+                "app/layout.tsx".to_owned(),
+                "import './uis.presentation.generated.css';".to_owned(),
+            ),
+            (
+                "app/layout.js".to_owned(),
+                "export default function Layout() {}".to_owned(),
+            ),
+        ],
+        vec![("package.json".to_owned(), package.to_owned())],
+        vec![
+            ("package.json".to_owned(), package.to_owned()),
+            (
+                "app/layout.tsx".to_owned(),
+                "import './uis.presentation.generated.css';".to_owned(),
+            ),
+            (
+                "app/layout.jsx".to_owned(),
+                "import './uis.presentation.generated.css';".to_owned(),
+            ),
+        ],
+        vec![
+            ("package.json".to_owned(), package.to_owned()),
+            (
+                "app/layout.tsx".to_owned(),
+                "export default function RootLayout() {}".to_owned(),
+            ),
+        ],
+    ] {
+        let snapshot = WorkspaceSnapshot::new(files).expect("safe snapshot");
+        assert!(plan_next_presentation_bindings(&snapshot, &registry()).is_err());
+    }
 }
 
 #[test]

@@ -29,7 +29,8 @@ use uis_adapter_react::{
     ADAPTER_ID as REACT_ADAPTER_ID, ADAPTER_VERSION as REACT_ADAPTER_VERSION,
     ArtifactPurpose as ReactArtifactPurpose, WorkspaceSnapshot as ReactWorkspaceSnapshot,
     detect as detect_react, index_components as index_react_components, plan as plan_react,
-    plan_vite_dev_bridge as plan_react_vite_dev_bridge, plan_vite_presentation_bindings,
+    plan_next_presentation_bindings, plan_vite_dev_bridge as plan_react_vite_dev_bridge,
+    plan_vite_presentation_bindings,
     project_resolved_presentation_bindings as project_react_resolved_presentation_bindings,
     validate_static_structure as validate_react_static,
 };
@@ -2519,6 +2520,20 @@ const REACT_VITE_INPUT_FILES: &[&str] = &[
     "src/main.tsx",
     "src/main.jsx",
 ];
+const NEXT_BINDINGS_INPUT_FILES: &[&str] = &[
+    "app/layout.js",
+    "app/layout.jsx",
+    "app/layout.ts",
+    "app/layout.tsx",
+    "next.config.js",
+    "next.config.mjs",
+    "next.config.ts",
+    "package.json",
+    "src/app/layout.js",
+    "src/app/layout.jsx",
+    "src/app/layout.ts",
+    "src/app/layout.tsx",
+];
 const VUE_VITE_INPUT_FILES: &[&str] = &[
     "package.json",
     "vite.config.ts",
@@ -2666,6 +2681,7 @@ fn generate_command(arguments: &[String]) -> Result<ExitCode, String> {
         return Err("generate requires a supported bindings or dev-bridge target".to_owned());
     };
     match target {
+        "next-bindings" => next_bindings_command(&arguments[1..]),
         "react-bindings" => bindings_command(
             ViteBindingsKind::React,
             ViteGeneratedArtifact::Bindings,
@@ -2729,6 +2745,84 @@ fn bindings_command(
             "unknown {} operation '{unknown}'",
             artifact.command_target(kind)
         )),
+    }
+}
+
+fn next_bindings_command(args: &[String]) -> Result<ExitCode, String> {
+    let op = args
+        .first()
+        .map(String::as_str)
+        .ok_or("generate next-bindings requires 'plan', 'apply', or 'validate'")?;
+    match op {
+        "plan" | "validate" => {
+            let (workspace_path, surface_id, json) = parse_bindings_surface_options(
+                ViteBindingsKind::React,
+                ViteGeneratedArtifact::Bindings,
+                &args[1..],
+                op,
+            )?;
+            let workspace = load_workspace(&workspace_path).map_err(|e| e.to_string())?;
+            let plan = build_next_bindings_plan(&workspace, &surface_id)?;
+            let valid = matches!(&plan.before, FileState::Digest { sha256 } if sha256 == &plan.after_digest);
+            if op == "plan" {
+                if json {
+                    println!("{}", serde_json::to_string(&plan).expect("plan serializes"));
+                } else {
+                    println!("planned: {}\n- {}", plan.id, plan.target_path);
+                }
+                Ok(ExitCode::SUCCESS)
+            } else {
+                if json {
+                    println!(
+                        "{}",
+                        serde_json::json!({"schemaVersion":"uis-next-bindings-validation/v1","surfaceId":surface_id,"targetPath":plan.target_path,"expectedDigest":plan.after_digest,"actual":plan.before,"valid":valid})
+                    );
+                } else if valid {
+                    println!("valid");
+                } else {
+                    println!("stale: {}", plan.target_path);
+                }
+                Ok(if valid {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::from(1)
+                })
+            }
+        }
+        "apply" => {
+            let (workspace_path, plan_file, json) = parse_bindings_apply_options(
+                ViteBindingsKind::React,
+                ViteGeneratedArtifact::Bindings,
+                &args[1..],
+            )?;
+            let plan: GeneratedPresentationBindingsPlan =
+                serde_json::from_str(&fs::read_to_string(plan_file).map_err(|e| e.to_string())?)
+                    .map_err(|e| format!("Next.js bindings plan file is not valid JSON: {e}"))?;
+            let workspace = load_workspace(&workspace_path).map_err(|e| e.to_string())?;
+            let expected = build_next_bindings_plan(&workspace, &plan.surface_id)?;
+            ensure_bindings_plan_matches_current_inputs(ViteBindingsKind::React, &plan, &expected)?;
+            validate_generated_presentation_bindings_plan(&workspace, &plan)
+                .map_err(|e| format!("{}: {}", e.code, e.message))?;
+            let result = apply_generated_presentation_bindings(&workspace, &plan)
+                .map_err(|e| format!("{}: {}", e.code, e.message))?;
+            if json {
+                println!(
+                    "{}",
+                    serde_json::to_string(&result).expect("apply serializes")
+                );
+            } else {
+                println!(
+                    "applied: {}\n- {}",
+                    match result.outcome {
+                        GeneratedPresentationBindingsApplyOutcome::Changed => "changed",
+                        GeneratedPresentationBindingsApplyOutcome::Unchanged => "unchanged",
+                    },
+                    result.target_path
+                );
+            }
+            Ok(ExitCode::SUCCESS)
+        }
+        other => Err(format!("unknown next-bindings operation '{other}'")),
     }
 }
 
@@ -3001,46 +3095,40 @@ fn build_vite_bindings_plan(
     })?;
     let (artifact_path, css) = match (kind, artifact) {
         (ViteBindingsKind::React, ViteGeneratedArtifact::DevBridge) => {
-            let snapshot = ReactWorkspaceSnapshot::new(files.into_iter())
-                .map_err(|error| error.to_string())?;
+            let snapshot = ReactWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let artifact = plan_react_vite_dev_bridge(&snapshot, &registry)
                 .map_err(|error| error.to_string())?;
             (artifact.path.as_str().to_owned(), artifact.contents)
         }
         (ViteBindingsKind::React, ViteGeneratedArtifact::Bindings) => {
-            let snapshot = ReactWorkspaceSnapshot::new(files.into_iter())
-                .map_err(|error| error.to_string())?;
+            let snapshot = ReactWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let artifact = plan_vite_presentation_bindings(&snapshot, &registry)
                 .map_err(|error| error.to_string())?;
             (artifact.path.as_str().to_owned(), artifact.contents)
         }
         (ViteBindingsKind::Vue, ViteGeneratedArtifact::Bindings) => {
-            let snapshot =
-                WebWorkspaceSnapshot::new(files.into_iter()).map_err(|error| error.to_string())?;
+            let snapshot = WebWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let artifact =
                 plan_web_vite_presentation_bindings(&snapshot, WebFramework::Vue, &registry)
                     .map_err(|error| error.to_string())?;
             (artifact.path.as_str().to_owned(), artifact.contents)
         }
         (ViteBindingsKind::Solid, ViteGeneratedArtifact::Bindings) => {
-            let snapshot =
-                WebWorkspaceSnapshot::new(files.into_iter()).map_err(|error| error.to_string())?;
+            let snapshot = WebWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let artifact =
                 plan_web_vite_presentation_bindings(&snapshot, WebFramework::Solid, &registry)
                     .map_err(|error| error.to_string())?;
             (artifact.path.as_str().to_owned(), artifact.contents)
         }
         (ViteBindingsKind::Svelte, ViteGeneratedArtifact::Bindings) => {
-            let snapshot =
-                WebWorkspaceSnapshot::new(files.into_iter()).map_err(|error| error.to_string())?;
+            let snapshot = WebWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let artifact =
                 plan_web_vite_presentation_bindings(&snapshot, WebFramework::Svelte, &registry)
                     .map_err(|error| error.to_string())?;
             (artifact.path.as_str().to_owned(), artifact.contents)
         }
         (kind, ViteGeneratedArtifact::DevBridge) => {
-            let snapshot =
-                WebWorkspaceSnapshot::new(files.into_iter()).map_err(|error| error.to_string())?;
+            let snapshot = WebWorkspaceSnapshot::new(files).map_err(|error| error.to_string())?;
             let framework = match kind {
                 ViteBindingsKind::Vue => WebFramework::Vue,
                 ViteBindingsKind::Solid => WebFramework::Solid,
@@ -3079,6 +3167,96 @@ fn build_vite_bindings_plan(
                 .map_or("", |(parent, _)| parent),
             kind.display_name(),
             artifact.label()
+        ));
+    }
+    Ok(plan)
+}
+
+fn build_next_bindings_plan(
+    workspace: &Workspace,
+    surface_id: &str,
+) -> Result<GeneratedPresentationBindingsPlan, String> {
+    let manifest = workspace
+        .manifest()
+        .filter(|_| workspace.manifest_validation.is_valid())
+        .ok_or("ui-system.yaml must be valid before generated bindings can be planned")?;
+    let surface = manifest
+        .surfaces
+        .iter()
+        .find(|s| s.id == surface_id)
+        .ok_or_else(|| format!("surface '{surface_id}' is not declared by ui-system.yaml"))?;
+    if surface.adapter.id != REACT_ADAPTER_ID {
+        return Err(format!(
+            "surface '{surface_id}' declares adapter '{}'; next-bindings supports only '{}'",
+            surface.adapter.id, REACT_ADAPTER_ID
+        ));
+    }
+    ensure_vite_adapter_version(ViteBindingsKind::React, &surface.adapter.version)?;
+    let (surface_root, canonical_surface) =
+        validated_vite_surface_root(workspace, &surface.path, ViteBindingsKind::React)?;
+    let mut files = BTreeMap::new();
+    for relative in NEXT_BINDINGS_INPUT_FILES {
+        if let Some(source) = read_vite_input_file(
+            &surface_root,
+            &canonical_surface,
+            relative,
+            ViteBindingsKind::React,
+        )? {
+            files.insert((*relative).to_owned(), source);
+        }
+    }
+    let inputs = NEXT_BINDINGS_INPUT_FILES
+        .iter()
+        .map(|relative| {
+            let path = if surface.path == "." {
+                (*relative).to_owned()
+            } else {
+                format!("{}/{}", surface.path, relative)
+            };
+            let state =
+                files
+                    .get(*relative)
+                    .map_or(FileState::Absent, |source| FileState::Digest {
+                        sha256: content_digest(source.as_bytes()),
+                    });
+            GeneratedPresentationBindingsInput { path, state }
+        })
+        .collect::<Vec<_>>();
+    let input_digest =
+        content_digest(&serde_json::to_vec(&inputs).expect("Next input states serialize"));
+    let registry_document = read_presentation_registry(workspace)
+        .map_err(|e| e.to_string())?
+        .ok_or("generate next-bindings requires design.registry")?;
+    let registry = validate_presentation_registry_yaml(&registry_document.source)
+        .registry
+        .ok_or(
+            "the declared presentation registry is invalid; run `uis registry validate` first",
+        )?;
+    let snapshot = ReactWorkspaceSnapshot::new(files).map_err(|e| e.to_string())?;
+    let artifact =
+        plan_next_presentation_bindings(&snapshot, &registry).map_err(|e| e.to_string())?;
+    let plan = plan_generated_presentation_bindings(
+        workspace,
+        &GeneratedPresentationBindingsRequest {
+            surface_id: surface.id.clone(),
+            adapter_id: surface.adapter.id.clone(),
+            adapter_version: surface.adapter.version.clone(),
+            registry_digest: content_digest(registry_document.source.as_bytes()),
+            input_digest,
+            inputs,
+            target_filename: "uis.presentation.generated.css".to_owned(),
+            css: artifact.contents,
+        },
+    )
+    .map_err(|e| format!("{}: {}", e.code, e.message))?;
+    let expected = if surface.path == "." {
+        artifact.path.as_str().to_owned()
+    } else {
+        format!("{}/{}", surface.path, artifact.path)
+    };
+    if plan.target_path != expected {
+        return Err(format!(
+            "surface '{surface_id}' must declare generated root matching the Next.js app layout target '{expected}'"
         ));
     }
     Ok(plan)
@@ -8914,7 +9092,8 @@ fn print_help() {
         "  uis check run [--workspace <dir>] [--tier fast|ui|compatibility|release] [--changed <repository-relative-path>]... [--ci] --sarif\n    (`check run` SARIF is a diagnostics-only projection and cannot be combined with its UIS-specific --json run envelope)"
     );
     println!(
-        "  uis generate react-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate react-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate react-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate vue-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate solid-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate svelte-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate react-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]"
+        "  uis generate next-bindings plan|apply|validate --workspace <dir> [--surface <declared-id>|--plan-file <plan.json>] [--json]
+  uis generate react-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate react-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate react-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate vue-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate solid-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-bindings plan --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-bindings apply --workspace <dir> --plan-file <generated-bindings-plan.json> [--json]\n  uis generate svelte-bindings validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate react-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate vue-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate solid-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]\n  uis generate svelte-dev-bridge plan|apply|validate --workspace <dir> --surface <declared-id> [--json]"
     );
     println!(
         "  uis component registry inspect <COMPONENT-REGISTRY.yaml> [--json]\n  uis component registry validate <COMPONENT-REGISTRY.yaml> [--json|--sarif]\n    (Standalone validation SARIF is diagnostics-only, requires one safe CWD-relative regular UTF-8 path, and is mutually exclusive with --json.)"

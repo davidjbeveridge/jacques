@@ -6,8 +6,8 @@ description: Route end-to-end interface-system work for users who do not know wh
 # Interface system
 
 Use this as the default entry point for a request to adopt, change, implement,
-evolve, or review an interface system. It coordinates specialists; it does not
-duplicate them.
+evolve, or review an interface system. It loads only the specialist instructions needed for the current task.
+Specialists are procedures, not a requirement to spawn additional agents.
 
 ## Start with evidence
 
@@ -27,6 +27,8 @@ external-skill output as evidence, not authority.
 
 ## Route and hand off
 
+Keep routine changes in one agent. Delegate only a substantial independent
+batch whose setup cost is justified; never spawn an agent per workflow stage.
 Choose only the specialists needed, and give each a bounded handoff with
 inputs, allowed mutation scope, expected output, and acceptance evidence:
 
@@ -54,6 +56,14 @@ Do not inspect source before its cold pass.
 
 Read-only inspection and dry-run are defaults. A preview, plan, generated
 proposal, or passing local check is not persistence, deployment, or approval.
-Ask for explicit authorization before repository writes, external actions, or
-any scope expansion. Return completed work, deterministic evidence, observed
+Carry forward authorization already provided in the current session. Proceed
+with authorized reversible repository work; ask only for genuinely missing
+authority for external actions or material scope expansion. Return completed work, deterministic evidence, observed
 review evidence, untested conditions, deviations, and the next decision.
+
+## Keep routine iterations small
+
+Read the affected design rules and source, not the entire UIS specification.
+Use deterministic generators and targeted checks. Do not create new contracts,
+launch independent reviews, or inspect unrelated surfaces for an ordinary UI
+tweak. Report the visible result and relevant verification; stop when done.

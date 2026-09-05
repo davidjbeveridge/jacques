@@ -343,6 +343,22 @@ pub fn plan_vite_presentation_bindings(
     presentation_bindings(&detection.surface_root, registry)
 }
 
+/// Plans the bounded React/Next.js presentation stylesheet binding.
+///
+/// # Errors
+///
+/// Refuses non-Next surfaces, unsupported or ambiguous root layouts, missing
+/// stylesheet imports, and registries that cannot produce safe CSS.
+pub fn plan_next_presentation_bindings(
+    snapshot: &WorkspaceSnapshot,
+    registry: &PresentationRegistry,
+) -> Result<PlannedArtifact, ReactError> {
+    let detection = detect(snapshot)?;
+    validate_next_binding_surface(snapshot, &detection)?;
+    let root = WorkspacePath::parse("app").map_err(ReactError::from)?;
+    presentation_bindings(&root, registry)
+}
+
 /// Plans the read-only React/Vite development bridge source.
 ///
 /// The source is not installed or executed by this pure adapter. A consumer
@@ -393,6 +409,56 @@ fn validate_vite_binding_surface(
         return Err(ReactError::new(
             "UIS-REACT-109",
             "React/Vite entry point must explicitly import './uis.presentation.generated.css'.",
+        ));
+    }
+    Ok(())
+}
+
+fn validate_next_binding_surface(
+    snapshot: &WorkspaceSnapshot,
+    detection: &ReactDetection,
+) -> Result<(), ReactError> {
+    if detection.build_system != ReactBuildSystem::NextJs {
+        return Err(ReactError::new(
+            "UIS-REACT-110",
+            "Unsupported binding surface: an explicit Next.js React surface is required.",
+        ));
+    }
+    if snapshot
+        .paths()
+        .any(|path| path.as_str().starts_with("src/app/"))
+    {
+        return Err(ReactError::new(
+            "UIS-REACT-111",
+            "Unsupported Next.js layout location: src/app is not supported by this binding planner.",
+        ));
+    }
+    if ["app/layout.js", "app/layout.ts"]
+        .iter()
+        .any(|path| snapshot.get(path).is_some())
+    {
+        return Err(ReactError::new(
+            "UIS-REACT-112",
+            "Unsupported Next.js layout extension: use exactly one app/layout.tsx or app/layout.jsx.",
+        ));
+    }
+    let layouts = ["app/layout.tsx", "app/layout.jsx"]
+        .into_iter()
+        .filter(|path| snapshot.get(path).is_some())
+        .collect::<Vec<_>>();
+    if layouts.len() != 1 {
+        return Err(ReactError::new(
+            "UIS-REACT-112",
+            "Next.js binding surface requires exactly one app/layout.tsx or app/layout.jsx.",
+        ));
+    }
+    if !snapshot
+        .get(layouts[0])
+        .is_some_and(|source| source.lines().any(is_generated_bindings_import))
+    {
+        return Err(ReactError::new(
+            "UIS-REACT-113",
+            "Next.js root layout must explicitly import './uis.presentation.generated.css'.",
         ));
     }
     Ok(())
