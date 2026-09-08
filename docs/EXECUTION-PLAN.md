@@ -14,7 +14,7 @@ User authorized Codex-only execution with renewed quota. Gemini is deferred.
 Mechanical work may fall back from Spark to Luna or Terra when Spark is
 unavailable; use Luna for copy, classification and simple planned code.
 The September 5 quota figures below are historical, not current capacity.
-Current milestone is installed UIS plus working Studio adoption ready to test.
+A0–A3 are complete for local use. Studio now has a redesigned, working Strategy Library; 90 regression tests, three UIS browser tests and four authenticated library tests passed, plus the production frontend build. A4 (second-consumer reuse) is next after user feedback. This does not complete the full product or release certification.
 
 ## Capacity and routing
 
@@ -88,8 +88,7 @@ replacement by a smaller product.
 
 ## Budget and stop rules
 
-- Current run: A0, execution controls, A1 verification. Stop there rather than
-  spending the remaining allowance on Studio migration or the full roadmap.
+- Current stop: A3 local acceptance. User tests the Strategy Library before A4 or the broader roadmap. Completed packets do not authorize an exhaustive build loop.
 - Future Codex runs: one packet, one worker, one repair pass before triage.
   Record before/after quota where available; concurrent projects prevent exact
   attribution. Request limits and token limits are not interchangeable.

@@ -41,11 +41,20 @@ Branch: `codex/studio-adoption`. Original ChatGPT project mirror preserved.
 
 - Current runtime-only Clippy attempt is blocked by a pre-existing `map_unwrap_or` warning at `crates/uis-runtime/src/lib.rs:2887`; no release/lint-clean claim is made.
 
+## A3 complete — representative Studio screen
+
+- Strategy Library redesigned with reusable labeled controls, local name/symbol search, status filter, semantic rows, count/empty states and collapsed creation controls.
+- Registry now owns panel spacing, surface, radii and control height alongside adopted colors.
+- Same view is wired into the authenticated app and a development-only sample preview; sample mutations disabled.
+- Verified: production build/TypeScript; 90 regression tests across initial and prebuilt API retry; three UIS browser tests; four authenticated Rust API/OIDC library tests. Desktop and mobile screenshots inspected.
+- Root integrated one bounded Luna implementation packet; all generation and verification deterministic. No Gemini.
+- Consumer evidence and limits: `docs/UIS-A3-CHANGE.md`. A4 is next; no release certification or Tauri claim.
+
 ## Remaining roadmap
 
-No visible redesign, Tauri migration, provider inference task, publication or deployment was performed. The full roadmap remains open.
+Tauri migration, provider inference, visual editing application, second-consumer proof, publication and deployment remain outside this completed increment. The full roadmap remains open.
 
-## Next: test A2 before expanding
+## Next: test A3 before expanding
 
 Use the Studio quickstart for the first real UI iteration. Select the next finite packet from EXECUTION-PLAN.md based on that feedback. Do not resume the old exhaustive goal.
 
