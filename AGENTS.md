@@ -13,7 +13,9 @@ instruction to resume an unbounded phase-completion loop.
   coordinators: Terra High for decisions, Medium for settled integration.
   Current root settings are host-owned; do not claim or make global changes.
 - Worker: Luna Medium. Spark Medium for mechanical volume/inventories only when
-  available; do not silently replace exhausted Spark with a premium agent.
+  available; when unavailable, Luna or Terra may handle a bounded mechanical
+  batch under the user-authorized fallback. Use Luna for simple planned code,
+  copy and classification.
 - Terra High review only for a named consequential unresolved risk. Terra Ultra
   for a concrete hard diagnosis; Sol Max only after demonstrated Terra failure.
   No automatic model-review chain after deterministic checks pass.
@@ -22,6 +24,7 @@ instruction to resume an unbounded phase-completion loop.
   child delegation. Reuse one worker for at most one repair pass before triage.
 - Checkpoint at 12 cycles without an edit or relevant passing check; narrow the
   approach. Avoid unchanged polling and repeated whole-plan/spec reads.
+- Gemini is deferred; use Codex models for current milestones.
 - Gemini/local workers are optional until authenticated inventory and a pilot
   pass. Never silently switch providers, spend reset credits, buy credits or
   use a paid API fallback. Preserve quota for other projects.

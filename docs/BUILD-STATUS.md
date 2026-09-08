@@ -1,4 +1,4 @@
-# UIS checkpoint — 2026-09-05
+# UIS checkpoint — 2026-09-08
 
 Working repository: `/Users/davidjbeveridge/src/TradeAssembly/UIS`.
 Branch: `codex/studio-adoption`. Original ChatGPT project mirror preserved.
@@ -29,19 +29,25 @@ Branch: `codex/studio-adoption`. Original ChatGPT project mirror preserved.
   `crates/uis-core/src/component_registry.rs:426`. Not repaired by this packet.
   Full-workspace/release certification was not performed.
 
-## Not done
+## A2 complete — local installed Studio adoption
 
-UIS is not installed in the host skill catalog or integrated into Studio yet.
-No Studio source changes, visible redesign, Tauri migration, provider inference
-task, publication, or deployment were performed. The full roadmap remains open.
+- Installed executable at `~/.local/bin/uis` and seven canonical skills at `~/.codex/skills` using the deterministic local installer. Repeat installation is unchanged; five installer tests pass.
+- Studio isolated worktree: `/Users/davidjbeveridge/.codex/worktrees/uis-studio-adoption`, branch `codex/uis-adoption`.
+- Existing Next.js frontend adopts seven registry colors with unchanged defaults; manifest, design guidance, lock, generated CSS and `just uis-*` workflow are present.
+- Fixed optional absent-parent reads exposed by real Studio layout. Symlink refusal remains intact. All 14 secure-apply unit tests and the Next CLI lifecycle test pass.
+- Installed tool's repeat `just uis-refresh` passes unchanged; Studio production frontend build passes.
+- Browser roundtrip passes: original blue button -> registry edit -> generated teal button -> exact file restoration and original blue button. No model calls in generation or checks.
+- Consumer quickstart: `docs/UIS-QUICKSTART.md` in the Studio worktree. UI-only preview is the public signed-out page; authenticated workflows and native runtime are not certified.
 
-## Resume with A2 only
+- Current runtime-only Clippy attempt is blocked by a pre-existing `map_unwrap_or` warning at `crates/uis-runtime/src/lib.rs:2887`; no release/lint-clean claim is made.
 
-Read EXECUTION-PLAN.md and NEXTJS-ADOPTION.md. Install the local executable and
-entry skill, then produce a minimum working adoption in a Studio worktree under
-Studio's own rules. Run from outside the UIS development checkout and verify
-repeat adoption without overwrites. Do not resume the old exhaustive goal or
-begin A3 until A2 is closed and quota is reassessed.
+## Remaining roadmap
+
+No visible redesign, Tauri migration, provider inference task, publication or deployment was performed. The full roadmap remains open.
+
+## Next: test A2 before expanding
+
+Use the Studio quickstart for the first real UI iteration. Select the next finite packet from EXECUTION-PLAN.md based on that feedback. Do not resume the old exhaustive goal.
 
 Gemini quota/tier remain unverified; no model task was sent. Remote Mac hostname,
 hardware, and installed/running model remain to be supplied before its pilot.

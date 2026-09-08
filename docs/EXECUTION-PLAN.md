@@ -8,6 +8,14 @@ then prove reuse in a second project. Full UIS-SPEC.md scope remains committed;
 this intermediate milestone is not product completion. BUILD-PLAN and release
 ledgers remain traceability references, not repeated per-edit reading material.
 
+## Current routing update — 2026-09-08
+
+User authorized Codex-only execution with renewed quota. Gemini is deferred.
+Mechanical work may fall back from Spark to Luna or Terra when Spark is
+unavailable; use Luna for copy, classification and simple planned code.
+The September 5 quota figures below are historical, not current capacity.
+Current milestone is installed UIS plus working Studio adoption ready to test.
+
 ## Capacity and routing
 
 Observed 2026-09-05: standard Codex weekly usage 93%; Spark weekly 100%. These

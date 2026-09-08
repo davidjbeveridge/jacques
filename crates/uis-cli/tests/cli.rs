@@ -10252,7 +10252,6 @@ fn next_bindings_workspace(label: &str) -> PathBuf {
     let root = temporary_directory(label);
     let surface = root.join("apps/web");
     fs::create_dir_all(surface.join("app")).expect("app directory");
-    fs::create_dir_all(surface.join("src/app")).expect("src app directory");
     fs::write(
         root.join("ui-system.yaml"),
         format!(

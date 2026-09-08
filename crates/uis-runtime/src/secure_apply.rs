@@ -789,7 +789,16 @@ impl SecureWorkspace {
             .ok_or_else(|| "relative path is empty".to_owned())?;
         let mut parent = self.root.try_clone().map_err(|error| error.to_string())?;
         for segment in parent_segments {
-            parent = open_directory_at(&parent, segment)?;
+            parent = match openat(
+                &parent,
+                *segment,
+                OFlags::RDONLY | OFlags::DIRECTORY | OFlags::CLOEXEC | OFlags::NOFOLLOW,
+                Mode::empty(),
+            ) {
+                Ok(directory) => File::from(directory),
+                Err(error) if error.kind() == ErrorKind::NotFound => return Ok(None),
+                Err(error) => return Err(error.to_string()),
+            };
         }
         read_regular_utf8_at_optional(&parent, filename)
     }
@@ -1837,6 +1846,36 @@ mod tests {
 
     static TEST_SEQUENCE: AtomicUsize = AtomicUsize::new(0);
     const GENERATED_TARGET_FILE: &str = "uis.presentation.generated.css";
+
+    #[test]
+    fn optional_input_missing_parent_is_absent_but_symlink_parent_refuses() {
+        let root = temporary_directory("optional-parent");
+        fs::create_dir_all(&root).expect("root");
+        let secure = SecureWorkspace::open(&root).expect("workspace");
+        assert_eq!(
+            secure
+                .read_relative_utf8_optional("src/app/layout.tsx")
+                .expect("absent parent"),
+            None
+        );
+        fs::create_dir_all(root.join("outside")).expect("outside");
+        symlink(root.join("outside"), root.join("src")).expect("linked parent");
+        assert!(
+            secure
+                .read_relative_utf8_optional("src/app/layout.tsx")
+                .is_err()
+        );
+        fs::remove_file(root.join("src")).expect("remove link");
+        fs::create_dir_all(root.join("src/app")).expect("parents");
+        fs::write(root.join("src/app/layout.tsx"), "present").expect("file");
+        assert_eq!(
+            secure
+                .read_relative_utf8_optional("src/app/layout.tsx")
+                .expect("read"),
+            Some("present".to_owned())
+        );
+        fs::remove_dir_all(root).expect("cleanup");
+    }
 
     #[test]
     fn recovery_matrix_reopens_each_bounded_target_without_overwrite() {
