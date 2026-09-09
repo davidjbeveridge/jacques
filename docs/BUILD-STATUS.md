@@ -1,9 +1,9 @@
-# Motiforge checkpoint — 2026-09-09
+# Jacques checkpoint — 2026-09-09
 
 ## Main-branch integration
 
-Repository: `https://github.com/davidjbeveridge/motiforge` (private).
-Motiforge is the product/repository name; `uis` and `interface-system` remain
+Repository: `https://github.com/davidjbeveridge/jacques` (private).
+Jacques is the product/repository name; `uis` and `interface-system` remain
 the executable and entry-skill names. Local checkout paths remain unchanged.
 
 Integration verification: full Rust workspace tests, full workspace/all-target
@@ -19,7 +19,7 @@ Earlier lint-blocker notes below are historical and were resolved in this run.
 This is a verified development checkpoint, not full production certification.
 
 Working repository: `/Users/davidjbeveridge/src/TradeAssembly/UIS`.
-Branch: `codex/studio-adoption`. Original ChatGPT project mirror preserved.
+Branch: `main`. Original ChatGPT project mirror preserved.
 
 ## Complete in this run
 

@@ -27,7 +27,7 @@ edition = "2024"
 rust-version = "1.85"
 license = "Apache-2.0"
 authors = ["UIS contributors"]
-repository = "https://github.com/davidjbeveridge/motiforge"
+repository = "https://github.com/davidjbeveridge/jacques"
 
 [workspace.dependencies]
 ctrlc = { version = "3.5.2", features = ["termination"] }
