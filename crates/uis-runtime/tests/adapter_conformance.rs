@@ -131,8 +131,8 @@ fn validates_one_explicit_static_report_and_evidence_without_source_reflection()
     assert_eq!(first.outcome, AdapterConformanceInspectionOutcome::Valid);
     assert!(first.report_digest.is_some());
     let summary = first.summary.as_ref().expect("summary");
-    assert_eq!(summary.counts.passed, 9);
-    assert_eq!(summary.counts.unsupported, 6);
+    assert_eq!(summary.counts.passed, 10);
+    assert_eq!(summary.counts.unsupported, 5);
     assert_eq!(first.limits.report_bytes, 256 * 1024);
     assert_eq!(first.limits.evidence_files, 122);
     assert_eq!(first.limits.evidence_bytes, 1024 * 1024);

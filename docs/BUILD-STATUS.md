@@ -1,4 +1,22 @@
-# UIS checkpoint — 2026-09-08
+# Motiforge checkpoint — 2026-09-09
+
+## Main-branch integration
+
+Repository: `https://github.com/davidjbeveridge/motiforge` (private).
+Motiforge is the product/repository name; `uis` and `interface-system` remain
+the executable and entry-skill names. Local checkout paths remain unchanged.
+
+Integration verification: full Rust workspace tests, full workspace/all-target
+Clippy with warnings denied, formatting, installer tests, skill synchronization,
+and plugin distribution fixture validation passed. Git history secret scanning
+passed before publication.
+
+The broader run recovered three source fixtures omitted from the earlier copy,
+added the existing four-way-drift module to the explicit source inventory,
+updated stale conformance-count and released-lock expectations, and applied
+compiler-suggested mechanical cleanup. No lock-safety behavior was weakened.
+Earlier lint-blocker notes below are historical and were resolved in this run.
+This is a verified development checkpoint, not full production certification.
 
 Working repository: `/Users/davidjbeveridge/src/TradeAssembly/UIS`.
 Branch: `codex/studio-adoption`. Original ChatGPT project mirror preserved.

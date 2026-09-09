@@ -9374,6 +9374,10 @@ fn stitch_import_refuses_linked_or_oversized_manifest_before_generic_workspace_l
 }
 
 #[test]
+#[expect(
+    clippy::too_many_lines,
+    reason = "One sequential plan/apply/drift lifecycle scenario"
+)]
 fn next_bindings_plan_apply_validate_reapply_and_drift_refusal() {
     let root = next_bindings_workspace("next-bindings");
     let workspace = root.to_str().expect("workspace path");
@@ -10254,8 +10258,7 @@ fn next_bindings_workspace(label: &str) -> PathBuf {
     fs::create_dir_all(surface.join("app")).expect("app directory");
     fs::write(
         root.join("ui-system.yaml"),
-        format!(
-            r#"schemaVersion: "1.0"
+        r#"schemaVersion: "1.0"
 kind: uis-manifest
 id: next-bindings-fixture
 version: 0.1.0
@@ -10279,8 +10282,7 @@ surfaces:
 generated:
   - path: apps/web/app
     owner: web
-"#
-        ),
+"#,
     )
     .expect("manifest");
     fs::write(

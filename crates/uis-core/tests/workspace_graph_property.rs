@@ -49,29 +49,29 @@ fn declaration_order_variant(
     reverse_systems: bool,
     reverse_surfaces: bool,
 ) -> String {
-    let design_repository = r#"  - id: design-repo
+    let design_repository = r"  - id: design-repo
     role: design-system
     topology: monorepo
     location:
       type: workspace
       path: packages/design
-"#;
-    let remote_repository = r#"  - id: remote-repo
+";
+    let remote_repository = r"  - id: remote-repo
     role: mixed
     topology: microfrontend
     location:
       type: workspace
       path: apps/remotes
-"#;
-    let primitives_system = r#"  - id: primitives
+";
+    let primitives_system = r"  - id: primitives
     kind: design-contract
     version: 1.2.0
     repository: design-repo
     location:
       type: workspace
       path: packages/design/contracts
-"#;
-    let ui_kit_system = r#"  - id: ui-kit
+";
+    let ui_kit_system = r"  - id: ui-kit
     kind: design-system
     version: 1.3.0
     repository: design-repo
@@ -81,8 +81,8 @@ fn declaration_order_variant(
     dependencies:
       - system: primitives
         version: ^1.2
-"#;
-    let web_surface = r#"  - id: web
+";
+    let web_surface = r"  - id: web
     path: apps/web
     adapter:
       id: uis/react-css-modules
@@ -91,8 +91,8 @@ fn declaration_order_variant(
     consumes:
       - system: ui-kit
         version: ^1.3
-"#;
-    let remote_surface = r#"  - id: remote
+";
+    let remote_surface = r"  - id: remote
     path: apps/remotes/catalog
     adapter:
       id: uis/vue-css-modules
@@ -101,7 +101,7 @@ fn declaration_order_variant(
     consumes:
       - system: primitives
         version: ^1.2
-"#;
+";
 
     let repositories = if reverse_repositories {
         format!("{remote_repository}{design_repository}")

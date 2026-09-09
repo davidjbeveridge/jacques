@@ -423,7 +423,7 @@ fn semantics(
                         "Consumer '{}' has an invalid version requirement.",
                         consumer.id
                     ),
-                    &format!("{pointer}/consumers/{consumer_index}/versionRequirement",),
+                    &format!("{pointer}/consumers/{consumer_index}/versionRequirement"),
                 ));
             }
         }

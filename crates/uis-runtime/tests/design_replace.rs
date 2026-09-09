@@ -48,9 +48,9 @@ fn planning_does_not_persist_and_apply_is_idempotent() {
     let repeated = apply_design_replace(&workspace, changeset);
     assert_eq!(repeated.outcome, OperationOutcome::Applied);
     assert_eq!(repeated.evidence[0].status, "unchanged");
-    assert_eq!(
-        fs::read(root.join(".ui-system/locks/apply.lock")).expect("persistent lock should remain"),
-        b"uis-apply-lock-v1\n"
+    assert!(
+        !root.join(".ui-system/locks/apply.lock").exists(),
+        "apply lock should be removed after the apply guard is released"
     );
     remove_temporary_directory(&root);
 }
@@ -388,9 +388,9 @@ fn stale_apply_lock_requires_manual_cleanup_before_a_fresh_plan_can_apply() {
         fs::read_to_string(root.join("DESIGN.md")).expect("recovered design should read"),
         requested
     );
-    assert_eq!(
-        fs::read(&lock_path).expect("persistent lock should remain reusable"),
-        b"uis-apply-lock-v1\n"
+    assert!(
+        !lock_path.exists(),
+        "recovered apply should remove its lock after the apply guard is released"
     );
     remove_temporary_directory(&root);
 }

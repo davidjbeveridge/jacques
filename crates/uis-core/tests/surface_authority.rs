@@ -71,6 +71,7 @@ const PRODUCTION_SOURCE_FILES: &[(&str, &[&str])] = &[
             "src/context_packet.rs",
             "src/figma.rs",
             "src/flatten.rs",
+            "src/four_way_drift.rs",
             "src/generated_bindings.rs",
             "src/harness.rs",
             "src/html.rs",
@@ -2028,14 +2029,12 @@ fn is_single_quoted_literal(
         {
             candidate.next();
         }
-        if candidate.peek().is_none()
-            || candidate.peek().is_some_and(|character| {
-                matches!(
-                    *character,
-                    ':' | '+' | ',' | '>' | ')' | ']' | '=' | ';' | '{'
-                )
-            })
-        {
+        if candidate.peek().is_none_or(|character| {
+            matches!(
+                *character,
+                ':' | '+' | ',' | '>' | ')' | ']' | '=' | ';' | '{'
+            )
+        }) {
             return false;
         }
     }

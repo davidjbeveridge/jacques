@@ -2886,8 +2886,7 @@ fn apply_design_replace_with_locked_secure_workspace(
         if manifest.design.registry.as_deref() != Some(registry.path.as_str())
             || !secure_workspace
                 .read_relative_utf8(&registry.path)
-                .map(|v| content_digest(v.as_bytes()) == registry.sha256)
-                .unwrap_or(false)
+                .is_ok_and(|v| content_digest(v.as_bytes()) == registry.sha256)
         {
             return invalid_operation(
                 OperationName::Apply,

@@ -346,7 +346,7 @@ fn validate_local_dev_url(value: &str) -> Result<(), TauriError> {
         return Err(invalid_dev_url());
     };
     if !matches!(host, "localhost" | "127.0.0.1" | "[::1]")
-        || port.parse::<u16>().ok().filter(|port| *port != 0).is_none()
+        || port.parse::<u16>().ok().is_none_or(|port| port == 0)
         || (!path.is_empty()
             && (!path.split('/').all(|segment| {
                 !segment.is_empty()

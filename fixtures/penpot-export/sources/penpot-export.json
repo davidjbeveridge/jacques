@@ -1,0 +1,7 @@
+{
+  "type": "penpot-export",
+  "version": 1,
+  "project": { "id": "project-redacted", "name": "Brand system fixture" },
+  "pages": [{ "id": "page-redacted", "name": "Brand" }],
+  "nodes": [{ "id": "node-redacted", "name": "Primary Logo", "type": "shape" }]
+}

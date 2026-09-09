@@ -1,8 +1,64 @@
-# UIS
+# Motiforge
 
-Active work: **Studio adoption**, governed by [the bounded execution plan](docs/EXECUTION-PLAN.md).
-The full specification remains in scope. The legacy phase narrative below is
-reference material, not the next-task selector.
+Reusable design-system skills for coding agents, backed by deterministic UI tooling.
+
+Motiforge is the project name for the toolkit developed as UIS (Agentic Interface
+System Toolkit). Its current executable remains `uis` and its entry skill remains
+`interface-system`.
+
+Use the `interface-system` skill in your own project to establish design rules,
+plan a UI change, implement it, and check the result. The six specialist skills
+cover adoption, design, planning, implementation, evolution, and review. They
+are procedures for an agent; ordinary UI changes do not require an agent team.
+
+The Rust `uis` executable handles supported validation, generation, drift checks,
+and safe writes without model calls. The skill and CLI names are stable so
+existing installations and project manifests continue to work.
+
+## Start here
+
+Build and install locally from this repository:
+
+```sh
+cargo build --locked -p uis-cli
+node scripts/install-local.mjs
+```
+
+Then ask Codex in the project you want to work on:
+
+> Use the interface-system skill to set up this project's design system. Inspect
+> the existing UI and conventions, add the minimum reusable design guidance and
+> supported configuration, and verify it. Keep the work scoped to setup.
+
+For a later change:
+
+> Use interface-system to implement this UI change: [describe the change]. Reuse
+> the project's design rules, preserve behavior, and verify the affected screen.
+
+The installer defaults to `~/.codex/skills` and `~/.local/bin/uis`. It supports
+explicit project-local destinations, repeat installation, and protection of
+locally modified files. See [installation details](docs/LOCAL-INSTALL.md).
+Project adoption is a separate step: installation alone does not create a
+project's design rules or manifest. The executable must be on PATH or invoked
+by its installed path.
+
+## What is ready
+
+The seven reusable skills and deterministic toolkit are available for local
+development. Studio was the first consumer proof: installed Next.js bindings,
+registry-managed styling, and a redesigned Strategy Library with verified
+browser and authenticated workflows. Studio is an example consumer, not a
+dependency or the purpose of this repository.
+
+The full tool is still in development. Second-project reuse, the visual editing
+application, broader platform/integration proof, and full production release
+certification remain on the [delivery roadmap](docs/EXECUTION-PLAN.md).
+See [current verification and limitations](docs/BUILD-STATUS.md).
+
+## Technical background
+
+The detailed implementation narrative below is historical development context;
+the delivery roadmap and build status above determine current work.
 
 UIS is the Agentic Interface System Toolkit: a local-first, deterministic
 system for defining, generating, validating, and evolving application interface

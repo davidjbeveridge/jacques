@@ -1102,8 +1102,7 @@ fn validate_application_policy(
             .states
             .iter()
             .any(|state| state.kind == uis_types::ComponentStateKind::RecoverableError);
-        if !(label && error && form_accessibility && recoverable_error)
-        {
+        if !(label && error && form_accessibility && recoverable_error) {
             diagnostics.push(diagnostic(
                 "UIS-COMPONENT-023",
                 "Applicable form policy requires label and error-explanation slot links, keyboard and focus obligations, semantic and programmatic labels, accessible errors, and a recoverable-error state.".to_owned(),

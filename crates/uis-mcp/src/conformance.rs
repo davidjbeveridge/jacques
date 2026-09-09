@@ -867,7 +867,7 @@ fn canonical_json(value: &Value) -> String {
         ),
         Value::Object(map) => {
             let mut entries = map.iter().collect::<Vec<_>>();
-            entries.sort_unstable_by(|(left, _), (right, _)| left.cmp(right));
+            entries.sort_unstable_by_key(|(left, _)| *left);
             format!(
                 "{{{}}}",
                 entries
