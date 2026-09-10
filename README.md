@@ -124,6 +124,13 @@ proof does not establish complete React/Tauri runtime support.
 - [Validation boundaries](docs/CHECK-TIERS.md)
 - [Historical implementation notes](docs/IMPLEMENTATION-HISTORY.md)
 
+## Releases
+
+Pushes to `main` automatically create versioned source releases. Ordinary alpha
+iterations increment the alpha number; stable releases increment the patch.
+Edit `release.json` to select a new minor/major series or release channel.
+See [automatic release instructions](docs/AUTOMATIC-RELEASES.md).
+
 ## Develop
 
 ```sh
