@@ -1,4 +1,4 @@
-import './uis.presentation.generated.css';
+import './jaques.presentation.generated.css';
 import { AccountSummary } from './components/AccountSummary';
 
 export function App() {

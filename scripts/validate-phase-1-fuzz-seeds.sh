@@ -6,4 +6,4 @@ cd "$workspace_root"
 
 # This deterministically replays the checked-in corpus under the scanner's
 # normal bounded token limit. It is not a substitute for a cargo-fuzz run.
-cargo test -p uis-yaml-safety --test fuzz_seed_replay --quiet
+cargo test -p jaques-yaml-safety --test fuzz_seed_replay --quiet

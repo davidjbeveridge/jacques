@@ -11,11 +11,11 @@ const check = args.includes('--check');
 const manifestPath = join(root, 'fixtures/plugin-distribution/v1/plugin-manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
 const names = JSON.parse(readFileSync(join(root, 'distribution/generic-skill-bundle/manifest.json'), 'utf8')).skills;
-const plugin = join(root, 'plugins/interface-system-plugin');
+const plugin = join(root, 'plugins/jaques-plugin');
 const drift = [];
 for (const name of names) {
   if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error('Invalid skill name');
-  for (const file of ['SKILL.md', 'uis-skill.yaml']) {
+  for (const file of ['SKILL.md', 'jaques-skill.yaml']) {
     const source = join(root, 'skills', name, file);
     const target = join(plugin, 'skills', name, file);
     if (!lstatSync(source).isFile() || !lstatSync(target).isFile()) throw new Error('Expected regular skill files');

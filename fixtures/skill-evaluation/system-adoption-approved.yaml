@@ -1,21 +1,21 @@
 schemaVersion: 1
-kind: uis-skill-evaluation
-entrySkill: interface-system
+kind: jaques-skill-evaluation
+entrySkill: jaques
 scenario: system-adoption
 mutationAuthority: approved
 routes:
   - stage: bootstrap
-    skill: bootstrap-ui-system
+    skill: jaques-bootstrap
   - stage: design
-    skill: design-ui-change
+    skill: jaques-design
   - stage: plan
-    skill: plan-ui-change
+    skill: jaques-plan
   - stage: implement
-    skill: implement-ui-change
+    skill: jaques-implement
   - stage: evolve
-    skill: evolve-ui-system
+    skill: jaques-evolve
   - stage: review
-    skill: review-ui-change
+    skill: jaques-review
 requiredStages:
   - bootstrap
   - design

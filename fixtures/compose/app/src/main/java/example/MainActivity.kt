@@ -9,19 +9,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import uis.ProvideUISPresentation
-import uis.UISDevBridge
-import uis.UISFixtureHost
-import uis.UISFixtureState
+import jaques.ProvideJAQUESPresentation
+import jaques.JAQUESDevBridge
+import jaques.JAQUESFixtureHost
+import jaques.JAQUESFixtureState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            ProvideUISPresentation {
-                UISFixtureHost { fixtureState ->
+            ProvideJAQUESPresentation {
+                JAQUESFixtureHost { fixtureState ->
                     val accountState = fixtureState.toAccountCardState()
-                    val inspection = UISDevBridge.metadata(
+                    val inspection = JAQUESDevBridge.metadata(
                         componentId = "AccountCard",
                         state = fixtureState.inspectionState,
                         presentationIds = listOf("color.text"),
@@ -29,12 +29,12 @@ class MainActivity : ComponentActivity() {
                     Column(modifier = Modifier.testTag(fixtureState.testTag)) {
                         AccountCard(state = accountState)
                         Text(
-                            text = "UIS inspection: ${inspection.componentId} ${inspection.state}",
+                            text = "JAQUES inspection: ${inspection.componentId} ${inspection.state}",
                             modifier = Modifier
                                 .semantics {
-                                    contentDescription = "UIS inspection state ${inspection.state}"
+                                    contentDescription = "JAQUES inspection state ${inspection.state}"
                                 }
-                                .testTag("uis-compose-inspection-output"),
+                                .testTag("jaques-compose-inspection-output"),
                         )
                     }
                 }
@@ -43,9 +43,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun UISFixtureState.toAccountCardState(): AccountCardState = when (this) {
-    UISFixtureState.Default -> AccountCardState.Ready
-    UISFixtureState.Loading -> AccountCardState.Loading
-    UISFixtureState.Empty -> AccountCardState.Empty
-    UISFixtureState.Error -> AccountCardState.Error
+private fun JAQUESFixtureState.toAccountCardState(): AccountCardState = when (this) {
+    JAQUESFixtureState.Default -> AccountCardState.Ready
+    JAQUESFixtureState.Loading -> AccountCardState.Loading
+    JAQUESFixtureState.Empty -> AccountCardState.Empty
+    JAQUESFixtureState.Error -> AccountCardState.Error
 }

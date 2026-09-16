@@ -5,11 +5,11 @@
 /studio/presentation-studio/*.tsbuildinfo
 /studio/presentation-studio/vite.config.js
 /studio/presentation-studio/vite.config.d.ts
-/.ui-system/cache/
-/.ui-system/sessions/
-/.ui-system/previews/
-/.ui-system/captures/
-/.ui-system/locks/
+/.jaques/cache/
+/.jaques/sessions/
+/.jaques/previews/
+/.jaques/captures/
+/.jaques/locks/
 .DS_Store
 
 # Development dependencies and host-local state
@@ -20,4 +20,4 @@
 .env
 .env.*
 !.env.example
-/.ui-system/
+/.jaques/

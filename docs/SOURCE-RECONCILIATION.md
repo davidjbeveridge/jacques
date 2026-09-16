@@ -1,4 +1,4 @@
-# UIS source-specification reconciliation
+# JAQUES source-specification reconciliation
 
 ## Status
 
@@ -6,18 +6,19 @@ Closed for the authoritative source revision recorded below.
 
 ## Authoritative source
 
-- File: `agentic-interface-system-toolkit-spec.md`
+- File: `agentic-jaques-toolkit-spec.md`
 - Google Drive file ID: `1-2137h6xbpwDlU-dkK7r-p6gwK9YAt8o`
 - Source URL: <https://drive.google.com/file/d/1-2137h6xbpwDlU-dkK7r-p6gwK9YAt8o/view?usp=drivesdk>
 - MIME type: `text/markdown`
 - Drive modified time: 2026-08-27T02:07:08.983Z
 - Retrieved: 2026-08-26 America/Denver
 - Raw byte length reported by Drive: 106,412
-- Checked-in byte length: 106,412
-- Checked-in SHA-256: `6156ba0ad729519012c4eb5b91169ea7d35afd805aefc043b775e8f6251a6a91`
+- Checked-in byte length: 106,628
+- Checked-in SHA-256: `b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92`
 
-`docs/UIS-SPEC.md` is the complete Markdown source supplied by the user, not
-a reconstruction. It is now the authoritative UIS specification.
+`docs/JAQUES-SPEC.md` is the complete user-supplied specification with an authorized
+mechanical naming migration applied on 2026-09-15. Original source bytes remain
+in Git history; the checked-in digest records the renamed version. It is now the authoritative JAQUES specification.
 
 ## Reconciliation result
 

@@ -6,10 +6,10 @@ Accepted for one Phase-4 fixture-only observation slice.
 
 ## Decision
 
-UIS adds this exact command:
+JAQUES adds this exact command:
 
 ```text
-uis adapter conformance run-react-vite --workspace <dir> --report fixtures/adapter-conformance/v1/react-vite-report.json [--json]
+jaques adapter conformance run-react-vite --workspace <dir> --report fixtures/adapter-conformance/v1/react-vite-report.json [--json]
 ```
 
 It accepts no alternate report scope. Before analysis it requires the existing
@@ -27,7 +27,7 @@ React/Vite-like snapshot and requires the binding planner to refuse it before
 recording the safe-failure observation.
 
 The output is the fixed, path-free
-`uis-adapter-conformance-run/v1` schema. It is always `nonConformant` and
+`jaques-adapter-conformance-run/v1` schema. It is always `nonConformant` and
 `releaseEligible: false`. Browser/runtime/inspection/screenshot/build/actual
 installation work remains `unsupported`.
 

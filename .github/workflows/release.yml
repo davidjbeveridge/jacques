@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: jacques-release-main
+  group: jaques-release-main
   cancel-in-progress: false
 jobs:
   release:

@@ -1,23 +1,23 @@
 [workspace]
 members = [
-  "crates/uis-types",
-  "crates/uis-yaml-safety",
-  "crates/uis-core",
-  "crates/uis-runtime",
-  "crates/uis-daemon",
-  "crates/uis-cli",
-  "crates/uis-mcp",
-  "crates/uis-adapter-api",
-  "crates/uis-adapter-react",
-  "crates/uis-adapter-native",
-  "crates/uis-adapter-web",
-  "crates/uis-adapter-react-native",
-  "crates/uis-adapter-tauri",
-  "crates/uis-interop-affinity",
-  "crates/uis-adapter-conformance",
-  "crates/uis-interop-mcp-source",
-  "crates/uis-interop-penpot",
-  "crates/uis-interop-figma",
+  "crates/jaques-types",
+  "crates/jaques-yaml-safety",
+  "crates/jaques-core",
+  "crates/jaques-runtime",
+  "crates/jaques-daemon",
+  "crates/jaques-cli",
+  "crates/jaques-mcp",
+  "crates/jaques-adapter-api",
+  "crates/jaques-adapter-react",
+  "crates/jaques-adapter-native",
+  "crates/jaques-adapter-web",
+  "crates/jaques-adapter-react-native",
+  "crates/jaques-adapter-tauri",
+  "crates/jaques-interop-affinity",
+  "crates/jaques-adapter-conformance",
+  "crates/jaques-interop-mcp-source",
+  "crates/jaques-interop-penpot",
+  "crates/jaques-interop-figma",
 ]
 resolver = "3"
 
@@ -26,7 +26,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 license = "Apache-2.0"
-authors = ["UIS contributors"]
+authors = ["JAQUES contributors"]
 repository = "https://github.com/davidjbeveridge/jacques"
 
 [workspace.dependencies]

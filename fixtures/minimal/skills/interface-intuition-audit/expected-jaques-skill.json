@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "skill": "interface-intuition-audit",
+  "provides": [
+    "review.novice-usability",
+    "review.visual"
+  ],
+  "accepts": [
+    "screenshots",
+    "change-packet"
+  ],
+  "produces": [
+    "structured-review"
+  ],
+  "ordering": {
+    "sourceInspection": "after-cold-pass"
+  },
+  "mutatesRepository": false,
+  "supportedHosts": [
+    "codex"
+  ],
+  "fallback": "jaques-review"
+}

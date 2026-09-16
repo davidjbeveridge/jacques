@@ -1,10 +1,10 @@
-import './uis.presentation.generated.css';
+import './jaques.presentation.generated.css';
 import { createApp } from 'vue';
-import { installUisVueDevBridge } from './uis.dev-bridge';
+import { installJaquesVueDevBridge } from './jaques.dev-bridge';
 import App from './App.vue';
 
 if (import.meta.env.DEV) {
-  installUisVueDevBridge('web');
+  installJaquesVueDevBridge('web');
 }
 
 createApp(App).mount('#app');

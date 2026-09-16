@@ -1,5 +1,5 @@
 schemaVersion: "9.9"
-kind: uis-component-contract
+kind: jaques-component-contract
 id: button
 version: 0.1.0
 semanticName: Button

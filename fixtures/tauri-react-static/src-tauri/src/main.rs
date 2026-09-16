@@ -6,11 +6,11 @@ use tauri::{
 };
 use std::sync::Mutex;
 
-const ABOUT_MENU_ID: &str = "uis-about";
-const SET_PERSISTED_INPUT_MENU_ID: &str = "uis-set-persisted-input";
+const ABOUT_MENU_ID: &str = "jaques-about";
+const SET_PERSISTED_INPUT_MENU_ID: &str = "jaques-set-persisted-input";
 const INPUT_RETENTION_VERIFIED_WINDOW_TITLE: &str =
-    "UIS Tauri React Fixture — uncontrolled input retained";
-const WEBVIEW_ACTION_WINDOW_TITLE: &str = "UIS Tauri React Fixture — webview action active";
+    "JAQUES Tauri React Fixture — uncontrolled input retained";
+const WEBVIEW_ACTION_WINDOW_TITLE: &str = "JAQUES Tauri React Fixture — webview action active";
 const WEBVIEW_ACTION_ACKNOWLEDGEMENT: &str = "Native bridge acknowledged";
 
 #[derive(Default)]
@@ -22,7 +22,7 @@ struct InputRetentionSequence {
 fn record_webview_action(app: tauri::AppHandle) -> Result<&'static str, String> {
     let window = app
         .get_webview_window("main")
-        .ok_or_else(|| "UIS fixture main window is unavailable".to_owned())?;
+        .ok_or_else(|| "JAQUES fixture main window is unavailable".to_owned())?;
     window
         .set_title(WEBVIEW_ACTION_WINDOW_TITLE)
         .map_err(|error| error.to_string())?;
@@ -42,10 +42,10 @@ fn record_input_retention(
 ) -> Result<(), String> {
     let mut sequence = sequence
         .lock()
-        .map_err(|_| "UIS input-retention sequence lock was poisoned".to_owned())?;
+        .map_err(|_| "JAQUES input-retention sequence lock was poisoned".to_owned())?;
     let window = app
         .get_webview_window("main")
-        .ok_or_else(|| "UIS fixture main window is unavailable".to_owned())?;
+        .ok_or_else(|| "JAQUES fixture main window is unavailable".to_owned())?;
 
     if !sequence.observed_initial_controlled_state {
         if controlled && input_value == "seed" {
@@ -73,7 +73,7 @@ fn main() {
             let about = MenuItem::with_id(
                 app,
                 ABOUT_MENU_ID,
-                "About UIS Fixture",
+                "About JAQUES Fixture",
                 true,
                 None::<&str>,
             )?;
@@ -86,19 +86,19 @@ fn main() {
             )?;
             let close = PredefinedMenuItem::close_window(app, None::<&str>)?;
             let fixture_menu =
-                Submenu::with_items(app, "UIS Fixture", true, &[&about, &set_persisted_input, &close])?;
+                Submenu::with_items(app, "JAQUES Fixture", true, &[&about, &set_persisted_input, &close])?;
             Menu::with_items(app, &[&fixture_menu])
         })
         .on_menu_event(|app, event| {
             if event.id() == ABOUT_MENU_ID {
                 if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.set_title("UIS Tauri React Fixture — native menu active");
+                    let _ = window.set_title("JAQUES Tauri React Fixture — native menu active");
                 }
             } else if event.id() == SET_PERSISTED_INPUT_MENU_ID {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.eval(
-                        "const input = document.getElementById('uis-tauri-uncontrolled-input');\
-                         if (!(input instanceof HTMLInputElement)) throw new Error('UIS fixture input is unavailable');\
+                        "const input = document.getElementById('jaques-tauri-uncontrolled-input');\
+                         if (!(input instanceof HTMLInputElement)) throw new Error('JAQUES fixture input is unavailable');\
                          input.value = 'persisted';\
                          input.dispatchEvent(new Event('input', { bubbles: true }));\
                          input.dispatchEvent(new Event('change', { bubbles: true }));",
@@ -112,5 +112,5 @@ fn main() {
         ])
         .manage(Mutex::new(InputRetentionSequence::default()))
         .run(tauri::generate_context!())
-        .expect("UIS Tauri React fixture failed to run");
+        .expect("JAQUES Tauri React fixture failed to run");
 }

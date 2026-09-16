@@ -1,37 +1,180 @@
 {
-  "schemaVersion": "uis-adapter-conformance-report/v1",
-  "kind": "uis-adapter-conformance-report",
+  "schemaVersion": "jaques-adapter-conformance-report/v1",
+  "kind": "jaques-adapter-conformance-report",
   "scope": {
     "id": "solid-vite",
     "surfaceFamily": "web",
     "hostProfile": "vite",
-    "fixtureManifest": {"path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6"}
+    "fixtureManifest": {
+      "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+      "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2"
+    }
   },
   "adapter": {
-    "id": "uis/solid",
+    "id": "jaques/solid",
     "version": "0.1.0",
     "descriptorPath": "fixtures/adapter-conformance/v1/solid-vite-adapter-descriptor.json",
-    "descriptorSha256": "sha256:ba27bf2ab68d79429fffaeda098752bf157369486b7b058e639a4aa9061c2f95",
+    "descriptorSha256": "sha256:e752584b2bffbd3fff5192afa22eef73ab23411f8cd9c093821a203abb329398",
     "surface": "solid",
     "framework": "vite"
   },
-  "execution": {"mode": "static-fixture-evaluation", "runner": "not-implemented", "sideEffects": "none", "hostScan": false},
+  "execution": {
+    "mode": "static-fixture-evaluation",
+    "runner": "not-implemented",
+    "sideEffects": "none",
+    "hostScan": false
+  },
   "baselineVerdict": "nonConformant",
   "checks": [
-    {"requirement": "framework-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "surface-root-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "component-indexing", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "design-system-ownership-detection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "import-boundary-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "presentation-binding-generation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "development-preview-override-application", "status": "unsupported", "evidence": [], "gapReason": "requires-runtime"},
-    {"requirement": "component-inspection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "fixture-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "screenshot-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "static-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "native-or-framework-build-invocation", "status": "unsupported", "evidence": [], "gapReason": "requires-build-toolchain"},
-    {"requirement": "generated-file-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]},
-    {"requirement": "idempotent-installation", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "safe-failure-when-unsupported", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json", "sha256": "sha256:bd31b775efe0b4a8cd7175a6d74f89373ce8b2cc6bf0b4a1afa3c084b698c7d6", "sanitization": "notRequired"}]}
+    {
+      "requirement": "framework-detection",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "surface-root-detection",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "component-indexing",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "design-system-ownership-detection",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "import-boundary-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "presentation-binding-generation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "development-preview-override-application",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "requires-runtime"
+    },
+    {
+      "requirement": "component-inspection",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "fixture-planning",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "screenshot-planning",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "static-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "native-or-framework-build-invocation",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "requires-build-toolchain"
+    },
+    {
+      "requirement": "generated-file-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "idempotent-installation",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "safe-failure-when-unsupported",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
+          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sanitization": "notRequired"
+        }
+      ]
+    }
   ]
 }

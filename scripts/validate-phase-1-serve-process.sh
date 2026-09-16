@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Bounded external `uis serve` process evidence. It proves launch, loopback
+# Bounded external `jaques serve` process evidence. It proves launch, loopback
 # serving, adversarial remote/public-option refusal before workspace or listener
 # launch, and clean SIGINT/SIGTERM propagation through the CLI host into the
 # daemon cancellation capability.
@@ -17,8 +17,8 @@ target_root="${CARGO_TARGET_DIR:-$workspace_root/target}"
 if [[ "$target_root" != /* ]]; then
   target_root="$workspace_root/$target_root"
 fi
-uis_binary="$target_root/debug/uis"
-receipt_root="$(mktemp -d "${TMPDIR:-/tmp}/uis-serve-process.XXXXXX")"
+jaques_binary="$target_root/debug/jaques"
+receipt_root="$(mktemp -d "${TMPDIR:-/tmp}/jaques-serve-process.XXXXXX")"
 daemon_pid=""
 watchdog_pid=""
 
@@ -37,7 +37,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-cargo build --quiet -p uis-cli --bin uis
+cargo build --quiet -p jaques-cli --bin jaques
 
 expect_unsupported_remote_option() {
   local option="$1"
@@ -51,7 +51,7 @@ expect_unsupported_remote_option() {
     local output="${output_prefix}-${attempt}.txt"
     local status
     set +e
-    "$uis_binary" serve --workspace "$workspace_marker" "$option" "$value" >"$output" 2>&1
+    "$jaques_binary" serve --workspace "$workspace_marker" "$option" "$value" >"$output" 2>&1
     status=$?
     set -e
     if [[ "$status" -ne 2 ]]; then
@@ -94,7 +94,7 @@ run_clean_signal_receipt() {
   local status
   local closed=""
 
-  "$uis_binary" serve --workspace fixtures/minimal --port 0 >"$launch_output" 2>"$receipt_root/stderr-${signal}.txt" &
+  "$jaques_binary" serve --workspace fixtures/minimal --port 0 >"$launch_output" 2>"$receipt_root/stderr-${signal}.txt" &
   daemon_pid="$!"
   for _ in $(seq 1 50); do
     if [[ -s "$launch_output" ]]; then
@@ -103,21 +103,21 @@ run_clean_signal_receipt() {
     fi
     if ! kill -0 "$daemon_pid" 2>/dev/null; then
       wait "$daemon_pid" || true
-      echo "uis serve exited before publishing its launch URL" >&2
+      echo "jaques serve exited before publishing its launch URL" >&2
       return 1
     fi
     sleep 0.1
   done
 
-  if [[ ! "$launch_line" =~ ^Presentation\ Studio:\ http://127\.0\.0\.1:([0-9]{1,5})/#uis-nonce=[A-Za-z0-9_-]+$ ]]; then
-    echo "uis serve did not publish a loopback-only launch URL" >&2
+  if [[ ! "$launch_line" =~ ^Presentation\ Studio:\ http://127\.0\.0\.1:([0-9]{1,5})/#jaques-nonce=[A-Za-z0-9_-]+$ ]]; then
+    echo "jaques serve did not publish a loopback-only launch URL" >&2
     return 1
   fi
   port="${BASH_REMATCH[1]}"
   curl --silent --show-error --fail --connect-timeout 1 --max-time 2 \
     "http://127.0.0.1:${port}/" >"$receipt_root/root-response-${signal}.html"
   rg --quiet '<!doctype html>|<html' "$receipt_root/root-response-${signal}.html" || {
-    echo "uis serve root response was not Studio HTML" >&2
+    echo "jaques serve root response was not Studio HTML" >&2
     return 1
   }
 
@@ -138,7 +138,7 @@ run_clean_signal_receipt() {
   wait "$watchdog_pid" 2>/dev/null || true
   watchdog_pid=""
   if [[ "$status" -ne 0 ]]; then
-    echo "uis serve did not exit cleanly after SIG${signal} (got exit $status)" >&2
+    echo "jaques serve did not exit cleanly after SIG${signal} (got exit $status)" >&2
     return 1
   fi
 
@@ -151,7 +151,7 @@ run_clean_signal_receipt() {
     sleep 0.1
   done
   if [[ -z "$closed" ]]; then
-    echo "uis serve listener remained reachable after clean SIG${signal} exit" >&2
+    echo "jaques serve listener remained reachable after clean SIG${signal} exit" >&2
     return 1
   fi
 }

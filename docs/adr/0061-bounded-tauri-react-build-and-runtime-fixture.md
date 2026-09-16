@@ -6,7 +6,7 @@ Accepted for one macOS-only fixture build and native-shell smoke slice.
 
 ## Decision
 
-`uis-adapter-tauri` remains a pure, in-memory static configuration adapter. It
+`jaques-adapter-tauri` remains a pure, in-memory static configuration adapter. It
 does not invoke Tauri, Cargo, a bundler, native window APIs, or capability APIs,
 and it does not advertise a native execution capability.
 

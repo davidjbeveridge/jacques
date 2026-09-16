@@ -10,7 +10,7 @@ MCP conformance evidence.
 
 [`fixtures/mcp-conformance/v1/corpus.json`](../fixtures/mcp-conformance/v1/corpus.json)
 is a closed, versioned corpus with the fixed identity
-`uis-mcp-transcript-corpus/v1`. It names only a fixed `minimal-v1` workspace
+`jaques-mcp-transcript-corpus/v1`. It names only a fixed `minimal-v1` workspace
 identity, a fixed profile (`standalone` or synthetic `preview`), one closed
 stream name, and complete expected JSON-RPC responses. It contains no selected
 path, command, environment, working-directory, URL, binary, network, or
@@ -25,7 +25,7 @@ order.
 
 ## Execution boundary
 
-`crates/uis-mcp/src/conformance.rs` drives the production `Server` and its
+`crates/jaques-mcp/src/conformance.rs` drives the production `Server` and its
 actual stdio frame reader in memory. The standalone profile uses the fixed
 checked-in minimal workspace. The preview profile injects a synthetic,
 process-local `PreviewSession`; it does not open a daemon, listener,
@@ -49,7 +49,7 @@ The checked-in corpus locks representative endpoint goldens and covers:
 
 The corpus deliberately does not inject the optional launch-bound reviewed
 registry capability from ADR 0051. That source-writing route is instead proved
-by runtime/daemon/MCP tests and a real `uis mcp` child-process transcript; it
+by runtime/daemon/MCP tests and a real `jaques mcp` child-process transcript; it
 must not be represented as an in-memory corpus mutation fixture.
 
 The conformance harness separately exercises every currently advertised
@@ -66,8 +66,8 @@ not reflect the hostile corpus markers or terminal controls.
 
 ## Real subprocess boundary
 
-[`crates/uis-mcp/tests/stdio.rs`](../crates/uis-mcp/tests/stdio.rs) launches
-only the compiled `uis-mcp` test binary in the fixed checked-in
+[`crates/jaques-mcp/tests/stdio.rs`](../crates/jaques-mcp/tests/stdio.rs) launches
+only the compiled `jaques-mcp` test binary in the fixed checked-in
 `fixtures/minimal` workspace. Its closed
 [`stdio-process-corpus.json`](../fixtures/mcp-conformance/v1/stdio-process-corpus.json)
 selects fixed standalone raw streams and maps them to expected responses in the
@@ -79,11 +79,11 @@ digest-bound fixture tree.
 A second real-child test executes every currently advertised standalone
 read-only tool and resource twice. It requires byte-identical output from the
 fresh processes and rejects runtime workspace paths and preserved manifest
-extensions. The subprocess checks never open the co-hosted `uis mcp` daemon
+extensions. The subprocess checks never open the co-hosted `jaques mcp` daemon
 path, a listener, or a preview session.
 
 `ui.validate` is a zero-argument, read-only tool. Its `structuredContent` is
-the same operation envelope as `uis validate --workspace <launch-root> --json`;
+the same operation envelope as `jaques validate --workspace <launch-root> --json`;
 an invalid envelope remains a successful MCP tool result so diagnostics stay
 machine-readable. The child-process coverage also rejects extra parameters and
 checks that the fixed fixture digest is unchanged.
@@ -105,6 +105,6 @@ conform.
 Run the focused foundation with:
 
 ```bash
-cargo test -p uis-mcp conformance
-cargo test -p uis-mcp --test stdio
+cargo test -p jaques-mcp conformance
+cargo test -p jaques-mcp --test stdio
 ```

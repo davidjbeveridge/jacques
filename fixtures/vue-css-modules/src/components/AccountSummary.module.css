@@ -1,5 +1,5 @@
 .summary {
-  color: var(--uis-color-text-primary);
+  color: var(--jaques-color-text-primary);
   display: grid;
-  gap: var(--uis-space-layout-compact);
+  gap: var(--jaques-space-layout-compact);
 }

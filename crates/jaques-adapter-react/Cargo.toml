@@ -1,0 +1,16 @@
+[package]
+name = "jaques-adapter-react"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure deterministic React and CSS Modules adapter foundation for JAQUES"
+
+[dependencies]
+serde_json.workspace = true
+jaques-adapter-api = { path = "../jaques-adapter-api" }
+jaques-core = { path = "../jaques-core" }
+jaques-types = { path = "../jaques-types" }
+
+[lints]
+workspace = true

@@ -9,13 +9,13 @@ import { verifyViteKeyboardAccessibility } from './validate-vite-keyboard-access
 
 const root = resolve(import.meta.dirname, '..');
 const fixtureRoot = join(root, 'fixtures/react-vite-bindings');
-const runtimeRunId = process.env.UIS_PHASE_4A_RUNTIME_RUN_ID;
+const runtimeRunId = process.env.JAQUES_PHASE_4A_RUNTIME_RUN_ID;
 if (runtimeRunId !== undefined && !/^[0-9a-f]{32}$/.test(runtimeRunId)) {
-  throw new Error('UIS_PHASE_4A_RUNTIME_RUN_ID must be exactly 32 lowercase hexadecimal characters.');
+  throw new Error('JAQUES_PHASE_4A_RUNTIME_RUN_ID must be exactly 32 lowercase hexadecimal characters.');
 }
 function emitRuntimeResult() {
   if (runtimeRunId === undefined) return;
-  process.stdout.write(`UIS_PHASE_4A_RUNTIME_RESULT ${JSON.stringify({ schemaVersion: 'uis-phase-4a-runtime-result/v1', target: 'react-vite', runId: runtimeRunId, outcome: 'passed' })}\n`);
+  process.stdout.write(`JAQUES_PHASE_4A_RUNTIME_RESULT ${JSON.stringify({ schemaVersion: 'jaques-phase-4a-runtime-result/v1', target: 'react-vite', runId: runtimeRunId, outcome: 'passed' })}\n`);
 }
 if (!new Set(['darwin', 'linux']).has(process.platform)) {
   throw new Error('The React/Vite SSR fixture validator supports only macOS and Linux until Windows has equivalent process-tree cleanup and no-follow containment.');
@@ -28,7 +28,7 @@ let chromeStartError;
 let receivedSignal;
 // The CLI owns a Unix process group for supervised runs. Keep every child in
 // that group so its timeout cleanup reaches npm, the fixture server, and Chromium.
-const useDetachedChildProcessGroups = process.platform !== 'win32' && process.env.UIS_RUNTIME_SUPERVISED !== '1';
+const useDetachedChildProcessGroups = process.platform !== 'win32' && process.env.JAQUES_RUNTIME_SUPERVISED !== '1';
 const abortController = new AbortController();
 const abortSignal = abortController.signal;
 
@@ -80,7 +80,7 @@ async function deadline(promise, label, milliseconds = 5_000) {
 }
 function executionCopy(source, name) {
   throwIfInterrupted();
-  runRoot = mkdtempSync(join(tmpdir(), `uis-${name}-`));
+  runRoot = mkdtempSync(join(tmpdir(), `jaques-${name}-`));
   const destination = join(runRoot, 'fixture');
   cpSync(source, destination, { recursive: true, filter: (path) => !['node_modules', 'dist'].includes(path.split('/').at(-1)) });
   return destination;
@@ -189,7 +189,7 @@ async function waitFor(url, label, milliseconds = 5_000) {
 }
 function browserExecutable() {
   throwIfInterrupted();
-  if (process.env.UIS_CHROME_BIN && existsSync(process.env.UIS_CHROME_BIN)) return process.env.UIS_CHROME_BIN;
+  if (process.env.JAQUES_CHROME_BIN && existsSync(process.env.JAQUES_CHROME_BIN)) return process.env.JAQUES_CHROME_BIN;
   const cache = join(homedir(), '.cache/puppeteer/chrome-headless-shell');
   const candidates = [];
   const collect = (directory) => {
@@ -202,7 +202,7 @@ function browserExecutable() {
   if (existsSync(cache)) collect(cache);
   candidates.sort();
   if (candidates.length) return candidates.at(-1);
-  throw new Error('No local Chromium executable found. Set UIS_CHROME_BIN to a Chromium-family executable.');
+  throw new Error('No local Chromium executable found. Set JAQUES_CHROME_BIN to a Chromium-family executable.');
 }
 async function chromiumDebugPort(profile) {
   const endpointFile = join(profile, 'DevToolsActivePort');
@@ -266,7 +266,7 @@ try {
   let port;
   for (let attempt = 0; attempt < 100; attempt += 1) {
     if (serverOutputOverflow) throw serverOutputOverflow;
-    const match = serverOutput.match(/UIS_SSR_READY (\d+)/);
+    const match = serverOutput.match(/JAQUES_SSR_READY (\d+)/);
     if (match) { port = Number(match[1]); break; }
     if (server.exitCode !== null) throw new Error(`SSR server exited before readiness: ${serverOutput}`);
     await sleep(50);
@@ -275,7 +275,7 @@ try {
   if (!port) throw new Error(`Timed out waiting for SSR server readiness: ${serverOutput}`);
   const response = await waitFor(`http://127.0.0.1:${port}/`, 'SSR fixture');
   const source = await response.text();
-  if (!source.includes('data-uis-render="server"') || !source.includes('data-uis-hydrated="false"') || !/Hydration counter:.*0/.test(source) || !source.includes('data-uis-behavior-probe') || !source.includes('data-uis-slot-content') || !/Controlled:.*off/.test(source) || !source.includes('aria-label="Toggle controlled state"') || !source.includes('data-uis-controlled-status') || !source.includes('role="status"') || !source.includes('aria-live="polite"') || !source.includes('aria-atomic="true"') || !/Controlled state:.*off/.test(source) || !/Child events:.*0/.test(source)) throw new Error(`Server response is not the expected pre-hydration React markup: ${source}`);
+  if (!source.includes('data-jaques-render="server"') || !source.includes('data-jaques-hydrated="false"') || !/Hydration counter:.*0/.test(source) || !source.includes('data-jaques-behavior-probe') || !source.includes('data-jaques-slot-content') || !/Controlled:.*off/.test(source) || !source.includes('aria-label="Toggle controlled state"') || !source.includes('data-jaques-controlled-status') || !source.includes('role="status"') || !source.includes('aria-live="polite"') || !source.includes('aria-atomic="true"') || !/Controlled state:.*off/.test(source) || !/Child events:.*0/.test(source)) throw new Error(`Server response is not the expected pre-hydration React markup: ${source}`);
   for (const rejectedPath of ['/.vite/manifest.json', '/../../server.mjs', '/assets/', '/not-in-manifest.js']) {
     const rejected = await deadline(fetch(`http://127.0.0.1:${port}${rejectedPath}`, { signal: AbortSignal.timeout(1_000) }), `asset rejection ${rejectedPath}`, 1_250);
     if (rejected.status !== 404 || (await rejected.text()).length !== 0) throw new Error(`SSR server exposed a non-manifest asset at ${rejectedPath}.`);
@@ -289,7 +289,7 @@ try {
   if (!page?.webSocketDebuggerUrl) throw new Error('Local Chromium did not expose a page CDP target.');
   const client = cdp(page.webSocketDebuggerUrl); await client.ready(); await client.send('Runtime.enable'); await client.send('Log.enable'); await client.send('Page.enable'); await client.send('Accessibility.enable'); await client.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
   let hydrated = false;
-  for (let attempt = 0; attempt < 100; attempt += 1) { hydrated = await evaluate(client, 'Boolean(window.__UIS_REACT_VITE_SSR_HYDRATED__)'); if (hydrated) break; await sleep(50); }
+  for (let attempt = 0; attempt < 100; attempt += 1) { hydrated = await evaluate(client, 'Boolean(window.__JAQUES_REACT_VITE_SSR_HYDRATED__)'); if (hydrated) break; await sleep(50); }
   if (!hydrated) {
     client.assertHealthy();
     const hydrationFailures = client.events.filter((event) => event.method === 'Runtime.exceptionThrown' || (event.method === 'Runtime.consoleAPICalled' && ['error', 'warn', 'assert'].includes(event.params.type)) || (event.method === 'Log.entryAdded' && ['error', 'warning'].includes(event.params.entry.level)));
@@ -297,12 +297,12 @@ try {
     throw new Error(`React client did not signal hydration completion: ${JSON.stringify(hydrationFailures)}`);
   }
   await verifyViteKeyboardAccessibility({ client, evaluate: (expression) => evaluate(client, expression), sleep, fixtureName: 'React/Vite SSR fixture' });
-  const observed = await evaluate(client, `(() => { const button = document.querySelector('button[data-uis-hydrated]'); const surface = document.querySelector('main'); const controlled = document.querySelector('[data-uis-controlled-toggle]'); const uncontrolled = document.querySelector('[data-uis-uncontrolled-input]'); const childAction = document.querySelector('[data-uis-child-action]'); const childEvents = document.querySelector('[data-uis-event-count]'); const frame = document.querySelector('[data-uis-behavior-frame]'); const slot = document.querySelector('[data-uis-slot-content]'); const before = button?.getAttribute('data-uis-hydrated'); button?.click(); uncontrolled.value = 'typed'; uncontrolled.dispatchEvent(new Event('input', { bubbles: true })); childAction?.click(); return new Promise((resolve) => setTimeout(() => resolve({ title: document.title, render: surface?.getAttribute('data-uis-render'), hydrated: before, text: button?.textContent, devBridge: Boolean(window.__UIS_REACT_DEV_BRIDGE__), actionColor: getComputedStyle(document.documentElement).getPropertyValue('--uis-color-action-primary').trim(), surfaceBackground: surface ? getComputedStyle(surface).backgroundColor : '', controlled: controlled?.textContent?.trim(), controlledPressed: controlled?.getAttribute('aria-pressed'), uncontrolled: uncontrolled?.value, childEvents: childEvents?.textContent?.trim(), slot: slot?.textContent?.trim(), frameBorderStyle: frame ? getComputedStyle(frame).borderTopStyle : '', frameBorderWidth: frame ? getComputedStyle(frame).borderTopWidth : '', frameClass: frame?.className || '' }), 0)); })()`);
+  const observed = await evaluate(client, `(() => { const button = document.querySelector('button[data-jaques-hydrated]'); const surface = document.querySelector('main'); const controlled = document.querySelector('[data-jaques-controlled-toggle]'); const uncontrolled = document.querySelector('[data-jaques-uncontrolled-input]'); const childAction = document.querySelector('[data-jaques-child-action]'); const childEvents = document.querySelector('[data-jaques-event-count]'); const frame = document.querySelector('[data-jaques-behavior-frame]'); const slot = document.querySelector('[data-jaques-slot-content]'); const before = button?.getAttribute('data-jaques-hydrated'); button?.click(); uncontrolled.value = 'typed'; uncontrolled.dispatchEvent(new Event('input', { bubbles: true })); childAction?.click(); return new Promise((resolve) => setTimeout(() => resolve({ title: document.title, render: surface?.getAttribute('data-jaques-render'), hydrated: before, text: button?.textContent, devBridge: Boolean(window.__JAQUES_REACT_DEV_BRIDGE__), actionColor: getComputedStyle(document.documentElement).getPropertyValue('--jaques-color-action-primary').trim(), surfaceBackground: surface ? getComputedStyle(surface).backgroundColor : '', controlled: controlled?.textContent?.trim(), controlledPressed: controlled?.getAttribute('aria-pressed'), uncontrolled: uncontrolled?.value, childEvents: childEvents?.textContent?.trim(), slot: slot?.textContent?.trim(), frameBorderStyle: frame ? getComputedStyle(frame).borderTopStyle : '', frameBorderWidth: frame ? getComputedStyle(frame).borderTopWidth : '', frameClass: frame?.className || '' }), 0)); })()`);
   const failures = client.events.filter((event) => event.method === 'Runtime.exceptionThrown' || (event.method === 'Runtime.consoleAPICalled' && ['error', 'warn', 'assert'].includes(event.params.type)) || (event.method === 'Log.entryAdded' && ['error', 'warning'].includes(event.params.entry.level)));
   client.assertHealthy();
   client.close();
   if (failures.length) throw new Error(`SSR fixture emitted client failures: ${JSON.stringify(failures)}`);
-  if (observed.title !== 'UIS React/Vite SSR fixture' || observed.render !== 'server' || observed.hydrated !== 'true' || observed.text !== 'Hydration counter: 1' || observed.devBridge || observed.actionColor !== '#0e7490' || observed.surfaceBackground !== 'rgb(255, 255, 255)' || observed.controlled !== 'Controlled: on' || observed.controlledPressed !== 'true' || observed.uncontrolled !== 'typed' || observed.childEvents !== 'Child events: 1' || observed.slot !== 'Shared slot content' || observed.frameBorderStyle !== 'solid' || observed.frameBorderWidth !== '2px' || !observed.frameClass) throw new Error(`SSR/hydration and behavior contract failed: ${JSON.stringify(observed)}`);
+  if (observed.title !== 'JAQUES React/Vite SSR fixture' || observed.render !== 'server' || observed.hydrated !== 'true' || observed.text !== 'Hydration counter: 1' || observed.devBridge || observed.actionColor !== '#0e7490' || observed.surfaceBackground !== 'rgb(255, 255, 255)' || observed.controlled !== 'Controlled: on' || observed.controlledPressed !== 'true' || observed.uncontrolled !== 'typed' || observed.childEvents !== 'Child events: 1' || observed.slot !== 'Shared slot content' || observed.frameBorderStyle !== 'solid' || observed.frameBorderWidth !== '2px' || !observed.frameClass) throw new Error(`SSR/hydration and behavior contract failed: ${JSON.stringify(observed)}`);
   console.log('react-vite SSR/hydration local browser fixture passed');
 } catch (error) {
   failure = error;

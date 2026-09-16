@@ -2,19 +2,19 @@
 
 ## Purpose
 
-`uis adapter conformance` is a read-only, evidence-integrity foundation for
-the fifteen-item adapter baseline in [UIS-SPEC.md](UIS-SPEC.md#143-adapter-conformance-baseline).
+`jaques adapter conformance` is a read-only, evidence-integrity foundation for
+the fifteen-item adapter baseline in [JAQUES-SPEC.md](JAQUES-SPEC.md#143-adapter-conformance-baseline).
 It validates one explicit, repository-relative report, its exact adapter
 descriptor, its typed fixture manifest, and every digest-bound fixture source
 in the manifest's exact fixture tree through the no-follow workspace boundary.
 
 ```text
-uis adapter conformance inspect --workspace <dir> --report <repository-relative-json> [--json]
-uis adapter conformance validate --workspace <dir> --report <repository-relative-json> [--json]
-uis adapter conformance run-react-vite --workspace <dir> --report fixtures/adapter-conformance/v1/react-vite-report.json [--json]
-uis adapter conformance run-vue-vite --workspace <dir> --report fixtures/adapter-conformance/v1/vue-vite-report.json [--json]
-uis adapter conformance run-solid-vite --workspace <dir> --report fixtures/adapter-conformance/v1/solid-vite-report.json [--json]
-uis adapter conformance run-svelte-vite --workspace <dir> --report fixtures/adapter-conformance/v1/svelte-vite-report.json [--json]
+jaques adapter conformance inspect --workspace <dir> --report <repository-relative-json> [--json]
+jaques adapter conformance validate --workspace <dir> --report <repository-relative-json> [--json]
+jaques adapter conformance run-react-vite --workspace <dir> --report fixtures/adapter-conformance/v1/react-vite-report.json [--json]
+jaques adapter conformance run-vue-vite --workspace <dir> --report fixtures/adapter-conformance/v1/vue-vite-report.json [--json]
+jaques adapter conformance run-solid-vite --workspace <dir> --report fixtures/adapter-conformance/v1/solid-vite-report.json [--json]
+jaques adapter conformance run-svelte-vite --workspace <dir> --report fixtures/adapter-conformance/v1/svelte-vite-report.json [--json]
 ```
 
 `validate` means that the report and its named local evidence are structurally
@@ -24,7 +24,7 @@ The inspection result separately exposes the report's `baselineVerdict`.
 ## Semantic adapter projection
 
 ```text
-uis adapter projection --workspace fixtures/semantic-runtime-projection/v1 --surface <declared-id> [--mode <declared-mode>] --json
+jaques adapter projection --workspace fixtures/semantic-runtime-projection/v1 --surface <declared-id> [--mode <declared-mode>] --json
 ```
 
 This is a separate, read-only static projection route, not an
@@ -63,7 +63,7 @@ does not capture or compare a screenshot. None has a write, process, network,
 browser, runtime, or accessibility operation.
 
 The result has the closed
-[`uis-adapter-conformance-run/v1`](../schemas/uis-adapter-conformance-run.schema.json)
+[`jaques-adapter-conformance-run/v1`](../schemas/jaques-adapter-conformance-run.schema.json)
 shape. Its closed v1 profiles pair the exact React/Vite, Vue/Vite, Solid/Vite,
 or Svelte/Vite scope, runner ID, and receipt operation names; mixed profiles
 are invalid. It is always `nonConformant` and `releaseEligible: false`; browser,
@@ -125,7 +125,7 @@ control outside writers, a valid result is a bounded observed snapshot rather
 than an atomic filesystem transaction. The fixed tree bounds are 32 files,
 eight descendant-directory levels, and 4 MiB aggregate source bytes. These
 lexical checks identify a static fixture shape; they are not a build, runtime,
-or conformance result. The route does not load a UIS manifest, discover
+or conformance result. The route does not load a JAQUES manifest, discover
 adapters, use URLs or credentials, invoke a command, or expose report paths,
 evidence contents, free-form diagnostics, or source metadata in an invalid
 result.

@@ -3,20 +3,20 @@ import { Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 
 import { BalanceCard } from './components/BalanceCard';
 import {
-  type UISNativeFixtureInspection,
-  type UISNativeFixtureState,
-  uisNativeFixtureInspection,
-  uisNativeFixtureStates,
-} from './uis.native.fixtures.generated';
-import { uisNativeTokens } from './uis.native.presentation.generated';
+  type JAQUESNativeFixtureInspection,
+  type JAQUESNativeFixtureState,
+  jaquesNativeFixtureInspection,
+  jaquesNativeFixtureStates,
+} from './jaques.native.fixtures.generated';
+import { jaquesNativeTokens } from './jaques.native.presentation.generated';
 
 const layoutPadding = Number.parseFloat(
-  uisNativeTokens['space.layout.default'],
+  jaquesNativeTokens['space.layout.default'],
 );
 
 const styles = StyleSheet.create({
   screen: {
-    backgroundColor: uisNativeTokens['color.canvas'],
+    backgroundColor: jaquesNativeTokens['color.canvas'],
     flex: 1,
     padding: layoutPadding,
   },
@@ -29,35 +29,35 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   stateControl: {
-    borderColor: uisNativeTokens['color.text.primary'],
+    borderColor: jaquesNativeTokens['color.text.primary'],
     borderRadius: 8,
     borderWidth: 1,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   stateControlText: {
-    color: uisNativeTokens['color.text.primary'],
+    color: jaquesNativeTokens['color.text.primary'],
     fontSize: 14,
     fontWeight: '600',
   },
   selectedStateControl: {
-    backgroundColor: uisNativeTokens['color.action.primary'],
+    backgroundColor: jaquesNativeTokens['color.action.primary'],
   },
   selectedStateControlText: {
-    color: uisNativeTokens['color.surface'],
+    color: jaquesNativeTokens['color.surface'],
   },
   stateOutput: {
-    color: uisNativeTokens['color.text.primary'],
+    color: jaquesNativeTokens['color.text.primary'],
     fontSize: 14,
   },
   inspectionOutput: {
-    color: uisNativeTokens['color.text.primary'],
+    color: jaquesNativeTokens['color.text.primary'],
     fontSize: 12,
   },
 });
 
 const fixtureValues: Record<
-  UISNativeFixtureState,
+  JAQUESNativeFixtureState,
   { balance: string; stateDescription: string }
 > = {
   default: {
@@ -79,9 +79,9 @@ const fixtureValues: Record<
 };
 
 export default function App() {
-  const [state, setState] = useState<UISNativeFixtureState>('default');
+  const [state, setState] = useState<JAQUESNativeFixtureState>('default');
   const fixtureValue = fixtureValues[state];
-  const inspection: UISNativeFixtureInspection = uisNativeFixtureInspection(
+  const inspection: JAQUESNativeFixtureInspection = jaquesNativeFixtureInspection(
     'BalanceCard',
     state,
     ['color.canvas', 'color.surface', 'color.text.primary'],
@@ -89,13 +89,13 @@ export default function App() {
 
   return (
     <SafeAreaView
-      accessibilityLabel="UIS Native Fixture"
+      accessibilityLabel="JAQUES Native Fixture"
       style={styles.screen}
-      testID="uis-native-fixture-root"
+      testID="jaques-native-fixture-root"
     >
       <View style={styles.content}>
         <View style={styles.stateControls}>
-          {uisNativeFixtureStates.map((candidate) => (
+          {jaquesNativeFixtureStates.map((candidate) => (
             <Pressable
               accessibilityHint="Changes the visible fixture state."
               accessibilityLabel={'Set fixture state to ' + candidate}
@@ -107,7 +107,7 @@ export default function App() {
                 styles.stateControl,
                 state === candidate && styles.selectedStateControl,
               ]}
-              testID={'uis-native-state-' + candidate}
+              testID={'jaques-native-state-' + candidate}
             >
               <Text
                 style={[
@@ -120,17 +120,17 @@ export default function App() {
             </Pressable>
           ))}
         </View>
-        <Text testID="uis-native-state-output" style={styles.stateOutput}>
+        <Text testID="jaques-native-state-output" style={styles.stateOutput}>
           {state + ': ' + fixtureValue.stateDescription}
         </Text>
         <BalanceCard
           balance={fixtureValue.balance}
-          cardColor={uisNativeTokens['color.surface']}
+          cardColor={jaquesNativeTokens['color.surface']}
           stateDescription={fixtureValue.stateDescription}
-          textColor={uisNativeTokens['color.text.primary']}
+          textColor={jaquesNativeTokens['color.text.primary']}
         />
         <Text
-          testID="uis-native-inspection-output"
+          testID="jaques-native-inspection-output"
           style={styles.inspectionOutput}
         >
           {inspection.componentId +

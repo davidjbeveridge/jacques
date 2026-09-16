@@ -6,7 +6,7 @@ Accepted for the bounded Phase-2 drift-detection foundation.
 
 ## Context
 
-UIS specification section 7.7 requires CI to detect drift across `DESIGN.md`
+JAQUES specification section 7.7 requires CI to detect drift across `DESIGN.md`
 frontmatter, the presentation registry, the brand contract, and generated
 platform outputs. The existing lockfile binds the manifest, registry, and
 brand snapshot, but has no expectation for a particular `DESIGN.md`
@@ -23,14 +23,14 @@ A schemaVersion `1.1` manifest MAY declare this content-addressed reference:
 ```yaml
 design:
   driftBinding:
-    schemaVersion: uis-four-way-drift-binding/v1
-    path: .ui-system/drift/four-way.yaml
+    schemaVersion: jaques-four-way-drift-binding/v1
+    path: .jaques/drift/four-way.yaml
     sha256: sha256:<64-lowercase-hex>
 ```
 
 The existing lockfile binds the exact manifest digest. It therefore
 transitively pins this descriptor reference without changing the lockfile
-schema. The descriptor has a fixed `uis-four-way-drift-binding/v1` envelope,
+schema. The descriptor has a fixed `jaques-four-way-drift-binding/v1` envelope,
 the manifest workspace ID, one declared `DESIGN.md` entry-point path plus the
 digest of its raw leading frontmatter block, and a sorted list of expected
 generated files. Each generated-file binding includes its surface ID, exact
@@ -41,7 +41,7 @@ walks every such root through the bounded descriptor-relative no-follow reader
 and compares the complete observed regular-file set with the descriptor. A
 missing expected file, unsafe entry, unsupported tree, or limit overflow is
 `unavailable`; an extra regular file is `drifted`. This prevents an undeclared
-file beneath a UIS-owned generated root from being silently ignored. Before it
+file beneath a JAQUES-owned generated root from being silently ignored. Before it
 accepts a captured tree, the runtime takes a second bounded no-follow tree
 read, requires the two reads to match exactly, and reopens the declared root
 through the same boundary to verify its captured directory identity. A
@@ -57,7 +57,7 @@ lockfile against live registry or brand inputs. This preserves the lockfile as
 the expectation being tested.
 
 The only runtime output is the ephemeral
-`uis-four-way-drift-report/v1`. Its ordered entries are DESIGN frontmatter,
+`jaques-four-way-drift-report/v1`. Its ordered entries are DESIGN frontmatter,
 registry, brand, then generated files ordered by surface/path. It contains
 repository-relative paths and digests but no source bytes, host paths,
 timestamps, or write capability. Aggregate `clean` is possible only when

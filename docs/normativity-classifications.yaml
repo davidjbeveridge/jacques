@@ -1,8 +1,8 @@
 schemaVersion: "1.0"
-kind: uis-normativity-classifications
-source: docs/UIS-SPEC.md
-sourceByteLength: 106412
-sourceSha256: sha256:6156ba0ad729519012c4eb5b91169ea7d35afd805aefc043b775e8f6251a6a91
+kind: jaques-normativity-classifications
+source: docs/JAQUES-SPEC.md
+sourceByteLength: 106628
+sourceSha256: sha256:b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92
 requirementsLedger: docs/requirements.yaml
 releaseGates: docs/RELEASE-GATES.md
 candidates:

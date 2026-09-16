@@ -1,14 +1,14 @@
 # Reviewed presentation-registry value change
 
-`uis registry persist` is a narrow, review-bound route for one direct canonical
+`jaques registry persist` is a narrow, review-bound route for one direct canonical
 presentation value. It is separate from preview state and from the reviewed
 `DESIGN.md` replacement route.
 
 ```text
-uis registry persist plan --workspace <root> --packet <packet.yaml> \
+jaques registry persist plan --workspace <root> --packet <packet.yaml> \
   --variable <id> --mode <declared-mode> --value <literal> --json
 
-uis registry persist apply --workspace <root> --plan-file <private-plan.json> \
+jaques registry persist apply --workspace <root> --plan-file <private-plan.json> \
   --review-evidence <evidence.yaml> --json
 ```
 
@@ -21,11 +21,11 @@ extensions, and refuses source syntax it cannot prove it will preserve.
 
 `--value` accepts one nonempty, single-line literal, including a dash-prefixed
 literal such as `-1px`. The resulting plan is a private,
-content-addressed `uis-presentation-registry-value-change-plan`; public JSON
+content-addressed `jaques-presentation-registry-value-change-plan`; public JSON
 contains only redacted metadata, never full registry source.
 
 Apply requires accepted review evidence that binds the exact private plan and
-change packet. UIS pins the workspace, acquires the worktree-local lock,
+change packet. JAQUES pins the workspace, acquires the worktree-local lock,
 revalidates the manifest, packet, review evidence, registry digest, direct
 before value, and re-derived one-value patch. It reopens the target immediately
 before the atomic replacement and refuses visible file identity or content
@@ -33,10 +33,10 @@ drift. A refusal writes nothing.
 
 ## Optional Presentation Studio apply surface
 
-`uis serve` may expose one already accepted registry plan:
+`jaques serve` may expose one already accepted registry plan:
 
 ```text
-uis serve --workspace <root> \
+jaques serve --workspace <root> \
   --presentation-registry-plan-file <private-plan.json> \
   --presentation-registry-review-evidence <evidence.yaml>
 ```
@@ -65,16 +65,16 @@ accepted-plan and source-drift protections. A mismatch or any other refusal
 writes nothing. A successful write invalidates preview and requires a Studio
 restart.
 
-One `uis serve` launch may bind either a reviewed `DESIGN.md` replacement or a
+One `jaques serve` launch may bind either a reviewed `DESIGN.md` replacement or a
 reviewed registry-value change, never both.
 
 ## Optional MCP apply surface
 
-`uis mcp` may bind the same already accepted registry plan, but not a reviewed
+`jaques mcp` may bind the same already accepted registry plan, but not a reviewed
 `DESIGN.md` plan:
 
 ```text
-uis mcp --workspace <root> \
+jaques mcp --workspace <root> \
   --presentation-registry-plan-file <private-plan.json> \
   --presentation-registry-review-evidence <evidence.yaml>
 ```
@@ -100,7 +100,7 @@ Studio preview routes require restart; MCP preview and reviewed-persistence
 tools/resources withdraw. Any mismatch, source/review drift, unavailable
 session, malformed input, or incomplete flag pair refuses without a write.
 
-Demo mode and standalone `uis-mcp` remain nonpersistent.
+Demo mode and standalone `jaques-mcp` remain nonpersistent.
 
 ## Explicit limits
 

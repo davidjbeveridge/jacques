@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "kind": "uis-generic-skill-distribution",
-  "source": "plugins/interface-system-plugin/skills",
+  "kind": "jaques-generic-skill-distribution",
+  "source": "plugins/jaques-plugin/skills",
   "skills": [
-    "interface-system",
-    "bootstrap-ui-system",
-    "design-ui-change",
-    "plan-ui-change",
-    "implement-ui-change",
-    "evolve-ui-system",
-    "review-ui-change"
+    "jaques",
+    "jaques-bootstrap",
+    "jaques-design",
+    "jaques-plan",
+    "jaques-implement",
+    "jaques-evolve",
+    "jaques-review"
   ],
   "hostEvidence": "fixture-host-only"
 }

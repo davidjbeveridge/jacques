@@ -12,10 +12,10 @@ The direct runner accepts no path, URL, viewport, command, or output argument.
 It uses only:
 
 - `fixtures/html-screenshot-evidence/artifacts/local-capture.html`;
-- its checked-in `uis-html-intake` descriptor;
+- its checked-in `jaques-html-intake` descriptor;
 - its checked-in evidence contract; and
 - a local Chromium-family executable already present on the host. Set
-  `UIS_CHROME_BIN` only when the executable is not discoverable in the local
+  `JAQUES_CHROME_BIN` only when the executable is not discoverable in the local
   Puppeteer cache. The runner never downloads a browser or dependencies.
 
 ## What the runner proves
@@ -42,7 +42,7 @@ The runner checks these declared facts only:
 - accessibility-tree status role, polite live setting, and atomic setting.
 
 It captures the unchanged page twice through local CDP and requires byte-for-
-byte equality. The first PNG, its generated `uis-screenshot-intake` descriptor,
+byte equality. The first PNG, its generated `jaques-screenshot-intake` descriptor,
 and the generated temporary manifest live only beneath a `mkdtemp` directory.
 The existing offline screenshot `validate` and `inspect` routes must accept
 that generated descriptor, including its observed SHA-256 and dimensions. The

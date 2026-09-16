@@ -6,13 +6,13 @@ Accepted for one macOS-only fixture-build checkpoint.
 
 ## Decision
 
-`uis-adapter-native` remains a pure, in-memory static planner. It does not
+`jaques-adapter-native` remains a pure, in-memory static planner. It does not
 invoke SwiftPM, Xcode, a simulator, or a device, and it does not advertise a
 runtime capability. A separate no-dependency Swift Package fixture,
 `fixtures/swiftui`, supplies the smallest SwiftUI library-build route.
 
 The fixture is a macOS library package. Its checked-in
-`Sources/UISGeneratedPresentation.swift` must byte-match the planner's
+`Sources/JAQUESGeneratedPresentation.swift` must byte-match the planner's
 default-mode SwiftUI presentation projection. `AccountCard` consumes the
 generated value, so the projection is part of the compiled package.
 

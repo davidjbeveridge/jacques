@@ -1,4 +1,4 @@
-# ADR 0072: authoritative UIS source integrity
+# ADR 0072: authoritative JAQUES source integrity
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted.
 
 ## Decision
 
-`docs/UIS-SPEC.md` is an immutable user-supplied authority. The foundation
+`docs/JAQUES-SPEC.md` is an immutable user-supplied authority. The foundation
 gate reads it as raw bytes and compares its byte length and lowercase SHA-256
 against exactly one checked-in record in `docs/SOURCE-RECONCILIATION.md`.
 The validator parses the two metadata lines strictly: each must occur once,

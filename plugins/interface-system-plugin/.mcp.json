@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "uis": {
-      "command": "uis-mcp",
-      "args": []
-    }
-  }
-}

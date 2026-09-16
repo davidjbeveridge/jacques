@@ -16,5 +16,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "UISComposeFixture"
+rootProject.name = "JAQUESComposeFixture"
 include(":app")

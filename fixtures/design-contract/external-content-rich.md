@@ -26,7 +26,7 @@ x-foreign:
   schema: https://example.test/design
   payload:
     enabled: true
-    notes: Keep this block byte-for-byte in UIS exchange.
+    notes: Keep this block byte-for-byte in JAQUES exchange.
 ---
 # External Content Rich Fixture
 

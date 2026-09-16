@@ -21,7 +21,7 @@ Pretending a new authored file has already been adopted would be false.
 
 ## Decision
 
-- `uis-brand-snapshot` version `1.0` is a standalone YAML contract with a
+- `jaques-brand-snapshot` version `1.0` is a standalone YAML contract with a
   checked-in Draft 2020-12 schema and typed Rust model.
 - It retains intrinsic brand colors, typography, assets, icon/motion/
   illustration/photography character, voice/tone, cross-media semantic roles,
@@ -32,7 +32,7 @@ Pretending a new authored file has already been adopted would be false.
   existence, type, dimensions, rights, and digest are unproven in this slice.
 - Root extension data is constrained descriptive metadata, not a route for
   mappings, raw implementation styles, render APIs, or application copy.
-- `uis brand inspect <path>` and `uis brand validate <path>` read one explicit
+- `jaques brand inspect <path>` and `jaques brand validate <path>` read one explicit
   file and make no write, discovery, registry, lockfile, DTCG, or network call.
 
 ## Consequences

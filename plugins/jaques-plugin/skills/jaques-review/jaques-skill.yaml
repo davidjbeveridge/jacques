@@ -1,0 +1,19 @@
+schemaVersion: 1
+skill: jaques-review
+provides:
+  - review.accessibility
+  - review.architecture
+  - review.content
+  - review.simplification
+  - review.state
+  - review.visual
+accepts:
+  - change-packet
+  - review-bundle
+  - screenshots
+produces:
+  - structured-review
+  - evidence
+mutatesRepository: false
+supportedHosts:
+  - codex

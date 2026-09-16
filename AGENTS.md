@@ -1,7 +1,7 @@
-# UIS execution policy
+# JAQUES execution policy
 
 This is the durable source checkout. The original project mirror is preserved.
-`docs/EXECUTION-PLAN.md` controls current sequencing; `docs/UIS-SPEC.md` retains
+`docs/EXECUTION-PLAN.md` controls current sequencing; `docs/JAQUES-SPEC.md` retains
 the full product scope. The older BUILD-PLAN remains traceability, not an
 instruction to resume an unbounded phase-completion loop.
 

@@ -7,14 +7,14 @@ checkpoint.
 
 ## Decision
 
-`uis-adapter-react-native` remains a pure in-memory planner. It does not
+`jaques-adapter-react-native` remains a pure in-memory planner. It does not
 invoke Expo, write files, start Metro, open a simulator, run a device, or
 advertise runtime capability.
 
 The separate `fixtures/react-native-expo` application has a pinned Expo,
 React, React Native, TypeScript, and React type-declaration dependency set.
-Its `src/uis.native.presentation.generated.ts` token projection and
-`src/uis.native.fixtures.generated.ts` four-state fixture contract must
+Its `src/jaques.native.presentation.generated.ts` token projection and
+`src/jaques.native.fixtures.generated.ts` four-state fixture contract must
 byte-match the adapter plan. Only the detected source-root's `App.tsx` entry
 may consume either generated source.
 

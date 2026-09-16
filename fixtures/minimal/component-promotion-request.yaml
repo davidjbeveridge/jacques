@@ -1,18 +1,18 @@
 schemaVersion: "1.0"
-kind: uis-component-promotion-request
+kind: jaques-component-promotion-request
 id: promote-button
 candidate:
   id: button
   contractPath: fixtures/minimal/component-contract-button.yaml
-  contractDigest: sha256:8c73c21c1ae219a03284d6a39ad331c5eeb7167693e7ea11e4e316c1902cc5be
+  contractDigest: sha256:9d09afa0672ab6585d5880cadfb457b5eaec4d7c5a4765b4e2f9965ba185fbc3
 contributionTarget: embedded
 inputs:
   registry:
     path: fixtures/minimal/component-registry.yaml
-    digest: sha256:4811d4bf2af2243897d228e04a35300df47d8b83c2579786dd6a75791dd61653
+    digest: sha256:4578d4b9149c8ecb49192a399d7a54cf612142171c3df2d0082cddae485a0fdb
   changePacket:
     path: fixtures/minimal/ui-change-packet-strategy-results.yaml
-    digest: sha256:e67a4481e5121f63e6235868b160a20e6c2483e4b3bf5498b516fc2bea0da00a
+    digest: sha256:0ec090c62da784f944a1c1169d3052fee45494a6b359ff8797c9b1adac3a7e56
 declaredUses:
   - consumerId: account-summary
     evidenceId: account-summary-search

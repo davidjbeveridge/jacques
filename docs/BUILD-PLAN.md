@@ -1,9 +1,9 @@
-# UIS end-to-end build plan
+# JAQUES end-to-end build plan
 
 ## Status and authority
 
 This is the execution plan for the complete product scope in
-[`UIS-SPEC.md`](UIS-SPEC.md), imported from the user-supplied authoritative
+[`JAQUES-SPEC.md`](JAQUES-SPEC.md), imported from the user-supplied authoritative
 Markdown source on 2026-08-26. It sequences the work; it does not de-scope,
 defer indefinitely, or redefine any part of the specification.
 
@@ -116,7 +116,7 @@ contracts are frozen or any partial slice is described as a release milestone.
 
 ### Deliverables
 
-- Preserve `UIS-SPEC.md` unmodified with Drive provenance, byte count, and
+- Preserve `JAQUES-SPEC.md` unmodified with Drive provenance, byte count, and
   SHA-256; update the reconciliation record whenever its source changes.
 - Replace reconstruction-only requirement claims with an exact-source ledger.
   The initial ledger maps every uppercase `MUST`/`MUST NOT` block without
@@ -151,11 +151,11 @@ Phase 0 closed with the following deterministic evidence against the unchanged
 106,412-byte authoritative source:
 
     node scripts/validate-source-integrity.mjs
-    cargo test -p uis-core --test requirements
-    cargo test -p uis-cli --test cli
-    cargo run -p uis-cli -- requirements validate docs/UIS-SPEC.md docs/requirements.yaml
-    cargo run -p uis-cli -- requirements candidates validate \
-      docs/UIS-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
+    cargo test -p jaques-core --test requirements
+    cargo test -p jaques-cli --test cli
+    cargo run -p jaques-cli -- requirements validate docs/JAQUES-SPEC.md docs/requirements.yaml
+    cargo run -p jaques-cli -- requirements candidates validate \
+      docs/JAQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
       docs/normativity-classifications.yaml
 
 The closeout validates traceability and classification only. It leaves all
@@ -178,7 +178,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   constraints, capabilities, deviations, and diagnostic ordering.
 - Core isolation: no filesystem, process, network, environment, clock, agent,
   or UI access. Runtime owns all effects through typed requests.
-- One portable `uis` binary and a local daemon foundation with authenticated
+- One portable `jaques` binary and a local daemon foundation with authenticated
   worktree scope, preview-store sharing, cancellation, and safe remote-tunnel
   behavior.
 - Repository discovery for embedded, monorepo, external-system, per-surface,
@@ -192,13 +192,13 @@ sections 11–16, 54, 65, 67–68, and 70.
 
 ### Verified incremental checkpoint
 
-- `ui-system.lock.json` now has a checked-in v1 schema, typed Rust model,
+- `jaques.lock.json` now has a checked-in v1 schema, typed Rust model,
   deterministic canonical generator, and exact local-input validator.
-- `uis lock generate --workspace <dir>` is read-only and prints canonical JSON.
-  `uis lock validate --workspace <dir>` reads only the fixed root lockfile,
+- `jaques lock generate --workspace <dir>` is read-only and prints canonical JSON.
+  `jaques lock validate --workspace <dir>` reads only the fixed root lockfile,
   verifies it against the current manifest and declared registry, and rejects
   noncanonical JSON.
-- A bounded v1.0→v1.1 migration protocol is now implemented. `uis migration
+- A bounded v1.0→v1.1 migration protocol is now implemented. `jaques migration
   plan --workspace <dir> --input <workspace-relative-JSON> [--save] [--json]`
   accepts an explicit, versioned structural input; descriptor-relative no-follow
   reads rebind the live source manifest and lockfile plus every target-declared
@@ -208,8 +208,8 @@ sections 11–16, 54, 65, 67–68, and 70.
   claim that the current registry has not changed: the migration does not write
   a registry, so the target registry can supersede that old snapshot. By
   default planning is read-only; `--save` only stores the validated,
-  content-addressed plan in private `.ui-system/plans/` state.
-- The separate Unix-only `uis migration apply --workspace <dir> --plan
+  content-addressed plan in private `.jaques/plans/` state.
+- The separate Unix-only `jaques migration apply --workspace <dir> --plan
   <private-plan-path>` route accepts only that saved canonical plan, reopens the
   fixed source pair and live target registry/brand inputs through the scoped
   no-follow boundary, and requires exact source bytes before it writes. It
@@ -220,7 +220,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   A plan that has reached its exact postimage is not reapplied: repeated apply
   attempts refuse before journaling or mutating either target or private state,
   with the same refusal output each time.
-  `uis migration recover` either cleans an untouched or fully committed exact
+  `jaques migration recover` either cleans an untouched or fully committed exact
   pair, rolls back only the exact lockfile-only prefix from its stored preimage,
   or returns `conflict-no-overwrite` while preserving ambiguous, malformed,
   unsafe, or externally changed evidence. It does not migrate extra files,
@@ -238,7 +238,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   workspace-member list and seals the declared adapter inventory. It fails when
   a scoped crate adds an unlisted Rust source file, an adapter acquires a
   regular, nested-table, target-specific, renamed, or workspace-inherited
-  `uis-runtime` dependency, or a covered source declares a second semantic
+  `jaques-runtime` dependency, or a covered source declares a second semantic
   authority. Unknown workspace-inherited aliases refuse conservatively. The
   receipt covers the five declared adapter crates, CLI/MCP/daemon entry
   sources, the scoped runtime sources, and every explicitly inventoried
@@ -248,11 +248,11 @@ sections 11–16, 54, 65, 67–68, and 70.
   fails closed until it is reviewed and classified.
   Semantic adapters receive validated `ResolvedPresentationInput` at their
   projection boundaries; Tauri has no semantic registry/resolver authority;
-  and `uis-runtime` retains the no-follow, lock-bound workspace
+  and `jaques-runtime` retains the no-follow, lock-bound workspace
   semantic-resolution boundary. A separate direct-API receipt opens the
   existing locked seven-surface semantic fixture, verifies its complete
   declared manifest adapter/alias/version map, resolves each surface through
-  `uis-runtime`, and supplies the resulting input only to its matching React,
+  `jaques-runtime`, and supplies the resulting input only to its matching React,
   Vue, Solid, Svelte, React Native, SwiftUI, or Compose projection. Each
   projection repeats byte-for-byte or structurally, carries the input receipt
   and identity fields, and represents every resolved value; malformed shared
@@ -290,8 +290,8 @@ sections 11–16, 54, 65, 67–68, and 70.
   valid `light`/`react-web` resolution; and an invalid default mode retains its
   exact diagnostic identity and source location. Neither receipt establishes a
   checked-in inspection golden or complete resolver coverage.
-- `uis check --ci` runs the complete implemented fast tier: manifest,
-  `DESIGN.md`, presentation registry, and local lockfile. `uis check plan|run`
+- `jaques check --ci` runs the complete implemented fast tier: manifest,
+  `DESIGN.md`, presentation registry, and local lockfile. `jaques check plan|run`
   accepts explicit normalized repository-relative `--changed` paths and uses a
   pure change-aware planner to select the smallest safe subset of existing
   in-process validators; an unclassified change conservatively selects all of
@@ -325,24 +325,24 @@ sections 11–16, 54, 65, 67–68, and 70.
   scheduling evidence.
 - A bounded review-visible policy-deviation contract is implemented for the
   first-party `strict-simple` policy. `policy.deviations` is available only
-  under `policy.profile: uis` and accepts a closed v1 declaration of one or
+  under `policy.profile: jaques` and accepts a closed v1 declaration of one or
   more documented exceptions to the eighteen section-34 prohibitions, each
-  scoped to known manifest surfaces. A policy-aware `uis-review-bundle` v1.1
-  carries the same normalized declaration and the fixed `ui-system.yaml`
+  scoped to known manifest surfaces. A policy-aware `jaques-review-bundle` v1.1
+  carries the same normalized declaration and the fixed `jaques.yaml`
   reference; its review-evidence descriptor must digest-bind that manifest.
-  `uis review evidence` validates both declarations through no-follow reads,
+  `jaques review evidence` validates both declarations through no-follow reads,
   returns a normalized v2 result only when they match, and retains the
   byte-compatible v1 result for older bundles without inspecting ambient
   manifests. The fast tier also has a repeated JSON/SARIF receipt for one
   invalid declared rule, with its stable manifest pointer and generic
   manifest-level location. This records declared exceptions; it does not
   detect prohibited source usage, grant approval, manage expiry, alter
-  semantic presentation resolution, or make `uis check` JSON/SARIF a policy
+  semantic presentation resolution, or make `jaques check` JSON/SARIF a policy
   attestation.
 - A separate strict-simple legacy-baseline enforcement foundation is now
-  implemented for one deliberately narrow detector. A UIS-profile manifest may
+  implemented for one deliberately narrow detector. A JAQUES-profile manifest may
   digest-bind a canonical, no-follow-read baseline at the fixed
-  `.ui-system/policy/strict-simple-baseline.json` path. In declared React or
+  `.jaques/policy/strict-simple-baseline.json` path. In declared React or
   React/CSS-Modules surfaces, it recognizes only lexically active, direct
   one-line ESM imports of `styled-components` from production
   JavaScript/TypeScript files under `src/`. Import-looking text inside block
@@ -359,7 +359,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   adapter, baseline adoption/pruning write flow, VCS/history, approval, or
   expiry. `policy.deviations` remains visibility only and does not waive this
   detector. See [ADR 0074](adr/0074-strict-simple-legacy-baseline-foundation.md).
-- `uis policy baseline propose --workspace <dir>` now produces a review-only
+- `jaques policy baseline propose --workspace <dir>` now produces a review-only
   strict-simple baseline candidate without reading or writing a prior baseline,
   modifying the manifest, or binding a digest. Its default output is canonical
   baseline JSON; `--json` wraps the same candidate and digest in a
@@ -370,7 +370,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   filtered to `src/`, and unrelated root entries are excluded. This is a
   bounded per-file inspection, not an atomic or VCS snapshot. The candidate
   must still be manually reviewed, placed, and digest-bound. Root React
-  surfaces are also exercised through `uis check run`: a candidate-bound legacy
+  surfaces are also exercised through `jaques check run`: a candidate-bound legacy
   finding warns, while a changed source produces the existing new/stale errors.
   This is not baseline adoption/pruning, approval, expiry, VCS history, or a
   general policy workflow.
@@ -385,7 +385,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   source-free refusals for existing multi-mode, alias, and editable-metadata
   shapes. A separate CLI receipt carries the existing valid alias input through
   the command boundary twice and pins its byte-identical, source-free
-  `UIS-DTCG-004` refusal. A separate Unix-only
+  `JAQUES-DTCG-004` refusal. A separate Unix-only
   `design contract flatten` route resolves one explicit one-to-one
   `design.surfaceContracts` leaf chain through bounded descriptor-relative,
   no-follow reads, composes only raw byte-lossless blocks, and returns no
@@ -410,7 +410,7 @@ sections 11–16, 54, 65, 67–68, and 70.
   for minimal/semantic brand snapshots, the minimal component contract, the
   minimal UI change packet, the minimal review bundle, the minimal skill
   descriptor, the minimal review-evidence descriptor, and minimal/v1.1
-  `ui-system.yaml`, plus workspace-graph JSON and generated local lockfile
+  `jaques.yaml`, plus workspace-graph JSON and generated local lockfile
   JSON: those seven authored YAML families
   validate and typed round-trip through canonical JSON; the review-bundle
   projection does not open or attest to its referenced material; the
@@ -447,10 +447,10 @@ This phase builds the shared model before framework-specific generation.
 
 ### Deliverables
 
-- Complete schemas and Rust models for `ui-system.yaml`, lockfile, layered
+- Complete schemas and Rust models for `jaques.yaml`, lockfile, layered
   `DESIGN.md`, brand snapshot, presentation registry, component contract,
   UI change packet, review bundle, review-evidence descriptor, adapter descriptor, and skill descriptor.
-- `DESIGN.md` strict Stitch-compatible export, UIS extended export, flattened
+- `DESIGN.md` strict Stitch-compatible export, JAQUES extended export, flattened
   export, and DTCG projection with loss reports. Preserve untouched unknown
   Markdown and namespaced extensions.
 - Layered design inheritance, ownership boundaries, conflict reporting, and
@@ -469,7 +469,7 @@ This phase builds the shared model before framework-specific generation.
 ### Exit criteria
 
 - Every canonical artifact round-trips or reports a deliberate, typed loss.
-- Unknown external content remains untouched when UIS does not own it.
+- Unknown external content remains untouched when JAQUES does not own it.
 - A single canonical fixture resolves equivalently across declared modes and
   capability profiles without web-only assumptions.
 - Contract validation catches policy violations without needing a screenshot or
@@ -477,7 +477,7 @@ This phase builds the shared model before framework-specific generation.
 
 ### Verified incremental checkpoint
 
-- A first standalone `uis-component-contract` v1 schema, typed Rust model,
+- A first standalone `jaques-component-contract` v1 schema, typed Rust model,
   semantic validator, deterministic CLI inspection/validation route, and
   Button fixture are checked in.
 - The validator enforces the contract's closed semantic API vocabulary,
@@ -494,8 +494,8 @@ This phase builds the shared model before framework-specific generation.
   request inputs and returns deterministic read-only planned/blocked/invalid
   proposals. It neither crawls nor mutates repositories and leaves unspecified
   contribution targets and unknown search coverage blocked.
-- A first standalone `uis-ui-change-packet` v1 schema, typed Rust model,
-  semantic validator, deterministic `uis change inspect`/`validate` routes,
+- A first standalone `jaques-ui-change-packet` v1 schema, typed Rust model,
+  semantic validator, deterministic `jaques change inspect`/`validate` routes,
   and strategy-results fixture are checked in.
 - The validator checks closed authored relationships across information
   hierarchy, content, states, ordered flow transitions, responsive and
@@ -506,8 +506,8 @@ This phase builds the shared model before framework-specific generation.
 - Packet storage and discovery, registry/component resolution, safe packet
   mutation, plan/apply, external-skill results, review bundles, evidence,
   impact, and release authorization remain required before Phase-2/3 exit.
-- A first standalone `uis-brand-snapshot` v1 schema, typed Rust model,
-  semantic validator, deterministic `uis brand inspect`/`validate` routes,
+- A first standalone `jaques-brand-snapshot` v1 schema, typed Rust model,
+  semantic validator, deterministic `jaques brand inspect`/`validate` routes,
   and synthetic fixture are checked in.
 - It validates intrinsic brand fields, constrained provenance declarations,
   lexical asset paths, and closed metadata. It does not validate a source
@@ -519,7 +519,7 @@ This phase builds the shared model before framework-specific generation.
   the Section-20 brand requirement or release gate can be verified.
 - The registry resolver now resolves every declared requested mode through
   mode inheritance and aliases, returning the final literal, literal source
-  mode, and alias chain. `uis registry resolve <registry> --mode <mode>`
+  mode, and alias chain. `jaques registry resolve <registry> --mode <mode>`
   exposes that same pure model as deterministic text or JSON. Duplicate typed
   declarations, missing modes, alias failures, and cycles fail closed rather
   than selecting an arbitrary value. This is a resolver/provenance foundation,
@@ -544,8 +544,8 @@ This phase builds the shared model before framework-specific generation.
   only syntax and ownership: resolving the mapping against an external brand
   semantic namespace remains a future cross-artifact authority contract.
 - A bounded four-way drift foundation now has a manifest-referenced,
-  content-addressed `uis-four-way-drift-binding/v1` descriptor and an
-  ephemeral `uis-four-way-drift-report/v1`. The lockfile's existing manifest
+  content-addressed `jaques-four-way-drift-binding/v1` descriptor and an
+  ephemeral `jaques-four-way-drift-report/v1`. The lockfile's existing manifest
   digest transitively pins the descriptor reference; the descriptor binds one
   declared DESIGN.md's exact raw leading frontmatter and every expected regular
   file below each declared generated root, while registry and brand expectations
@@ -577,7 +577,7 @@ in Phase 5; this phase supplies its stable engine and protocol.
 - Complete CLI: bootstrap/adopt, inspect, validate, explain, plan, apply,
   diff, migrate, import/export, generate, conformance, check tiers,
   requirements, harness detection/integration, and evidence/review operations.
-- `uis check` fast, UI, compatibility, and release tiers with change-aware
+- `jaques check` fast, UI, compatibility, and release tiers with change-aware
   selection, baseline authorization independent of code changes, readable CI
   annotations, JSON/SARIF, and fail-closed release behavior.
 - Typed stdio-first MCP server using the shared operation model. Resources and
@@ -609,13 +609,13 @@ in Phase 5; this phase supplies its stable engine and protocol.
 
 ### Verified incremental checkpoint
 
-- The standalone `uis-mcp` binary remains a deterministic stdio-only
+- The standalone `jaques-mcp` binary remains a deterministic stdio-only
   inspection foundation: it exposes only manifest-scoped workspace,
   presentation, and design reads through four typed tools and four stable
-  resources. The shared-preview host is `uis mcp`: it co-hosts the loopback
+  resources. The shared-preview host is `jaques mcp`: it co-hosts the loopback
   Studio daemon and stdio MCP server in one process, so both use the exact same
   opaque `PreviewSession`. It adds get, one finite preview intent, undo, redo,
-  reset, and a redacted preview resource. An explicit `uis mcp` launch may also
+  reset, and a redacted preview resource. An explicit `jaques mcp` launch may also
   bind one accepted direct registry-value capability with its private plan and
   review evidence. That route exposes only a redacted five-field confirmation;
   it accepts no caller path/value, shares the runtime's locked exact-preview
@@ -625,19 +625,19 @@ in Phase 5; this phase supplies its stable engine and protocol.
   an arbitrary network listener. Input frames, preview identifiers/values, and
   retained history are bounded; id-less JSON-RPC cannot mutate preview state.
   If the co-hosted listener stops, the shared session is invalidated rather than
-  left divergent. This is not IPC: separately launched `uis serve` and
-  `uis-mcp` processes do not share state. Cancellation, batch, generic
+  left divergent. This is not IPC: separately launched `jaques serve` and
+  `jaques-mcp` processes do not share state. Cancellation, batch, generic
   persistence, watcher, full capability negotiation, and MCP conformance remain
   outstanding; see [MCP-PREVIEW.md](MCP-PREVIEW.md).
-- A checked-in `uis-mcp-transcript-corpus/v1` now replays the existing stdio
+- A checked-in `jaques-mcp-transcript-corpus/v1` now replays the existing stdio
   frame reader and server in memory against one fixed fixture workspace. It
   locks LF/CRLF, partial/empty/non-UTF-8/exact/oversized frames, lifecycle,
   IDs, current typed reads, preview injection/withdrawal, and current safe
   refusal behavior without starting a daemon or listener. It deliberately
   records unsupported batch/cancellation behavior rather than claiming either
   feature or full MCP conformance; see [MCP-CONFORMANCE.md](MCP-CONFORMANCE.md).
-- A second closed `uis-mcp-stdio-process-corpus/v1` launches only the compiled
-  standalone `uis-mcp` binary against that fixed fixture through real piped
+- A second closed `jaques-mcp-stdio-process-corpus/v1` launches only the compiled
+  standalone `jaques-mcp` binary against that fixed fixture through real piped
   stdio. It closes input and verifies exact ordered JSON-only stdout, empty
   stderr, clean EOF, hostile-input nonreflection, and no fixture-tree mutation.
   A separate repeated real-child pass exercises every advertised standalone
@@ -646,11 +646,11 @@ in Phase 5; this phase supplies its stable engine and protocol.
   interoperability, partial-write timing, cancellation, batch, preview/daemon,
   persistence, remote transport, or full MCP conformance; see
   [MCP-CONFORMANCE.md](MCP-CONFORMANCE.md).
-- Repository-owned `$interface-system` and six independent specialist skills
+- Repository-owned `$jaques` and six independent specialist skills
   now exist under `skills/`. The top-level skill performs evidence-first
   routing, preserves explicit mutation authority, and delegates bounded work;
   it is not a duplicate implementation of every specialist.
-- The skills use only available deterministic UIS commands, treat preview and
+- The skills use only available deterministic JAQUES commands, treat preview and
   planning as nonpersistent, and support `interface-intuition-audit` as an
   optional audit-only provider with its cold-pass ordering preserved.
 - The explicit Studio demo now has a captured bounded rendered-audit evidence
@@ -669,16 +669,16 @@ in Phase 5; this phase supplies its stable engine and protocol.
   Capability discovery, harness integration, and behavioral evaluation remain
   required before Phase-3 exit. A repository-local Codex-first plugin and a
   generic standalone-skill distribution fixture now package the exact canonical
-  top-level skill plus six specialists, static local `uis-mcp` routing, starter
+  top-level skill plus six specialists, static local `jaques-mcp` routing, starter
   prompts, and evaluation mappings. The deterministic proof verifies bounded
   no-follow digests, stages only a temporary fixture-host workspace, discovers
   all seven skills, and resolves the canonical workflow and a specialist. It
   never writes user/host/marketplace configuration, installs into Codex, starts
   MCP, executes skills, or proves real-host integration.
 - A bounded Section-29 harness slice now provides deterministic workspace-local
-  `uis harness detect` and `uis harness inspect`, plus Codex `--dry-run` and
+  `jaques harness detect` and `jaques harness inspect`, plus Codex `--dry-run` and
   revision-protected `--write` integration for root `AGENTS.md` only. The
-  dry-run revision binds workspace identity, `ui-system.yaml`, and current
+  dry-run revision binds workspace identity, `jaques.yaml`, and current
   instruction bytes; writes require that exact revision, preserve existing
   instructions, append only canonical missing pointers with no-follow
   non-destructive append/exclusive-create semantics, and verify the visible
@@ -707,7 +707,7 @@ and Compose are explicitly deferred to Phases 6–8. Work on those surfaces may
 be recorded in their own phase sections, but MUST NOT be reported as Phase-4
 progress or used to delay Phase 4A.
 
-**Evidence rule:** The `uis adapter conformance run-*` commands are
+**Evidence rule:** The `jaques adapter conformance run-*` commands are
 evidence-integrity observations only. Their permanently `nonConformant`,
 `releaseEligible: false` results do not measure the runtime/build/accessibility
 checkpoint and cannot by themselves open or close Phase 4A. The closed ledger
@@ -729,18 +729,18 @@ the impact on the next Phase-4 increment. Otherwise it is deferred.
 
 ### Deliverables
 
-Current implementation checkpoint: `uis-adapter-react` supplies a pure,
+Current implementation checkpoint: `jaques-adapter-react` supplies a pure,
 deterministic React/CSS Modules planning layer, and
-`uis generate react-bindings plan|apply|validate` materializes one generated
-CSS file for a declared React/Vite surface. `uis-adapter-web` now supplies the
+`jaques generate react-bindings plan|apply|validate` materializes one generated
+CSS file for a declared React/Vite surface. `jaques-adapter-web` now supplies the
 equivalent bounded route for declared Vue 3/Vite surfaces through
-`uis generate vue-bindings plan|apply|validate`. Each requires an explicit
+`jaques generate vue-bindings plan|apply|validate`. Each requires an explicit
 framework-specific entry import and binds fixed package/Vite/entry inputs, adapter version,
 registry and manifest digests, and target-state preconditions before scoped
 atomic Unix application. Every fixed candidate input, including required
 absence, is bound as a `FileState`; the ordered records are digested and
 descriptor-safely rechecked under the apply lock. A final name-based target
-check runs immediately before rename. `apply.lock` protects cooperating UIS
+check runs immediately before rename. `apply.lock` protects cooperating JAQUES
 writers; POSIX has no portable content-conditional rename, so a noncooperating
 same-UID writer can race any source or authority check; only the target gets
 the final immediately-pre-rename recheck. This remains outside the cooperative
@@ -748,7 +748,7 @@ model. `apply.lock` is a persistent, exact-marker, mode-0600 cooperative
 advisory lock, accepted only in current-user, no-group/other-write state; it
 is not a stale-lock removal protocol. Bounded Unix applies instead durably
 journal intent before creating a deterministic same-directory temporary file.
-`uis apply recover --workspace <root> --json` descriptor-relatively reopens
+`jaques apply recover --workspace <root> --json` descriptor-relatively reopens
 that one journal and reconciles clean before/after evidence. Malformed,
 noncanonical, orphan-staging, unsafe, or ambiguous state is preserved as a
 no-overwrite conflict. Post-rename `fsync` retains the journal; recovery never
@@ -757,12 +757,12 @@ multi-file transaction, or cross-platform recovery. Checked-in React/Vite and
 Vue/Vite fixtures build from their lockfiles.
 
 The same persistence boundary now covers direct Solid/Vite and Svelte/Vite
-surfaces through `uis generate solid-bindings plan|apply|validate` and
-`uis generate svelte-bindings plan|apply|validate`. Solid accepts only direct
+surfaces through `jaques generate solid-bindings plan|apply|validate` and
+`jaques generate svelte-bindings plan|apply|validate`. Solid accepts only direct
 `solid-js` evidence with exactly one `src/main.tsx` or `src/main.jsx` entry;
 Svelte accepts only direct `svelte` evidence with exactly one `src/main.ts` or
 `src/main.js` entry. In both cases the selected entry must explicitly import
-`./uis.presentation.generated.css`. Plan, apply, and validate bind the input,
+`./jaques.presentation.generated.css`. Plan, apply, and validate bind the input,
 registry, manifest, and target state and write only the generated CSS target.
 Unix application is cooperative-lock protected and atomic, with the final
 name-based target check immediately before rename. The checked-in Solid/Vite
@@ -788,8 +788,8 @@ conformance remain excluded.
 
 The existing read-only Vite bridge artifacts now have the same bounded,
 descriptor-bound `plan|apply|validate` route across React, Vue, Solid, and
-Svelte through `uis generate <framework>-dev-bridge`. It writes only the
-planner's fixed `src/uis.dev-bridge.ts` after rechecking the manifest,
+Svelte through `jaques generate <framework>-dev-bridge`. It writes only the
+planner's fixed `src/jaques.dev-bridge.ts` after rechecking the manifest,
 registry, adapter version, fixed Vite inputs, and adapter-indexed component
 sources under the declared surface's `src/`, generated root, and target
 precondition. Apply reconstructs and compares the bridge plan under the
@@ -824,7 +824,7 @@ process-group-contained browser fixtures intentionally run only on macOS and
 Linux; Windows and other hosts fail closed until equivalent containment exists.
 
 The shared adapter-conformance foundation now accepts explicit, digest-bound
-reports through `uis adapter conformance inspect|validate`. It
+reports through `jaques adapter conformance inspect|validate`. It
 requires the canonical fifteen baseline checks, preserves `failed`,
 `unsupported`, and `notRun` states, supports web, desktop, and native
 first-party adapter envelopes, and emits only a redacted verdict/count summary.
@@ -839,7 +839,7 @@ browser or device, mutate a workspace, or substitute static evidence for
 runtime or release proof. This Unix-only route rejects `conformant` in v1;
 other platforms fail closed until they have an equivalent no-follow reader.
 
-A separate `uis adapter projection` foundation resolves one declared surface
+A separate `jaques adapter projection` foundation resolves one declared surface
 from the locked `fixtures/semantic-runtime-projection/v1` authority fixture and
 projects the validated semantic input to React, Vue, Solid, Svelte, React
 Native, SwiftUI, or Compose bindings. The seven-surface fixture proves only
@@ -851,7 +851,7 @@ simulator, or device, or make a release or adapter-conformance claim; every
 response is explicitly non-release-eligible. This does not extend the existing
 v1 adapter-conformance reports or their baseline evidence.
 
-Four separate `uis adapter conformance run-react-vite`, `run-vue-vite`,
+Four separate `jaques adapter conformance run-react-vite`, `run-vue-vite`,
 `run-solid-vite`, and `run-svelte-vite` routes now execute closed,
 nonpersistent pure observations
 against their exact pinned fixtures. The React route byte-pins its report and
@@ -868,7 +868,7 @@ visual comparison, runtime, accessibility, build, and actual-installation eviden
 `unsupported`. This is not a generic runner or adapter-conformance release
 evidence; Phase 4 remains in progress.
 
-`uis-adapter-web` otherwise supplies a pure static-planning foundation for
+`jaques-adapter-web` otherwise supplies a pure static-planning foundation for
 Solid and Svelte, with realistic CSS Modules fixtures. Solid additionally has
 one planned, versioned, read-only Vite bridge artifact for a direct `solid-js`
 surface with exactly one TSX/JSX entry and the generated-CSS side-effect import.
@@ -965,8 +965,8 @@ signed/distributable-package result, a Windows baseline, or desktop
 conformance. The static adapter does not advertise native execution or Tauri
 conformance merely because it produces plans or the separate fixture executes.
 
-`uis check plan|run --tier ui --json` now recognizes a manifest-declared
-`uis/tauri` surface through the same no-follow bounded source snapshot as the
+`jaques check plan|run --tier ui --json` now recognizes a manifest-declared
+`jaques/tauri` surface through the same no-follow bounded source snapshot as the
 web static checks. A successful run emits a deterministic, target-bound
 in-memory plan receipt with the exact configuration digest and proposed
 capture/test-plan artifact digests. It does not write those artifacts, execute
@@ -1033,7 +1033,7 @@ Phase-5 completion claim.
 - `studio/presentation-studio` is a deliberately noncanonical SolidJS/Vite
   interaction prototype, not a Phase-5 completion claim. It has no independent
   canonical store, and its in-browser preview state is reversible and
-  explicitly marked as preview-only. Separately, an explicit `uis serve`
+  explicitly marked as preview-only. Separately, an explicit `jaques serve`
   launch can bind one already-accepted reviewed `DESIGN.md` plan or one
   reviewed direct registry-value plan to a narrow confirmation-only repository
   apply surface. A registry plan additionally requires an exact current-preview
@@ -1058,11 +1058,11 @@ Phase-5 completion claim.
   running-application inspection, full variable-editor generation,
   docked/floating host modes, full profile matrix, and parity evidence with
   CLI/MCP. Those remain Phase-5 work.
-- `uis-runtime` now supplies the bounded Rust preview-store foundation and a
+- `jaques-runtime` now supplies the bounded Rust preview-store foundation and a
   process-local `PreviewSession` façade. The session keeps its caller-declared
   workspace, worktree, session, and expected-revision identity private while
   returning redacted, schema-locked snapshots and deterministic before/after
-  state. The daemon authenticates one local Studio client, and `uis mcp`
+  state. The daemon authenticates one local Studio client, and `jaques mcp`
   injects that exact session into MCP so accepted Studio and MCP operations are
   mutually visible. The preview session itself performs no filesystem, network,
   process, daemon, Git, or repository-write action. The reviewed registry
@@ -1070,8 +1070,8 @@ Phase-5 completion claim.
   it is not preview persistence. Separate processes still require a future
   IPC/lifecycle design; there is no general persistence path or live-running-
   application evidence.
-- `uis-daemon` now owns the narrow local boundary required to host that store:
-  `uis serve` validates canonical workspace inputs, binds only loopback on a
+- `jaques-daemon` now owns the narrow local boundary required to host that store:
+  `jaques serve` validates canonical workspace inputs, binds only loopback on a
   random default port, derives server-owned scope identifiers, and issues a
   fresh 256-bit nonce in the URL fragment. Its fixed Studio embed accepts that
   nonce only in a request header and can fetch one exact-origin,
@@ -1079,11 +1079,11 @@ Phase-5 completion claim.
   allowlisted projection of the active preview, registry identifiers/modes,
   declared profiles, and finite variable metadata. It excludes registry raw
   values, extensions, projections, source paths/text, and preview access
-  identity. The embed has exactly `index.html`, `/assets/uis-studio.js`, and
-  `/assets/uis-studio.css`; `scripts/package-studio-dist.sh` refuses any Vite
+  identity. The embed has exactly `index.html`, `/assets/jaques-studio.js`, and
+  `/assets/jaques-studio.css`; `scripts/package-studio-dist.sh` refuses any Vite
   output other than that fixed set before copying it into the Rust embed.
   Preview inspect/apply/undo/redo/reset remain the only bounded mutating
-  preview operations. `uis serve` may additionally receive one private
+  preview operations. `jaques serve` may additionally receive one private
   reviewed-plan path and matching review-evidence descriptor at launch, either
   for `DESIGN.md` or for one direct registry value; the daemon exposes only
   redacted metadata and accepts one exact nonce/origin-bound confirmation at
@@ -1098,21 +1098,21 @@ Phase-5 completion claim.
   locks it, re-resolves the accepted plan and evidence through the same
   descriptor boundary, and re-derives the registry patch before its one-file
   apply route. A write invalidates preview and requires a Studio restart. An
-  explicit `uis mcp` launch may bind that same accepted direct registry plan,
+  explicit `jaques mcp` launch may bind that same accepted direct registry plan,
   but not a `DESIGN.md` plan: it advertises only a redacted five-field
   confirmation and performs the same runtime-locked current-preview proof
   before applying. A changed MCP write closes the shared session, so Studio
-  also requires restart. Demo mode and standalone `uis-mcp` do not expose this
+  also requires restart. Demo mode and standalone `jaques-mcp` do not expose this
   capability. The packaged Solid client is the one bounded UI adopter:
   it uses the bootstrap and these operations for nonpersistent preview,
-  undo/redo/reset, and review-only state. The `uis mcp` co-host path now shares
+  undo/redo/reset, and review-only state. The `jaques mcp` co-host path now shares
   that exact in-memory session with typed MCP preview operations; its inspection
   root is pinned and checked before and after a read, so a replacement root
   refuses rather than diverging from the session. This is not multiprocess
   sharing. This does not turn arbitrary preview changes into persistence and
   remains not a generic writer, watcher, remote tunnel, runtime/WebSocket
   bridge, arbitrary files or commands, CORS, or a production claim. The read-only semantic
-  `uis-presentation-inspection/v1` projection is now emitted identically by
+  `jaques-presentation-inspection/v1` projection is now emitted identically by
   CLI `registry inspect --json`, MCP `ui.presentation.get`, and the Studio
   bootstrap; a deterministic fixture test proves this one inspection slice.
   Full Studio parity remains outstanding.
@@ -1214,7 +1214,7 @@ Deliver sections 17–20 and vendor capability model in section 19.
 - Secure asset import, provenance, validation, redaction, license/metadata
   handling, and generated-asset safety checks.
 - Affinity Studio and Penpot as first-class non-paid-source workflows; Figma as
-  optional and never required for a successful UIS workflow.
+  optional and never required for a successful JAQUES workflow.
 - Stitch import/export and `DESIGN.md` compatibility; context-packet and
   review-bundle workflows for Claude, Codex Sites/Design, Cursor Design Mode,
   and GitHub Copilot Plan/Agent Mode.
@@ -1230,11 +1230,11 @@ Deliver sections 17–20 and vendor capability model in section 19.
 
 ### Verified incremental checkpoint
 
-- `uis-interop-affinity` now validates a pure, versioned YAML sidecar contract
+- `jaques-interop-affinity` now validates a pure, versioned YAML sidecar contract
   for one opaque Affinity source and declared SVG/PNG exports. The runtime and
-  CLI expose `uis design inspect|validate affinity --workspace <dir> --sidecar
+  CLI expose `jaques design inspect|validate affinity --workspace <dir> --sidecar
   <repository-relative-path> [--json]`; the earlier nested
-  `uis design affinity inspect|validate` form remains an alias. A sidecar is
+  `jaques design affinity inspect|validate` form remains an alias. A sidecar is
   always explicit, never discovered or assumed from the manifest.
 - On Unix, the read-only route opens the canonical workspace once and follows
   no symbolic links through descriptor-relative reads. It bounds sidecar,
@@ -1251,11 +1251,11 @@ Deliver sections 17–20 and vendor capability model in section 19.
 - This remains an intake/provenance validation foundation only. It does not
   parse or automate Affinity, write assets, create change packets, package,
   import, diff, watch, round-trip, or satisfy the Affinity production gate.
-- `uis-interop-penpot` now validates a versioned, explicitly selected YAML
+- `jaques-interop-penpot` now validates a versioned, explicitly selected YAML
   export-bundle contract for an opaque-but-valid JSON Penpot export and declared
-  SVG/PNG/PDF assets. The runtime and CLI expose `uis design inspect|validate
+  SVG/PNG/PDF assets. The runtime and CLI expose `jaques design inspect|validate
   penpot --workspace <dir> --bundle <repository-relative-path> [--json]`; the
-  nested `uis design penpot inspect|validate` form remains an alias. Project,
+  nested `jaques design penpot inspect|validate` form remains an alias. Project,
   page, node, provenance, and arbitrary extension values never cross the
   inspection JSON boundary.
 - On Unix, Penpot bundle/source/asset reads are descriptor-relative and
@@ -1269,11 +1269,11 @@ Deliver sections 17–20 and vendor capability model in section 19.
   change packets, round trips, loss reports, and production conformance remain
   planned.
 
-- `uis-interop-figma` now validates a versioned, explicitly selected YAML
+- `jaques-interop-figma` now validates a versioned, explicitly selected YAML
   export-bundle contract for one manually saved opaque JSON Figma export and
-  declared SVG/PNG/PDF assets. The runtime and CLI expose `uis design
+  declared SVG/PNG/PDF assets. The runtime and CLI expose `jaques design
   inspect|validate figma --workspace <dir> --bundle <repository-relative-path>
-  [--json]`; the nested `uis design figma inspect|validate` form remains an
+  [--json]`; the nested `jaques design figma inspect|validate` form remains an
   alias. Project, page, node, provenance, and arbitrary extension values never
   cross the inspection JSON boundary.
 - On Unix, Figma bundle/source/asset reads are descriptor-relative and no-follow
@@ -1288,7 +1288,7 @@ Deliver sections 17–20 and vendor capability model in section 19.
   mapping, controlled import, comparison, change packet, round trip, loss
   report, or production conformance is implied.
 
-- `uis-context-packet` v1 now gives the named cross-agent workflows one
+- `jaques-context-packet` v1 now gives the named cross-agent workflows one
   vendor-neutral, offline context reference. Its explicit packet contains only
   a fixed consumer allowlist (Stitch, Claude, Codex, Cursor, and GitHub Copilot)
   plus digest-bound repository-relative materials. The runtime requires an
@@ -1301,16 +1301,16 @@ Deliver sections 17–20 and vendor capability model in section 19.
   prompt, create a review bundle/change packet, make a plan, or write. Direct
   provider adapters and capability/reconciliation workflows remain planned.
 
-- Screenshot intake now has an explicit `uis-screenshot-intake` v1 descriptor
-  and `uis design inspect|validate screenshot --workspace <dir> --descriptor
+- Screenshot intake now has an explicit `jaques-screenshot-intake` v1 descriptor
+  and `jaques design inspect|validate screenshot --workspace <dir> --descriptor
   <repository-relative-path> [--json]`. On Unix it reads only the selected
   descriptor and one declared repository-relative PNG/JPEG through no-follow
   descriptors, verifies digest and container dimensions, and returns declared
   local provenance as unverified metadata. It has no discovery, capture, OCR,
   EXIF parsing, pixel decoding, visual comparison, network, or write behavior.
 
-- HTML capture intake now has an explicit `uis-html-intake` v1 descriptor and
-  `uis design inspect|validate html --workspace <dir> --descriptor
+- HTML capture intake now has an explicit `jaques-html-intake` v1 descriptor and
+  `jaques design inspect|validate html --workspace <dir> --descriptor
   <repository-relative-path> [--json]`. On Unix it reads only the selected
   descriptor and one declared UTF-8 `text/html` file through no-follow
   descriptors, verifies the digest, and returns bounded value-free lexical
@@ -1330,8 +1330,8 @@ Deliver sections 17–20 and vendor capability model in section 19.
   visual-quality, accessibility-conformance, provenance, change-packet, or
   production-gate evidence.
 
-- Generic asset intake now has an explicit `uis-asset-intake` v1 descriptor
-  and `uis design inspect|validate asset --workspace <dir> --descriptor
+- Generic asset intake now has an explicit `jaques-asset-intake` v1 descriptor
+  and `jaques design inspect|validate asset --workspace <dir> --descriptor
   <repository-relative-path> [--json]` (with the nested form retained as an
   alias). On Unix it resolves workspace-root-relative paths through pinned
   descriptor-relative no-follow handles with fixed 256 KiB descriptor/16 MiB
@@ -1344,10 +1344,10 @@ Deliver sections 17–20 and vendor capability model in section 19.
   rendering, and the production asset gate remain planned.
 
 - Offline external-MCP design-source snapshot intake now has a closed
-  `uis-mcp-design-source-intake` v1 YAML descriptor and a closed captured JSON
-  snapshot contract. The runtime and CLI expose `uis design inspect|validate
+  `jaques-mcp-design-source-intake` v1 YAML descriptor and a closed captured JSON
+  snapshot contract. The runtime and CLI expose `jaques design inspect|validate
   mcp-source --workspace <dir> --descriptor <repository-relative-path>
-  [--json]`; the nested `uis design mcp-source inspect|validate` form remains
+  [--json]`; the nested `jaques design mcp-source inspect|validate` form remains
   an alias. This route validates one explicitly selected, digest-bound local
   snapshot through a pinned no-follow workspace reader. It accepts at most 16
   artifacts with bounded inline evidence and reports only redacted aggregate
@@ -1391,7 +1391,7 @@ Deliver sections 17–20 and vendor capability model in section 19.
   including review evidence and human approval boundaries.
 - OptionLab reference implementation: preserve its application shell, migrate
   a representative data-heavy/financial slice through all required states, and
-  demonstrate UIS without a greenfield-only shortcut.
+  demonstrate JAQUES without a greenfield-only shortcut.
 - Consumer-repository migration program: audit, foundation, initial
   components, Studio/enforcement, representative slice, review, page-by-page
   migration, and zero-usage legacy-removal evidence.

@@ -1,0 +1,22 @@
+[package]
+name = "jaques-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+jsonschema.workspace = true
+jaques-types = { path = "../jaques-types" }
+jaques-yaml-safety = { path = "../jaques-yaml-safety" }
+semver.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+yaml_serde.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

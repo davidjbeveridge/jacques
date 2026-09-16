@@ -1,37 +1,63 @@
 {
-  "schemaVersion": "uis-phase-4a-receipt/v1",
-  "kind": "uis-phase-4a-receipt",
+  "schemaVersion": "jaques-phase-4a-receipt/v1",
+  "kind": "jaques-phase-4a-receipt",
   "target": "tauri-react",
-  "adapter": { "id": "uis/tauri", "version": "0.1.0" },
+  "adapter": {
+    "id": "jaques/tauri",
+    "version": "0.1.0"
+  },
   "surface": "desktop",
   "fixture": {
     "id": "tauri-react",
     "root": "fixtures/tauri-react-static",
-    "inputDigest": "sha256:f35ea584058455f07674a8fb15b5f66700c010e573d925be315bd335a647879b"
+    "inputDigest": "sha256:761d71237b52ad1150bbc153447a1aa71cf86058216dec7dcc0ff76e9b1a342b"
   },
   "execution": {
     "commandId": "phase-4a.receipt.tauri-react.v1",
     "command": "node scripts/validate-tauri-react-runtime-fixture.mjs",
     "runner": "scripts/validate-tauri-react-runtime-fixture.mjs",
-    "runnerSha256": "sha256:b02535f3d92f0910268cee8fa876b08230b91bfbb2294a61a8e3eaefc71c4014",
+    "runnerSha256": "sha256:763e49d5034f47f3c2e1a5b858951727325d1b399e4c7b518c97d41280e721f9",
     "hostProfile": "macos-tauri-webview",
     "runtimeEvidence": {
-      "result": { "schemaVersion": "uis-phase-4a-runtime-result/v1", "target": "tauri-react", "runId": "9e8071f908ad4af46a74c20677873772", "outcome": "passed" },
-      "resultTranscriptSha256": "sha256:bd777ef92ef6274dc49617eeb5e23dbb99caa0493ef0e40c95a220ed6dd9c158",
+      "result": {
+        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "target": "tauri-react",
+        "runId": "88499f61404df568f460fe7567f1c8cb",
+        "outcome": "passed"
+      },
+      "resultTranscriptSha256": "sha256:569dc19e915e3361c566995c70e2944606171ff8a7679d4077d2f34f5f04f8cb",
       "hostPlatform": "darwin"
     }
   },
   "commonContract": {
-    "semantic-token-variant-state": { "status": "passed" },
-    "controlled-toggle-input-retention": { "status": "passed" },
-    "child-slot-event": { "status": "passed" },
-    "css-modules-frame": { "status": "passed" },
-    "keyboard-accessible-control": { "status": "passed" },
-    "keyboard-enter": { "status": "passed" },
-    "keyboard-space": { "status": "passed" }
+    "semantic-token-variant-state": {
+      "status": "passed"
+    },
+    "controlled-toggle-input-retention": {
+      "status": "passed"
+    },
+    "child-slot-event": {
+      "status": "passed"
+    },
+    "css-modules-frame": {
+      "status": "passed"
+    },
+    "keyboard-accessible-control": {
+      "status": "passed"
+    },
+    "keyboard-enter": {
+      "status": "passed"
+    },
+    "keyboard-space": {
+      "status": "passed"
+    }
   },
   "keyboardCapability": "supported",
-  "platformCapabilities": { "darwin": "supported", "linux": "unsupported", "win32": "unsupported" },
+  "platformCapabilities": {
+    "darwin": "supported",
+    "linux": "unsupported",
+    "win32": "unsupported"
+  },
   "targetResult": {
     "status": "passed",
     "verifier": "scripts/validate-tauri-react-runtime-fixture.mjs"

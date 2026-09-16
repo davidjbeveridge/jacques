@@ -1,0 +1,39 @@
+schemaVersion: "1.0"
+kind: jaques-manifest
+id: minimal-workspace
+version: 0.1.0
+repository:
+  role: application-system
+  topology: embedded
+design:
+  entryPoints:
+    - DESIGN.md
+  registry: presentation-registry.yaml
+policy:
+  profile: jaques
+  releaseChannel: development
+skills:
+  bindings:
+    review.novice-usability:
+      prefer:
+        - interface-intuition-audit
+      fallback:
+        - jaques-review
+surfaces:
+  - id: web
+    path: app
+    adapter:
+      id: jaques/react-css-modules
+      version: ^0.1
+    capabilityProfile: web-default
+generated:
+  - path: app/src/jaques
+    owner: web
+validation:
+  commands:
+    - id: test
+      argv:
+        - pnpm
+        - test
+x-example-vendor:
+  preserved: true

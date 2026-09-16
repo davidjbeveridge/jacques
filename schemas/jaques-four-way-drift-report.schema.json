@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-four-way-drift-report/1/schema.json",
+  "title": "JAQUES four-way drift report v1",
+  "description": "Ephemeral read-only inspection output. It is evidence, not a source of design or generated-output authority; serialized reports require fresh manifest-pinned binding validation before a clean claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "workspaceId", "state", "entries", "report"],
+  "properties": {
+    "schemaVersion": { "const": "jaques-four-way-drift-report/v1" },
+    "kind": { "const": "jaques-four-way-drift-report" },
+    "workspaceId": { "$ref": "#/$defs/identifier" },
+    "state": { "$ref": "#/$defs/state" },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/entry" }
+    },
+    "report": { "$ref": "#/$defs/diagnostics" }
+  },
+  "allOf": [
+    {
+      "properties": {
+        "entries": {
+          "allOf": [
+            {
+              "contains": {
+                "properties": { "subject": { "const": "design-frontmatter" } },
+                "required": ["subject"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": { "subject": { "const": "presentation-registry" } },
+                "required": ["subject"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": { "subject": { "const": "brand-contract" } },
+                "required": ["subject"]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": { "subject": { "const": "generated-platform-output" } },
+                "required": ["subject"]
+              },
+              "minContains": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "state": { "const": "clean" } },
+        "required": ["state"]
+      },
+      "then": {
+        "properties": {
+          "entries": {
+            "items": {
+              "properties": { "state": { "const": "clean" } },
+              "required": ["state"]
+            }
+          },
+          "report": {
+            "properties": {
+              "diagnostics": { "maxItems": 0 }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}$"
+    },
+    "adapterId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,63}/[a-z][a-z0-9-]{1,63}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$)).+$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "state": { "enum": ["clean", "drifted", "unavailable"] },
+    "subject": {
+      "enum": ["design-frontmatter", "presentation-registry", "brand-contract", "generated-platform-output"]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "$ref": "#/$defs/relativePath" },
+        "sha256": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "state"],
+      "properties": {
+        "subject": { "$ref": "#/$defs/subject" },
+        "surfaceId": { "$ref": "#/$defs/identifier" },
+        "adapterId": { "$ref": "#/$defs/adapterId" },
+        "adapterVersion": { "type": "string", "minLength": 1 },
+        "state": { "$ref": "#/$defs/state" },
+        "expected": { "$ref": "#/$defs/observation" },
+        "observed": { "$ref": "#/$defs/observation" },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 240 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "subject": { "const": "generated-platform-output" } }, "required": ["subject"] },
+          "then": { "required": ["surfaceId", "adapterId", "adapterVersion"] },
+          "else": { "not": { "anyOf": [{ "required": ["surfaceId"] }, { "required": ["adapterId"] }, { "required": ["adapterVersion"] }] } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "clean" } }, "required": ["state"] },
+          "then": { "required": ["expected", "observed"] }
+        },
+        {
+          "if": { "properties": { "state": { "const": "unavailable" } }, "required": ["state"] },
+          "then": { "required": ["reason"] }
+        }
+      ]
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostics"],
+      "properties": {
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "severity", "message"],
+            "properties": {
+              "code": { "type": "string", "pattern": "^JAQUES-DRIFT-[0-9]{3}$" },
+              "severity": { "const": "error" },
+              "message": { "type": "string", "minLength": 1 },
+              "location": { "type": "object" },
+              "pointer": { "type": "string" },
+              "explanation": { "type": "string" },
+              "remediation": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

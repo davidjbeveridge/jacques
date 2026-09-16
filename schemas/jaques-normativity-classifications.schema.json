@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-normativity-classifications/1/schema.json",
+  "title": "JAQUES implicit-normativity classifications v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "source",
+    "sourceByteLength",
+    "sourceSha256",
+    "requirementsLedger",
+    "releaseGates",
+    "candidates"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "jaques-normativity-classifications" },
+    "source": { "$ref": "#/$defs/repositoryPath" },
+    "sourceByteLength": { "type": "integer", "minimum": 1 },
+    "sourceSha256": { "$ref": "#/$defs/sha256" },
+    "requirementsLedger": { "$ref": "#/$defs/repositoryPath" },
+    "releaseGates": { "$ref": "#/$defs/repositoryPath" },
+    "candidates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/candidate" }
+    }
+  },
+  "$defs": {
+    "repositoryPath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)[^\\\\]+(?:/[^\\\\/]+)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "sourceStartLine",
+        "sourceEndLine",
+        "sourceHash",
+        "rawSourceHash",
+        "disposition",
+        "references",
+        "rationale"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^CAND-[0-9]{3,}$" },
+        "sourceStartLine": { "type": "integer", "minimum": 1 },
+        "sourceEndLine": { "type": "integer", "minimum": 1 },
+        "sourceHash": { "$ref": "#/$defs/sha256" },
+        "rawSourceHash": { "$ref": "#/$defs/sha256" },
+        "disposition": {
+          "enum": ["independent", "linked-restatement", "release-gate", "explanatory"]
+        },
+        "references": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reference" }
+        },
+        "rationale": { "type": "string", "minLength": 1, "maxLength": 1024 }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": { "enum": ["requirement", "release-gate"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

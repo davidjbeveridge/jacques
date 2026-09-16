@@ -1,4 +1,4 @@
-# UIS-only defaults for new sessions; global settings stay unchanged.
+# JAQUES-only defaults for new sessions; global settings stay unchanged.
 model = "gpt-5.6-terra"
 model_reasoning_effort = "high"
 

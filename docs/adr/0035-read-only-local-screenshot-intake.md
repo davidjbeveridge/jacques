@@ -6,8 +6,8 @@ Accepted for a narrow Phase-9 foundation.
 
 ## Decision
 
-UIS adds a versioned repository-relative screenshot descriptor and the
-read-only routes `uis design inspect|validate screenshot --workspace <dir>
+JAQUES adds a versioned repository-relative screenshot descriptor and the
+read-only routes `jaques design inspect|validate screenshot --workspace <dir>
 --descriptor <repository-relative-path>`. The descriptor names one local PNG
 or JPEG, its expected SHA-256 digest and dimensions, and authored local
 provenance. On Unix, both files are read through no-follow descriptors with

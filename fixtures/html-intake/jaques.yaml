@@ -1,0 +1,14 @@
+schemaVersion: 1
+kind: jaques-manifest
+workspace:
+  name: html-intake-fixture
+  roots:
+    design: design
+    components: components
+    artifacts: artifacts
+  policy:
+    profile: standard
+    requiredAccessibility: [wcag-aa]
+design:
+  entry: DESIGN.md
+  registry: design/presentation/registry.yaml

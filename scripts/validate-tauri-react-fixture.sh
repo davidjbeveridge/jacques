@@ -11,9 +11,9 @@ fi
 
 command -v cargo >/dev/null
 command -v npm >/dev/null
-cargo test -p uis-adapter-tauri
+cargo test -p jaques-adapter-tauri
 
-fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/uis-tauri-react-build.XXXXXX")"
+fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/jaques-tauri-react-build.XXXXXX")"
 cleanup() {
   rm -rf "$fixture_copy"
 }
@@ -25,7 +25,7 @@ cd "$fixture_copy"
 npm ci --no-audit --no-fund
 npm run tauri -- build --no-bundle
 
-fixture_binary="src-tauri/target/release/uis-tauri-react-fixture"
+fixture_binary="src-tauri/target/release/jaques-tauri-react-fixture"
 test -x "$fixture_binary"
 file "$fixture_binary" | rg -q 'Mach-O'
 printf 'tauri-react fixture native build passed\n'

@@ -1,0 +1,15 @@
+[package]
+name = "jaques-adapter-tauri"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure deterministic Tauri shell configuration adapter foundation for JAQUES"
+
+[dependencies]
+serde_json.workspace = true
+jaques-adapter-api = { path = "../jaques-adapter-api" }
+jaques-core = { path = "../jaques-core" }
+
+[lints]
+workspace = true

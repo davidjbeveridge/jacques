@@ -42,7 +42,7 @@ function captureManifestEntry(key) {
   }
 }
 captureManifestEntry('ssr.html');
-const html = async () => `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>UIS Vue/Vite SSR fixture</title>${(entry.css || []).map((asset) => `<link rel="stylesheet" href="/${asset}" />`).join('')}</head><body><div id="app">${await render()}</div><script type="module" src="/${entry.file}"></script></body></html>`;
+const html = async () => `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>JAQUES Vue/Vite SSR fixture</title>${(entry.css || []).map((asset) => `<link rel="stylesheet" href="/${asset}" />`).join('')}</head><body><div id="app">${await render()}</div><script type="module" src="/${entry.file}"></script></body></html>`;
 
 const server = createServer(async (request, response) => {
   if (request.url === '/' || request.url === '/index.html') {
@@ -70,5 +70,5 @@ const server = createServer(async (request, response) => {
 server.listen(0, '127.0.0.1', () => {
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('SSR server did not bind a TCP address.');
-  process.stdout.write(`UIS_SSR_READY ${address.port}\n`);
+  process.stdout.write(`JAQUES_SSR_READY ${address.port}\n`);
 });

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "uis-mcp-transcript-corpus/v1",
-  "kind": "uis-mcp-transcript-corpus",
+  "schemaVersion": "jaques-mcp-transcript-corpus/v1",
+  "kind": "jaques-mcp-transcript-corpus",
   "workspaceIdentity": "minimal-v1",
   "scenarios": [
     {
@@ -11,7 +11,7 @@
         {
           "error": {
             "code": -32002,
-            "data": {"code": "UIS-MCP-LIFECYCLE", "message": "initialize request required"},
+            "data": {"code": "JAQUES-MCP-LIFECYCLE", "message": "initialize request required"},
             "message": "MCP connection is not ready"
           },
           "id": 0,
@@ -22,9 +22,9 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "Read-only UIS inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "Read-only JAQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {
@@ -32,12 +32,12 @@
           "jsonrpc": "2.0",
           "result": {
             "tools": [
-              {"description": "Inspect the manifest-backed UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
-              {"description": "Validate the launch-pinned UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
+              {"description": "Inspect the manifest-backed JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
+              {"description": "Validate the launch-pinned JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
               {"description": "List validated presentation modes and variables.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.list"},
               {"description": "Inspect the validated presentation registry and resolved default values.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.get"},
               {"description": "Resolve one declared surface's bound semantic presentation without mutation.", "inputSchema": {"additionalProperties": false, "properties": {"mode": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}, "surfaceId": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}}, "required": ["surfaceId"], "type": "object"}, "name": "ui.presentation.resolve"},
-              {"description": "Inspect manifest-declared design documents using shared UIS validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
+              {"description": "Inspect manifest-declared design documents using shared JAQUES validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
             ]
           }
         },
@@ -46,10 +46,10 @@
           "jsonrpc": "2.0",
           "result": {
             "resources": [
-              {"mimeType": "application/json", "name": "UIS workspace", "uri": "ui://workspace"},
-              {"mimeType": "application/json", "name": "UIS system graph", "uri": "ui://system-graph"},
-              {"mimeType": "application/json", "name": "UIS design contract", "uri": "ui://design-contract"},
-              {"mimeType": "application/json", "name": "UIS presentation registry", "uri": "ui://presentation"}
+              {"mimeType": "application/json", "name": "JAQUES workspace", "uri": "ui://workspace"},
+              {"mimeType": "application/json", "name": "JAQUES system graph", "uri": "ui://system-graph"},
+              {"mimeType": "application/json", "name": "JAQUES design contract", "uri": "ui://design-contract"},
+              {"mimeType": "application/json", "name": "JAQUES presentation registry", "uri": "ui://presentation"}
             ]
           }
         },
@@ -80,9 +80,9 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "Read-only UIS inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "Read-only JAQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {"id": "crlf-ping", "jsonrpc": "2.0", "result": {}}
@@ -131,16 +131,16 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "Read-only UIS inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "Read-only JAQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {"error": {"code": -32600, "message": "Invalid Request"}, "id": null, "jsonrpc": "2.0"},
         {"error": {"code": -32601, "message": "Method not found"}, "id": "cancel-request", "jsonrpc": "2.0"},
         {"error": {"code": -32601, "message": "Tool not found"}, "id": "unknown-tool", "jsonrpc": "2.0"},
-        {"error": {"code": -32001, "message": "Unknown UIS resource"}, "id": "unknown-resource", "jsonrpc": "2.0"},
-        {"error": {"code": -32003, "data": {"code": "UIS-MCP-CURSOR"}, "message": "Invalid or unissued cursor"}, "id": "bad-cursor", "jsonrpc": "2.0"},
+        {"error": {"code": -32001, "message": "Unknown JAQUES resource"}, "id": "unknown-resource", "jsonrpc": "2.0"},
+        {"error": {"code": -32003, "data": {"code": "JAQUES-MCP-CURSOR"}, "message": "Invalid or unissued cursor"}, "id": "bad-cursor", "jsonrpc": "2.0"},
         {"error": {"code": -32602, "message": "Invalid params"}, "id": "hostile-arguments", "jsonrpc": "2.0"}
       ]
     },
@@ -169,15 +169,15 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "Read-only UIS inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "Read-only JAQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {
           "error": {
             "code": -32002,
-            "data": {"code": "UIS-MCP-LIFECYCLE", "message": "initialized notification required"},
+            "data": {"code": "JAQUES-MCP-LIFECYCLE", "message": "initialized notification required"},
             "message": "MCP connection is not ready"
           },
           "id": "still-awaiting",
@@ -186,7 +186,7 @@
         {
           "error": {
             "code": -32002,
-            "data": {"code": "UIS-MCP-LIFECYCLE", "message": "connection is already initialized"},
+            "data": {"code": "JAQUES-MCP-LIFECYCLE", "message": "connection is already initialized"},
             "message": "MCP connection is not ready"
           },
           "id": 1,
@@ -197,12 +197,12 @@
           "jsonrpc": "2.0",
           "result": {
             "tools": [
-              {"description": "Inspect the manifest-backed UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
-              {"description": "Validate the launch-pinned UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
+              {"description": "Inspect the manifest-backed JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
+              {"description": "Validate the launch-pinned JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
               {"description": "List validated presentation modes and variables.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.list"},
               {"description": "Inspect the validated presentation registry and resolved default values.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.get"},
               {"description": "Resolve one declared surface's bound semantic presentation without mutation.", "inputSchema": {"additionalProperties": false, "properties": {"mode": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}, "surfaceId": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}}, "required": ["surfaceId"], "type": "object"}, "name": "ui.presentation.resolve"},
-              {"description": "Inspect manifest-declared design documents using shared UIS validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
+              {"description": "Inspect manifest-declared design documents using shared JAQUES validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
             ]
           }
         }
@@ -218,9 +218,9 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "UIS inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "JAQUES inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {
@@ -228,12 +228,12 @@
           "jsonrpc": "2.0",
           "result": {
             "tools": [
-              {"description": "Inspect the manifest-backed UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
-              {"description": "Validate the launch-pinned UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
+              {"description": "Inspect the manifest-backed JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
+              {"description": "Validate the launch-pinned JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
               {"description": "List validated presentation modes and variables.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.list"},
               {"description": "Inspect the validated presentation registry and resolved default values.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.get"},
               {"description": "Resolve one declared surface's bound semantic presentation without mutation.", "inputSchema": {"additionalProperties": false, "properties": {"mode": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}, "surfaceId": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}}, "required": ["surfaceId"], "type": "object"}, "name": "ui.presentation.resolve"},
-              {"description": "Inspect manifest-declared design documents using shared UIS validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"},
+              {"description": "Inspect manifest-declared design documents using shared JAQUES validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"},
               {"description": "Inspect the daemon-owned nonpersistent presentation preview.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.preview.get"},
               {
                 "description": "Apply one finite, validated, nonpersistent presentation preview change.",
@@ -257,11 +257,11 @@
           "jsonrpc": "2.0",
           "result": {
             "resources": [
-              {"mimeType": "application/json", "name": "UIS workspace", "uri": "ui://workspace"},
-              {"mimeType": "application/json", "name": "UIS system graph", "uri": "ui://system-graph"},
-              {"mimeType": "application/json", "name": "UIS design contract", "uri": "ui://design-contract"},
-              {"mimeType": "application/json", "name": "UIS presentation registry", "uri": "ui://presentation"},
-              {"mimeType": "application/json", "name": "UIS presentation preview", "uri": "ui://presentation-preview"}
+              {"mimeType": "application/json", "name": "JAQUES workspace", "uri": "ui://workspace"},
+              {"mimeType": "application/json", "name": "JAQUES system graph", "uri": "ui://system-graph"},
+              {"mimeType": "application/json", "name": "JAQUES design contract", "uri": "ui://design-contract"},
+              {"mimeType": "application/json", "name": "JAQUES presentation registry", "uri": "ui://presentation"},
+              {"mimeType": "application/json", "name": "JAQUES presentation preview", "uri": "ui://presentation-preview"}
             ]
           }
         },
@@ -269,8 +269,8 @@
           "id": 4,
           "jsonrpc": "2.0",
           "result": {
-            "content": [{"text": "{\"activeMode\":\"light\",\"canRedo\":false,\"canUndo\":false,\"diagnostics\":{\"diagnostics\":[]},\"hasChanges\":false,\"overrides\":[],\"resolvedValues\":{\"color.canvas\":\"#ffffff\",\"color.text.primary\":\"#102b3a\"},\"schemaVersion\":\"uis-presentation-preview/v1\"}", "type": "text"}],
-            "structuredContent": {"activeMode": "light", "canRedo": false, "canUndo": false, "diagnostics": {"diagnostics": []}, "hasChanges": false, "overrides": [], "resolvedValues": {"color.canvas": "#ffffff", "color.text.primary": "#102b3a"}, "schemaVersion": "uis-presentation-preview/v1"}
+            "content": [{"text": "{\"activeMode\":\"light\",\"canRedo\":false,\"canUndo\":false,\"diagnostics\":{\"diagnostics\":[]},\"hasChanges\":false,\"overrides\":[],\"resolvedValues\":{\"color.canvas\":\"#ffffff\",\"color.text.primary\":\"#102b3a\"},\"schemaVersion\":\"jaques-presentation-preview/v1\"}", "type": "text"}],
+            "structuredContent": {"activeMode": "light", "canRedo": false, "canUndo": false, "diagnostics": {"diagnostics": []}, "hasChanges": false, "overrides": [], "resolvedValues": {"color.canvas": "#ffffff", "color.text.primary": "#102b3a"}, "schemaVersion": "jaques-presentation-preview/v1"}
           }
         },
         {"error": {"code": -32602, "message": "Invalid params"}, "id": 5, "jsonrpc": "2.0"},
@@ -278,7 +278,7 @@
           "id": 6,
           "jsonrpc": "2.0",
           "result": {
-            "contents": [{"mimeType": "application/json", "text": "{\"activeMode\":\"light\",\"canRedo\":false,\"canUndo\":false,\"diagnostics\":{\"diagnostics\":[]},\"hasChanges\":false,\"overrides\":[],\"resolvedValues\":{\"color.canvas\":\"#ffffff\",\"color.text.primary\":\"#102b3a\"},\"schemaVersion\":\"uis-presentation-preview/v1\"}", "uri": "ui://presentation-preview"}]
+            "contents": [{"mimeType": "application/json", "text": "{\"activeMode\":\"light\",\"canRedo\":false,\"canUndo\":false,\"diagnostics\":{\"diagnostics\":[]},\"hasChanges\":false,\"overrides\":[],\"resolvedValues\":{\"color.canvas\":\"#ffffff\",\"color.text.primary\":\"#102b3a\"},\"schemaVersion\":\"jaques-presentation-preview/v1\"}", "uri": "ui://presentation-preview"}]
           }
         }
       ]
@@ -293,9 +293,9 @@
           "jsonrpc": "2.0",
           "result": {
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
-            "instructions": "UIS inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
+            "instructions": "JAQUES inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "uis-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jaques-mcp", "version": "0.1.0"}
           }
         },
         {
@@ -303,12 +303,12 @@
           "jsonrpc": "2.0",
           "result": {
             "tools": [
-              {"description": "Inspect the manifest-backed UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
-              {"description": "Validate the launch-pinned UIS workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
+              {"description": "Inspect the manifest-backed JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.inspect_workspace"},
+              {"description": "Validate the launch-pinned JAQUES workspace without mutation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.validate"},
               {"description": "List validated presentation modes and variables.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.list"},
               {"description": "Inspect the validated presentation registry and resolved default values.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.presentation.get"},
               {"description": "Resolve one declared surface's bound semantic presentation without mutation.", "inputSchema": {"additionalProperties": false, "properties": {"mode": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}, "surfaceId": {"pattern": "^[a-z][a-z0-9-]{1,63}$", "type": "string"}}, "required": ["surfaceId"], "type": "object"}, "name": "ui.presentation.resolve"},
-              {"description": "Inspect manifest-declared design documents using shared UIS validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
+              {"description": "Inspect manifest-declared design documents using shared JAQUES validation.", "inputSchema": {"additionalProperties": false, "type": "object"}, "name": "ui.design.inspect"}
             ]
           }
         },
@@ -317,10 +317,10 @@
           "jsonrpc": "2.0",
           "result": {
             "resources": [
-              {"mimeType": "application/json", "name": "UIS workspace", "uri": "ui://workspace"},
-              {"mimeType": "application/json", "name": "UIS system graph", "uri": "ui://system-graph"},
-              {"mimeType": "application/json", "name": "UIS design contract", "uri": "ui://design-contract"},
-              {"mimeType": "application/json", "name": "UIS presentation registry", "uri": "ui://presentation"}
+              {"mimeType": "application/json", "name": "JAQUES workspace", "uri": "ui://workspace"},
+              {"mimeType": "application/json", "name": "JAQUES system graph", "uri": "ui://system-graph"},
+              {"mimeType": "application/json", "name": "JAQUES design contract", "uri": "ui://design-contract"},
+              {"mimeType": "application/json", "name": "JAQUES presentation registry", "uri": "ui://presentation"}
             ]
           }
         },
@@ -328,10 +328,10 @@
           "error": {
             "code": -32004,
             "data": {
-              "code": "UIS-MCP-PREVIEW",
-              "report": {"diagnostics": [{"code": "UIS-PREVIEW-013", "message": "Preview session is no longer available.", "severity": "error"}]}
+              "code": "JAQUES-MCP-PREVIEW",
+              "report": {"diagnostics": [{"code": "JAQUES-PREVIEW-013", "message": "Preview session is no longer available.", "severity": "error"}]}
             },
-            "message": "UIS preview operation was refused"
+            "message": "JAQUES preview operation was refused"
           },
           "id": "closed-preview",
           "jsonrpc": "2.0"

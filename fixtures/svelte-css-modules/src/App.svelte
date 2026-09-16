@@ -10,37 +10,37 @@
 
   onMount(() => {
     hydrated = true;
-    globalThis.__UIS_SVELTE_VITE_SSR_HYDRATED__ = true;
+    globalThis.__JAQUES_SVELTE_VITE_SSR_HYDRATED__ = true;
   });
 </script>
 
-<main data-uis-render="server" data-uis-hydrated={hydrated ? 'true' : 'false'}>
-  <h1>UIS Svelte/Vite fixture</h1>
+<main data-jaques-render="server" data-jaques-hydrated={hydrated ? 'true' : 'false'}>
+  <h1>JAQUES Svelte/Vite fixture</h1>
   <button
     type="button"
-    data-uis-hydrated={hydrated ? 'true' : 'false'}
+    data-jaques-hydrated={hydrated ? 'true' : 'false'}
     onclick={() => count += 1}
   >
     Hydration counter: {count}
   </button>
-  <section data-uis-behavior-probe>
+  <section data-jaques-behavior-probe>
     <AccountSummary />
     <button
       aria-pressed={toggled ? 'true' : 'false'}
       aria-label="Toggle controlled state"
-      data-uis-controlled-toggle
+      data-jaques-controlled-toggle
       onclick={() => toggled = !toggled}
       type="button"
     >
       Controlled: {toggled ? 'on' : 'off'}
     </button>
-    <input data-uis-uncontrolled-input value="seed" />
+    <input data-jaques-uncontrolled-input value="seed" />
     <BehaviorBoundary onChildEvent={() => childEvents += 1}>
-      <span data-uis-slot-content>Shared slot content</span>
+      <span data-jaques-slot-content>Shared slot content</span>
     </BehaviorBoundary>
-    <div data-uis-controlled-status role="status" aria-live="polite" aria-atomic="true">
+    <div data-jaques-controlled-status role="status" aria-live="polite" aria-atomic="true">
       Controlled state: {toggled ? 'on' : 'off'}
     </div>
-    <output data-uis-event-count>Child events: {childEvents}</output>
+    <output data-jaques-event-count>Child events: {childEvents}</output>
   </section>
 </main>

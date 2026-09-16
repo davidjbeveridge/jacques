@@ -52,19 +52,19 @@ require_ledger_text "| Contract policy validation exit criterion | pending |"
 require_ledger_text "Four-way CI drift invocation and descriptor lifecycle"
 
 cargo fmt --all -- --check
-cargo test -p uis-core --test manifest --test manifest_projection --quiet
-cargo test -p uis-core --test canonical_projection_corpus --quiet
-cargo test -p uis-core --test design_markdown --test design_contract --test layered_design --test dtcg --quiet
-cargo test -p uis-core --test brand_snapshot --test brand_snapshot_schema --test registry --test registry_schema --quiet
-cargo test -p uis-core --test semantic_resolver --quiet
-cargo test -p uis-core --test semantic_fixture_matrix --quiet
-cargo test -p uis-core --test four_way_drift --quiet
-cargo test -p uis-core --test component_contract --test component_contract_schema --quiet
-cargo test -p uis-core --test component_registry --test component_registry_schema --quiet
-cargo test -p uis-core --test ui_change_packet --test ui_change_packet_schema --quiet
-cargo test -p uis-runtime --lib four_way_drift::tests --quiet
-cargo test -p uis-runtime --test semantic_resolution --test generated_bindings --test four_way_drift --quiet
-cargo test -p uis-adapter-api --test descriptor_projection --test protocol --test schema --quiet
-cargo test -p uis-cli --test cli graph_bound_v11_lock_validation_refuses_presentation_registry_source_drift_without_writing --quiet
+cargo test -p jaques-core --test manifest --test manifest_projection --quiet
+cargo test -p jaques-core --test canonical_projection_corpus --quiet
+cargo test -p jaques-core --test design_markdown --test design_contract --test layered_design --test dtcg --quiet
+cargo test -p jaques-core --test brand_snapshot --test brand_snapshot_schema --test registry --test registry_schema --quiet
+cargo test -p jaques-core --test semantic_resolver --quiet
+cargo test -p jaques-core --test semantic_fixture_matrix --quiet
+cargo test -p jaques-core --test four_way_drift --quiet
+cargo test -p jaques-core --test component_contract --test component_contract_schema --quiet
+cargo test -p jaques-core --test component_registry --test component_registry_schema --quiet
+cargo test -p jaques-core --test ui_change_packet --test ui_change_packet_schema --quiet
+cargo test -p jaques-runtime --lib four_way_drift::tests --quiet
+cargo test -p jaques-runtime --test semantic_resolution --test generated_bindings --test four_way_drift --quiet
+cargo test -p jaques-adapter-api --test descriptor_projection --test protocol --test schema --quiet
+cargo test -p jaques-cli --test cli graph_bound_v11_lock_validation_refuses_presentation_registry_source_drift_without_writing --quiet
 
 echo "Phase 2 focused contract evidence passed (Phase 2 remains in progress)"

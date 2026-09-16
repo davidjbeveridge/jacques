@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "kind": "uis-adapter-descriptor",
-  "adapter": {"id": "uis/solid", "version": "0.1.0"},
+  "kind": "jaques-adapter-descriptor",
+  "adapter": {"id": "jaques/solid", "version": "0.1.0"},
   "protocolVersions": ["1.0.0"],
   "capabilities": [
     "detect",
@@ -16,7 +16,7 @@
   "requiredExecutables": [],
   "paths": {
     "read": ["package.json", "src", "vite.config.js", "vite.config.ts"],
-    "write": [".ui-system", "src"]
+    "write": [".jaques", "src"]
   },
   "discoveryStatus": "declared"
 }

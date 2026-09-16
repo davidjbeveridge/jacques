@@ -1,5 +1,5 @@
 [package]
-name = "uis-fuzz"
+name = "jaques-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2024"
@@ -9,7 +9,7 @@ cargo-fuzz = true
 
 [dependencies]
 libfuzzer-sys = "0.4"
-uis-yaml-safety = { path = "../crates/uis-yaml-safety" }
+jaques-yaml-safety = { path = "../crates/jaques-yaml-safety" }
 
 [[bin]]
 name = "yaml_safety_scan"

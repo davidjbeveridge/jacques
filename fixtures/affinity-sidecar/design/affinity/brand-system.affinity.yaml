@@ -1,5 +1,5 @@
 schemaVersion: 1
-kind: uis-affinity-sidecar
+kind: jaques-affinity-sidecar
 source:
   file: ../../sources/brand-system.afdesign
   application: affinity

@@ -16,42 +16,42 @@ import { isDeepStrictEqual } from 'node:util';
 const fixtureName = process.argv[2];
 const fixtures = {
   'solid-css-modules': {
-    bridge: '__UIS_SOLID_DEV_BRIDGE__',
-    title: 'UIS Solid/Vite bindings fixture',
-    rendered: 'UIS Solid/Vite fixture',
+    bridge: '__JAQUES_SOLID_DEV_BRIDGE__',
+    title: 'JAQUES Solid/Vite bindings fixture',
+    rendered: 'JAQUES Solid/Vite fixture',
     snapshot: {
-      schemaVersion: 'uis-solid-dev-bridge/v1',
-      adapter: { id: 'uis/solid', version: '0.1.0' },
+      schemaVersion: 'jaques-solid-dev-bridge/v1',
+      adapter: { id: 'jaques/solid', version: '0.1.0' },
       surface: { id: 'web', family: 'solid', host: 'vite', root: 'src' },
       componentIds: ['AccountSummary', 'App', 'BehaviorBoundary'],
       presentation: {
-        '--uis-color-action-primary': '#0e7490',
-        '--uis-color-canvas': '#f7fafc',
-        '--uis-color-surface': '#ffffff',
-        '--uis-color-text-primary': '#102b3a',
-        '--uis-space-layout-compact': '16px',
-        '--uis-space-layout-default': '16px',
-        '--uis-typography-ui-family': 'Inter, ui-sans-serif, system-ui, sans-serif',
+        '--jaques-color-action-primary': '#0e7490',
+        '--jaques-color-canvas': '#f7fafc',
+        '--jaques-color-surface': '#ffffff',
+        '--jaques-color-text-primary': '#102b3a',
+        '--jaques-space-layout-compact': '16px',
+        '--jaques-space-layout-default': '16px',
+        '--jaques-typography-ui-family': 'Inter, ui-sans-serif, system-ui, sans-serif',
       },
     },
   },
   'svelte-css-modules': {
-    bridge: '__UIS_SVELTE_DEV_BRIDGE__',
-    title: 'UIS Svelte fixture',
-    rendered: 'UIS Svelte/Vite fixture',
+    bridge: '__JAQUES_SVELTE_DEV_BRIDGE__',
+    title: 'JAQUES Svelte fixture',
+    rendered: 'JAQUES Svelte/Vite fixture',
     snapshot: {
-      schemaVersion: 'uis-svelte-dev-bridge/v1',
-      adapter: { id: 'uis/svelte', version: '0.1.0' },
+      schemaVersion: 'jaques-svelte-dev-bridge/v1',
+      adapter: { id: 'jaques/svelte', version: '0.1.0' },
       surface: { id: 'web', family: 'svelte', host: 'vite', root: 'src' },
       componentIds: ['AccountSummary', 'App', 'BehaviorBoundary'],
       presentation: {
-        '--uis-color-action-primary': '#0e7490',
-        '--uis-color-canvas': '#f7fafc',
-        '--uis-color-surface': '#ffffff',
-        '--uis-color-text-primary': '#102b3a',
-        '--uis-space-layout-compact': '16px',
-        '--uis-space-layout-default': '16px',
-        '--uis-typography-ui-family': 'Inter, ui-sans-serif, system-ui, sans-serif',
+        '--jaques-color-action-primary': '#0e7490',
+        '--jaques-color-canvas': '#f7fafc',
+        '--jaques-color-surface': '#ffffff',
+        '--jaques-color-text-primary': '#102b3a',
+        '--jaques-space-layout-compact': '16px',
+        '--jaques-space-layout-default': '16px',
+        '--jaques-typography-ui-family': 'Inter, ui-sans-serif, system-ui, sans-serif',
       },
     },
   },
@@ -73,8 +73,8 @@ function sleep(ms) {
 }
 
 function browserExecutable() {
-  if (process.env.UIS_CHROME_BIN && existsSync(process.env.UIS_CHROME_BIN)) {
-    return process.env.UIS_CHROME_BIN;
+  if (process.env.JAQUES_CHROME_BIN && existsSync(process.env.JAQUES_CHROME_BIN)) {
+    return process.env.JAQUES_CHROME_BIN;
   }
   const cache = join(homedir(), '.cache', 'puppeteer', 'chrome-headless-shell');
   const candidates = [];
@@ -92,7 +92,7 @@ function browserExecutable() {
   }
   candidates.sort();
   if (candidates.length) return candidates.at(-1);
-  throw new Error('No local Chromium executable found. Set UIS_CHROME_BIN to a Chromium-family executable.');
+  throw new Error('No local Chromium executable found. Set JAQUES_CHROME_BIN to a Chromium-family executable.');
 }
 
 async function unusedPort() {
@@ -195,7 +195,7 @@ async function main() {
   for (const stream of [vite.stdout, vite.stderr]) stream.on('data', (data) => { viteOutput += data; });
   await waitFor(`http://127.0.0.1:${vitePort}/`, (response) => response.ok, 'Vite development server');
 
-  profile = join(tmpdir(), `uis-${fixtureName}-chrome-${process.pid}`);
+  profile = join(tmpdir(), `jaques-${fixtureName}-chrome-${process.pid}`);
   chrome = spawn(browserExecutable(), [
     '--headless=new', '--no-first-run', '--no-default-browser-check',
     `--remote-debugging-port=${chromePort}`, `--user-data-dir=${profile}`, 'about:blank',

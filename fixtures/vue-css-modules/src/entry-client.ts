@@ -1,4 +1,4 @@
-import './uis.presentation.generated.css';
+import './jaques.presentation.generated.css';
 import { createSSRApp } from 'vue';
 import App from './App.vue';
 

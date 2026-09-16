@@ -1,12 +1,12 @@
 schemaVersion: "1.0"
-kind: uis-review-evidence
+kind: jaques-review-evidence
 bundle:
   id: strategy-results-review
   path: fixtures/minimal/review-bundle-strategy-results.yaml
-  sha256: e5d50cd5334d529063793ce11c8cbc4b121603c3109a0e8cdb2708e9587020d8
+  sha256: 63d5bed0fad009f552e8ce27639940eccbfc217776ad151a9729b901ae7e033b
 materials:
-  - { id: packet, path: fixtures/minimal/ui-change-packet-strategy-results.yaml, sha256: e67a4481e5121f63e6235868b160a20e6c2483e4b3bf5498b516fc2bea0da00a }
-  - { id: implementation-plan, path: docs/BUILD-PLAN.md, sha256: b22f5a74d1c23b35c48db53aac3ab467453896a32f4f8963504d8f327f18d4ed }
+  - { id: packet, path: fixtures/minimal/ui-change-packet-strategy-results.yaml, sha256: 0ec090c62da784f944a1c1169d3052fee45494a6b359ff8797c9b1adac3a7e56 }
+  - { id: implementation-plan, path: docs/BUILD-PLAN.md, sha256: f8b1192d3faef7b79aeb98457248acd15ce6b86b7060405880cf91bc54c1b448 }
   - { id: code-diff, path: review/strategy-results/code.diff, sha256: 202a1296762316edb8f5a04bdbd4e0b6ac55a24282cb5e2c06343d72508f19af }
   - { id: presentation-diff, path: review/strategy-results/presentation.diff, sha256: 914d5de21d5400ada39c2393c7f30c95d05a299a30ae7ce26d998dc6a05cf27f }
   - { id: contract-diff, path: review/strategy-results/component-contract.diff, sha256: adc7fd90c5c352c6846c4e5747aec77cd5a51ac968acec4d6df86ad26830dfc9 }

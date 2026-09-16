@@ -19,8 +19,8 @@ import { join, resolve, sep } from 'node:path';
 
 const workspaceRoot = resolve(import.meta.dirname, '..');
 const fixtureSource = join(workspaceRoot, 'fixtures/swiftui');
-const productName = 'UIS SwiftUI Fixture';
-const nativeBinaryName = 'UISSwiftUIFixtureApp';
+const productName = 'JAQUES SwiftUI Fixture';
+const nativeBinaryName = 'JAQUESSwiftUIFixtureApp';
 let runRoot;
 let appPath;
 
@@ -112,14 +112,14 @@ const verifyInitialWindow = (pid) => applescript(
     if (unix id of fixtureProcess) is not targetPID then error "fixture process identity does not match the temporary app"
     tell fixtureProcess
       if not (exists window 1) then error "fixture window is not visible"
-      if (name of window 1) is not "UIS SwiftUI Fixture" then error "unexpected fixture window title"
+      if (name of window 1) is not "JAQUES SwiftUI Fixture" then error "unexpected fixture window title"
       set windowContents to entire contents of window 1
       set loadingButtons to {}
       set textValues to {}
       repeat with candidate in windowContents
         try
           set candidateIdentifier to value of attribute "AXIdentifier" of candidate
-          if candidateIdentifier is "uis-swiftui-state-loading" then set end of loadingButtons to candidate
+          if candidateIdentifier is "jaques-swiftui-state-loading" then set end of loadingButtons to candidate
         end try
         try
           if (role of candidate) is "AXStaticText" then set end of textValues to value of candidate
@@ -148,7 +148,7 @@ function selectLoadingState(pid) {
       set loadingButtons to {}
       repeat with candidate in windowContents
         try
-          if (value of attribute "AXIdentifier" of candidate) is "uis-swiftui-state-loading" then set end of loadingButtons to candidate
+          if (value of attribute "AXIdentifier" of candidate) is "jaques-swiftui-state-loading" then set end of loadingButtons to candidate
         end try
       end repeat
       if (count of loadingButtons) is 0 then error "loading state action is absent"
@@ -200,7 +200,7 @@ function stageApp(fixtureCopy, binaryPath) {
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleExecutable</key><string>${nativeBinaryName}</string>
-<key>CFBundleIdentifier</key><string>com.example.uis.swiftui.fixture</string>
+<key>CFBundleIdentifier</key><string>com.example.jaques.swiftui.fixture</string>
 <key>CFBundleName</key><string>${productName}</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
@@ -244,7 +244,7 @@ process.once('SIGTERM', () => exitForSignal('SIGTERM'));
 
 let failure;
 try {
-  runRoot = mkdtempSync(join(tmpdir(), 'uis-swiftui-runtime-'));
+  runRoot = mkdtempSync(join(tmpdir(), 'jaques-swiftui-runtime-'));
   const fixtureCopy = join(runRoot, 'fixture');
   cpSync(fixtureSource, fixtureCopy, {
     recursive: true,

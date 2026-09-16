@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { validateSourceIntegrity } from './validate-source-integrity.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const sourceRelativePath = 'docs/UIS-SPEC.md';
+const sourceRelativePath = 'docs/JAQUES-SPEC.md';
 const reconciliationRelativePath = 'docs/SOURCE-RECONCILIATION.md';
 
 function copyFixture(label) {
-  const root = mkdtempSync(join(tmpdir(), `uis-source-integrity-${label}-`));
+  const root = mkdtempSync(join(tmpdir(), `jaques-source-integrity-${label}-`));
   cpSync(join(repositoryRoot, 'docs'), join(root, 'docs'), { recursive: true });
   return root;
 }
@@ -37,7 +37,7 @@ function rejects(label, mutation, pattern) {
 const original = readFileSync(join(repositoryRoot, sourceRelativePath));
 assert.deepEqual(validateSourceIntegrity(), {
   byteLength: original.byteLength,
-  sha256: '6156ba0ad729519012c4eb5b91169ea7d35afd805aefc043b775e8f6251a6a91',
+  sha256: 'b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92',
 });
 assert.deepEqual(readFileSync(join(repositoryRoot, sourceRelativePath)), original, 'validator changed the authoritative source');
 
@@ -47,7 +47,7 @@ rejects('digest', ({ sourcePath }) => {
   writeFileSync(sourcePath, source);
 }, /SHA-256 does not match/);
 rejects('length', ({ reconciliationPath }) => {
-  const record = readFileSync(reconciliationPath, 'utf8').replace('Checked-in byte length: 106,412', 'Checked-in byte length: 1');
+  const record = readFileSync(reconciliationPath, 'utf8').replace(/Checked-in byte length: [0-9,]+/, 'Checked-in byte length: 1');
   writeFileSync(reconciliationPath, record);
 }, /byte length does not match/);
 rejects('missing', ({ reconciliationPath }) => {
@@ -58,7 +58,7 @@ rejects('duplicate', ({ reconciliationPath }) => {
   appendFileSync(reconciliationPath, '- Checked-in byte length: 106,412\n');
 }, /exactly one checked-in byte length and SHA-256/);
 rejects('format', ({ reconciliationPath }) => {
-  const record = readFileSync(reconciliationPath, 'utf8').replace('`6156ba0ad729519012c4eb5b91169ea7d35afd805aefc043b775e8f6251a6a91`', '`6156BA0AD729519012C4EB5B91169EA7D35AFD805AEFC043B775E8F6251A6A91`');
+  const record = readFileSync(reconciliationPath, 'utf8').replace('`b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92`', '`6156BA0AD729519012C4EB5B91169EA7D35AFD805AEFC043B775E8F6251A6A91`');
   writeFileSync(reconciliationPath, record);
 }, /reconciliation metadata is malformed/);
 

@@ -6,20 +6,20 @@ Accepted for a narrow Phase-9 foundation.
 
 ## Decision
 
-UIS treats an Affinity native document as opaque user-owned bytes. It adds a
-pure `uis-interop-affinity` sidecar validator and a filesystem-aware runtime
+JAQUES treats an Affinity native document as opaque user-owned bytes. It adds a
+pure `jaques-interop-affinity` sidecar validator and a filesystem-aware runtime
 inspection route:
 
 ```text
-uis design inspect affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
-uis design validate affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
+jaques design inspect affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
+jaques design validate affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
 ```
 
-The earlier nested `uis design affinity inspect|validate` forms remain accepted
+The earlier nested `jaques design affinity inspect|validate` forms remain accepted
 as compatibility aliases.
 
 The sidecar's v1 identity is `schemaVersion: 1` and
-`kind: uis-affinity-sidecar`. Its native source path and portable SVG/PNG
+`kind: jaques-affinity-sidecar`. Its native source path and portable SVG/PNG
 exports resolve relative to the selected sidecar, not the working directory.
 Each export has a required SHA-256 digest; the native-source digest is optional
 provenance strengthening. On Unix, the runtime opens the canonical workspace

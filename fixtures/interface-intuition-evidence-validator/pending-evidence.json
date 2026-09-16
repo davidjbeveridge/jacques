@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "uis-interface-intuition-evidence/v1",
+  "schemaVersion": "jaques-interface-intuition-evidence/v1",
   "status": "pending",
   "fixture": "validator-only-pending-fixture",
   "mode": "audit",

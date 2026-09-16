@@ -5,7 +5,7 @@
   }>();
 </script>
 
-<section data-uis-slot-boundary>
+<section data-jaques-slot-boundary>
   <div>{@render children()}</div>
-  <button data-uis-child-action onclick={onChildEvent} type="button">Child event</button>
+  <button data-jaques-child-action onclick={onChildEvent} type="button">Child event</button>
 </section>

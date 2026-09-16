@@ -1,5 +1,5 @@
 schemaVersion: "1"
-kind: uis-asset-intake
+kind: jaques-asset-intake
 id: guide-pdf
 provenance: author-declared
 asset:

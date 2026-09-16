@@ -6,7 +6,7 @@ Accepted — bounded Phase 5 foundation
 
 ## Decision
 
-The Rust core owns `uis-presentation-inspection/v1`, a read-only semantic
+The Rust core owns `jaques-presentation-inspection/v1`, a read-only semantic
 projection of a validated presentation registry. It contains registry identity
 and mode inheritance, sanitized variable metadata, resolved default-mode
 values, and deterministic diagnostics. It deliberately excludes raw source,
@@ -17,7 +17,7 @@ The published inspection schema and Studio decoder preserve the Rust core's
 finite domain and constraint unions. Unknown domains, constraint kinds, or
 constraint fields are rejected rather than silently treated as v1 data.
 
-`uis registry inspect --json`, MCP `ui.presentation.get`, and the daemon-backed
+`jaques registry inspect --json`, MCP `ui.presentation.get`, and the daemon-backed
 Studio bootstrap expose the same serialized projection. A deterministic
 integration test compares all three surfaces against the checked-in minimal
 fixture. The companion MCP `ui.presentation.list` route is a path-free

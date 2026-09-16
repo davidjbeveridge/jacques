@@ -4,7 +4,7 @@ colors:
   primary: "#102b3a"
 spacing:
   md: 16px
-x-uis:
+x-jaques:
   extends: ../../design/shared.md
   surface: web
 components:

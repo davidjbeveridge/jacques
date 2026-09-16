@@ -410,6 +410,225 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jaques-adapter-api"
+version = "0.1.0"
+dependencies = [
+ "jsonschema",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-adapter-conformance"
+version = "0.1.0"
+dependencies = [
+ "jaques-core",
+ "jaques-types",
+ "jsonschema",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-adapter-native"
+version = "0.1.0"
+dependencies = [
+ "jaques-adapter-api",
+ "jaques-core",
+ "jaques-types",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-adapter-react"
+version = "0.1.0"
+dependencies = [
+ "jaques-adapter-api",
+ "jaques-core",
+ "jaques-types",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-adapter-react-native"
+version = "0.1.0"
+dependencies = [
+ "jaques-adapter-api",
+ "jaques-core",
+ "jaques-types",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-adapter-tauri"
+version = "0.1.0"
+dependencies = [
+ "jaques-adapter-api",
+ "jaques-core",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-adapter-web"
+version = "0.1.0"
+dependencies = [
+ "jaques-adapter-api",
+ "jaques-core",
+ "jaques-types",
+ "semver",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-cli"
+version = "0.1.0"
+dependencies = [
+ "ctrlc",
+ "getrandom",
+ "jaques-adapter-api",
+ "jaques-adapter-native",
+ "jaques-adapter-react",
+ "jaques-adapter-react-native",
+ "jaques-adapter-tauri",
+ "jaques-adapter-web",
+ "jaques-core",
+ "jaques-daemon",
+ "jaques-mcp",
+ "jaques-runtime",
+ "jaques-types",
+ "jsonschema",
+ "rustix",
+ "semver",
+ "serde_json",
+ "sha2",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-core"
+version = "0.1.0"
+dependencies = [
+ "jaques-types",
+ "jaques-yaml-safety",
+ "jsonschema",
+ "proptest",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-daemon"
+version = "0.1.0"
+dependencies = [
+ "getrandom",
+ "jaques-core",
+ "jaques-runtime",
+ "jaques-types",
+ "serde",
+ "serde_json",
+ "sha2",
+ "socket2",
+]
+
+[[package]]
+name = "jaques-interop-affinity"
+version = "0.1.0"
+dependencies = [
+ "jaques-types",
+ "serde",
+ "serde_json",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-interop-figma"
+version = "0.1.0"
+dependencies = [
+ "jaques-types",
+ "serde",
+ "serde_json",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-interop-mcp-source"
+version = "0.1.0"
+dependencies = [
+ "jaques-core",
+ "jaques-types",
+ "jsonschema",
+ "serde",
+ "serde_json",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-interop-penpot"
+version = "0.1.0"
+dependencies = [
+ "jaques-types",
+ "serde",
+ "serde_json",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-mcp"
+version = "0.1.0"
+dependencies = [
+ "jaques-core",
+ "jaques-runtime",
+ "jaques-types",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "jaques-runtime"
+version = "0.1.0"
+dependencies = [
+ "getrandom",
+ "jaques-adapter-api",
+ "jaques-adapter-conformance",
+ "jaques-core",
+ "jaques-interop-affinity",
+ "jaques-interop-figma",
+ "jaques-interop-mcp-source",
+ "jaques-interop-penpot",
+ "jaques-types",
+ "jsonschema",
+ "quick-xml",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2",
+ "yaml_serde",
+]
+
+[[package]]
+name = "jaques-types"
+version = "0.1.0"
+dependencies = [
+ "semver",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "jaques-yaml-safety"
+version = "0.1.0"
+dependencies = [
+ "libyaml-rs",
+]
+
+[[package]]
 name = "js-sys"
 version = "0.3.103"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1068,225 +1287,6 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-
-[[package]]
-name = "uis-adapter-api"
-version = "0.1.0"
-dependencies = [
- "jsonschema",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-adapter-conformance"
-version = "0.1.0"
-dependencies = [
- "jsonschema",
- "serde",
- "serde_json",
- "uis-core",
- "uis-types",
-]
-
-[[package]]
-name = "uis-adapter-native"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "uis-adapter-api",
- "uis-core",
- "uis-types",
-]
-
-[[package]]
-name = "uis-adapter-react"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "uis-adapter-api",
- "uis-core",
- "uis-types",
-]
-
-[[package]]
-name = "uis-adapter-react-native"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "uis-adapter-api",
- "uis-core",
- "uis-types",
-]
-
-[[package]]
-name = "uis-adapter-tauri"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "uis-adapter-api",
- "uis-core",
-]
-
-[[package]]
-name = "uis-adapter-web"
-version = "0.1.0"
-dependencies = [
- "semver",
- "serde_json",
- "uis-adapter-api",
- "uis-core",
- "uis-types",
-]
-
-[[package]]
-name = "uis-cli"
-version = "0.1.0"
-dependencies = [
- "ctrlc",
- "getrandom",
- "jsonschema",
- "rustix",
- "semver",
- "serde_json",
- "sha2",
- "uis-adapter-api",
- "uis-adapter-native",
- "uis-adapter-react",
- "uis-adapter-react-native",
- "uis-adapter-tauri",
- "uis-adapter-web",
- "uis-core",
- "uis-daemon",
- "uis-mcp",
- "uis-runtime",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-core"
-version = "0.1.0"
-dependencies = [
- "jsonschema",
- "proptest",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "uis-types",
- "uis-yaml-safety",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-daemon"
-version = "0.1.0"
-dependencies = [
- "getrandom",
- "serde",
- "serde_json",
- "sha2",
- "socket2",
- "uis-core",
- "uis-runtime",
- "uis-types",
-]
-
-[[package]]
-name = "uis-interop-affinity"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-interop-figma"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-interop-mcp-source"
-version = "0.1.0"
-dependencies = [
- "jsonschema",
- "serde",
- "serde_json",
- "uis-core",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-interop-penpot"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-mcp"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
- "uis-core",
- "uis-runtime",
- "uis-types",
-]
-
-[[package]]
-name = "uis-runtime"
-version = "0.1.0"
-dependencies = [
- "getrandom",
- "jsonschema",
- "quick-xml",
- "rustix",
- "serde",
- "serde_json",
- "sha2",
- "uis-adapter-api",
- "uis-adapter-conformance",
- "uis-core",
- "uis-interop-affinity",
- "uis-interop-figma",
- "uis-interop-mcp-source",
- "uis-interop-penpot",
- "uis-types",
- "yaml_serde",
-]
-
-[[package]]
-name = "uis-types"
-version = "0.1.0"
-dependencies = [
- "semver",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "uis-yaml-safety"
-version = "0.1.0"
-dependencies = [
- "libyaml-rs",
-]
 
 [[package]]
 name = "unarray"

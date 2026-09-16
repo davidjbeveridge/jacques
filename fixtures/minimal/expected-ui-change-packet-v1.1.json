@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "kind": "uis-ui-change-packet",
+  "kind": "jaques-ui-change-packet",
   "id": "strategy-results",
   "version": "0.2.0",
   "title": "Clarify strategy-results status",
@@ -12,7 +12,7 @@
   ],
   "currentProblem": "The current status label is ambiguous.",
   "applicationPolicy": {
-    "ruleSet": "uis-application-policy/v1",
+    "ruleSet": "jaques-application-policy/v1",
     "content": {
       "source": "semantic-model",
       "ordinaryRawOutput": "forbidden",
@@ -291,7 +291,7 @@
       "requirement": "Compact presentation retains the status, primary action, and accessible names."
     }
   ],
-  "x-uis": {},
+  "x-jaques": {},
   "x-vendor": {
     "provenance": {
       "note": "Provenance metadata only; not a review result or rendering API.",

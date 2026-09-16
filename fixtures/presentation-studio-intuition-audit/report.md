@@ -2,10 +2,10 @@
 
 ## Charter
 
-- **Target:** `http://127.0.0.1:4176/#uis-demo=1`, a local explicit demo.
+- **Target:** `http://127.0.0.1:4176/#jaques-demo=1`, a local explicit demo.
 - **Starting state:** No pending change; primary action color `#0a7f7a`; repository persistence unavailable.
 - **Primary user goal and visible success condition:** Change the primary-action color and see a visibly pending, reviewable preview. Success is a changed preview CTA, `Preview changes: pending`, and an enabled `Review changes` action.
-- **Novice profile:** A domain-naive reader with ordinary UI literacy and no prior UIS, daemon, session, or persistence knowledge.
+- **Novice profile:** A domain-naive reader with ordinary UI literacy and no prior JAQUES, daemon, session, or persistence knowledge.
 - **Mode:** audit.
 - **Permitted side effects:** Reversible, nonpersistent local-preview changes only; no repository files, network service, or host-skill scan.
 

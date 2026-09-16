@@ -6,8 +6,8 @@ Accepted for a bounded foundation slice.
 
 ## Decision
 
-UIS provides `uis-adapter-native`, with separately declared `uis/swiftui` and
-`uis/compose` protocol descriptors. It accepts only immutable, normalized,
+JAQUES provides `jaques-adapter-native`, with separately declared `jaques/swiftui` and
+`jaques/compose` protocol descriptors. It accepts only immutable, normalized,
 workspace-relative source snapshots. SwiftUI detection requires `Package.swift`
 plus explicit SwiftUI evidence and a `Sources/` Swift file. Compose detection
 requires `build.gradle.kts`, explicit Compose evidence, and a Kotlin source

@@ -1,4 +1,4 @@
-# ADR 0001: A pure, deterministic Rust core is the UIS authority
+# ADR 0001: A pure, deterministic Rust core is the JAQUES authority
 
 ## Status
 
@@ -6,7 +6,7 @@ Accepted.
 
 ## Context
 
-UIS has multiple user and integration surfaces: CLI, MCP, Presentation Studio,
+JAQUES has multiple user and integration surfaces: CLI, MCP, Presentation Studio,
 agent skills, CI, design-source bridges, and framework/native adapters. If any
 surface reimplements parsing, validation, normalization, change planning, or
 generation decisions, users receive inconsistent results and cannot trust
@@ -31,7 +31,7 @@ state, locks the target, writes atomically, and reports idempotence.
 
 - Core tests are fast, deterministic, and portable.
 - Studio cannot become a competing rule engine.
-- MCP is constrained to typed UIS operations rather than generic shell access.
+- MCP is constrained to typed JAQUES operations rather than generic shell access.
 - Adapters project canonical IR rather than extending core semantics ad hoc.
 - Runtime traits and error boundaries must be designed before persistent or
   networked features are added.

@@ -81,7 +81,7 @@ export interface PresentationInspectionVariable {
 }
 
 export interface PresentationInspection {
-  schemaVersion: "uis-presentation-inspection/v1";
+  schemaVersion: "jaques-presentation-inspection/v1";
   present: boolean;
   valid: boolean;
   registry: PresentationInspectionRegistry | null;
@@ -92,7 +92,7 @@ export interface PresentationInspection {
 
 /** Content-free metadata for one daemon-launch-bound reviewed DESIGN.md replacement. */
 export interface ReviewedDesignChangeSummary {
-  schemaVersion: "uis-reviewed-design-change/v1";
+  schemaVersion: "jaques-reviewed-design-change/v1";
   planId: string;
   targetPath: string;
   beforeDigest: string;
@@ -104,7 +104,7 @@ export type ReviewedDesignChangeApplyOutcome = "changed" | "unchanged" | "change
 
 /** Safe result from applying a reviewed design replacement; it never contains proposed bytes. */
 export interface ReviewedDesignChangeApplyResponse {
-  schemaVersion: "uis-reviewed-design-apply/v1";
+  schemaVersion: "jaques-reviewed-design-apply/v1";
   outcome: ReviewedDesignChangeApplyOutcome;
   summary: ReviewedDesignChangeSummary;
   restartRequired: boolean;
@@ -113,7 +113,7 @@ export interface ReviewedDesignChangeApplyResponse {
 
 /** Content-free metadata for one daemon-launch-bound accepted registry value change. */
 export interface ReviewedPresentationRegistryChangeSummary {
-  schemaVersion: "uis-reviewed-presentation-registry-change/v1";
+  schemaVersion: "jaques-reviewed-presentation-registry-change/v1";
   planId: string;
   targetPath: string;
   variableId: string;
@@ -127,7 +127,7 @@ export interface ReviewedPresentationRegistryChangeSummary {
 
 /** Safe result from applying one accepted registry value change. */
 export interface ReviewedPresentationRegistryChangeApplyResponse {
-  schemaVersion: "uis-reviewed-presentation-registry-apply/v1";
+  schemaVersion: "jaques-reviewed-presentation-registry-apply/v1";
   outcome: ReviewedDesignChangeApplyOutcome;
   summary: ReviewedPresentationRegistryChangeSummary;
   restartRequired: boolean;
@@ -144,11 +144,11 @@ export type ReviewedPresentationRegistryPreviewMismatchReason =
 
 /** Whether the current local preview is exactly the accepted registry change. */
 export type ReviewedPresentationRegistryPreviewMatch =
-  | { schemaVersion: "uis-reviewed-presentation-registry-preview-match/v1"; eligible: true }
-  | { schemaVersion: "uis-reviewed-presentation-registry-preview-match/v1"; eligible: false; reason: ReviewedPresentationRegistryPreviewMismatchReason };
+  | { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1"; eligible: true }
+  | { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1"; eligible: false; reason: ReviewedPresentationRegistryPreviewMismatchReason };
 
 export interface StudioBootstrap {
-  schemaVersion: "uis-studio-bootstrap/v1";
+  schemaVersion: "jaques-studio-bootstrap/v1";
   preview: PreviewSnapshot;
   registry: StudioRegistry;
   presentationInspection: PresentationInspection;

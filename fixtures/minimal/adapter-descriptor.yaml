@@ -1,7 +1,7 @@
 schemaVersion: "1.0"
-kind: uis-adapter-descriptor
+kind: jaques-adapter-descriptor
 adapter:
-  id: uis/react
+  id: jaques/react
   version: 0.1.0
 protocolVersions:
   - 1.0.0
@@ -25,5 +25,5 @@ paths:
     - apps/web
     - packages/ui
   write:
-    - apps/web/.uis
+    - apps/web/.jaques
 discoveryStatus: declared

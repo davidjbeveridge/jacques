@@ -1,8 +1,8 @@
 import type { PresentationConstraint, PresentationDomain, PresentationInspection, PresentationInspectionMode, PresentationInspectionRegistry, PresentationUnit, PreviewChange, PreviewSnapshot, ReviewedDesignChangeApplyResponse, ReviewedDesignChangeSummary, ReviewedPresentationRegistryChangeApplyResponse, ReviewedPresentationRegistryChangeSummary, ReviewedPresentationRegistryPreviewMatch, ReviewedPresentationRegistryPreviewMismatchReason, StudioBootstrap, StudioRegistry, StudioVariable } from "./types";
 
-const NONCE_FRAGMENT = /^#uis-nonce=([a-f0-9]{64})$/i;
-const DEMO_FRAGMENT = /^#uis-demo=1$/;
-const SESSION_KEY = "uis.studio.nonce";
+const NONCE_FRAGMENT = /^#jaques-nonce=([a-f0-9]{64})$/i;
+const DEMO_FRAGMENT = /^#jaques-demo=1$/;
+const SESSION_KEY = "jaques.studio.nonce";
 const API = "/api";
 
 export class StudioBridgeError extends Error {
@@ -125,14 +125,14 @@ function decodeInspection(value: unknown): PresentationInspection | null {
   const registry = input.registry === null ? null : decodeInspectionRegistry(input.registry);
   const variables = decodeVariables(input.variables);
   const resolvedDefaultValues = object(input.resolvedDefaultValues);
-  if (schemaVersion !== "uis-presentation-inspection/v1" || present === null || valid === null || (input.registry !== null && !registry) || !variables || !resolvedDefaultValues || !Object.values(resolvedDefaultValues).every((item) => typeof item === "string") || !("diagnostics" in input)) return null;
+  if (schemaVersion !== "jaques-presentation-inspection/v1" || present === null || valid === null || (input.registry !== null && !registry) || !variables || !resolvedDefaultValues || !Object.values(resolvedDefaultValues).every((item) => typeof item === "string") || !("diagnostics" in input)) return null;
   return { schemaVersion, present, valid, registry, variables, resolvedDefaultValues: resolvedDefaultValues as Record<string, string>, diagnostics: input.diagnostics };
 }
 
 function decodeReviewedDesignSummary(value: unknown): ReviewedDesignChangeSummary | null {
   const input = object(value); if (!input) return null;
   const schemaVersion = text(input.schemaVersion); const planId = text(input.planId); const targetPath = text(input.targetPath); const beforeDigest = text(input.beforeDigest); const afterDigest = text(input.afterDigest); const reviewStatus = text(input.reviewStatus);
-  if (schemaVersion !== "uis-reviewed-design-change/v1" || !planId || !targetPath || !beforeDigest || !afterDigest || reviewStatus !== "accepted") return null;
+  if (schemaVersion !== "jaques-reviewed-design-change/v1" || !planId || !targetPath || !beforeDigest || !afterDigest || reviewStatus !== "accepted") return null;
   return { schemaVersion, planId, targetPath, beforeDigest, afterDigest, reviewStatus };
 }
 
@@ -140,14 +140,14 @@ function decodeReviewedDesignApplyResponse(value: unknown): ReviewedDesignChange
   const input = object(value); if (!input) return null;
   const schemaVersion = text(input.schemaVersion); const outcome = text(input.outcome); const summary = decodeReviewedDesignSummary(input.summary); const restartRequired = bool(input.restartRequired);
   const reason = input.reason === undefined ? undefined : text(input.reason) ?? null;
-  if (schemaVersion !== "uis-reviewed-design-apply/v1" || !summary || restartRequired === null || reason === null || !["changed", "unchanged", "changed-unverified", "refused"].includes(outcome ?? "")) return null;
+  if (schemaVersion !== "jaques-reviewed-design-apply/v1" || !summary || restartRequired === null || reason === null || !["changed", "unchanged", "changed-unverified", "refused"].includes(outcome ?? "")) return null;
   return { schemaVersion, outcome: outcome as ReviewedDesignChangeApplyResponse["outcome"], summary, restartRequired, ...(reason ? { reason } : {}) };
 }
 
 function decodeReviewedPresentationRegistrySummary(value: unknown): ReviewedPresentationRegistryChangeSummary | null {
   const input = object(value); if (!input) return null;
   const schemaVersion = text(input.schemaVersion); const planId = text(input.planId); const targetPath = text(input.targetPath); const variableId = text(input.variableId); const mode = text(input.mode); const beforeDigest = text(input.beforeDigest); const afterDigest = text(input.afterDigest); const beforeValue = text(input.beforeValue); const afterValue = text(input.afterValue); const reviewStatus = text(input.reviewStatus);
-  if (!exactKeys(input, ["schemaVersion", "planId", "targetPath", "variableId", "mode", "beforeDigest", "afterDigest", "beforeValue", "afterValue", "reviewStatus"]) || schemaVersion !== "uis-reviewed-presentation-registry-change/v1" || !planId || !targetPath || !variableId || !mode || !beforeDigest || !afterDigest || !beforeValue || !afterValue || reviewStatus !== "accepted") return null;
+  if (!exactKeys(input, ["schemaVersion", "planId", "targetPath", "variableId", "mode", "beforeDigest", "afterDigest", "beforeValue", "afterValue", "reviewStatus"]) || schemaVersion !== "jaques-reviewed-presentation-registry-change/v1" || !planId || !targetPath || !variableId || !mode || !beforeDigest || !afterDigest || !beforeValue || !afterValue || reviewStatus !== "accepted") return null;
   return { schemaVersion, planId, targetPath, variableId, mode, beforeDigest, afterDigest, beforeValue, afterValue, reviewStatus };
 }
 
@@ -156,7 +156,7 @@ function decodeReviewedPresentationRegistryApplyResponse(value: unknown): Review
   const schemaVersion = text(input.schemaVersion); const outcome = text(input.outcome); const summary = decodeReviewedPresentationRegistrySummary(input.summary); const restartRequired = bool(input.restartRequired);
   const reason = input.reason === undefined ? undefined : text(input.reason) ?? null;
   const allowedKeys = input.reason === undefined ? ["schemaVersion", "outcome", "summary", "restartRequired"] : ["schemaVersion", "outcome", "summary", "restartRequired", "reason"];
-  if (!exactKeys(input, allowedKeys) || schemaVersion !== "uis-reviewed-presentation-registry-apply/v1" || !summary || restartRequired === null || reason === null || !["changed", "unchanged", "changed-unverified", "refused"].includes(outcome ?? "")) return null;
+  if (!exactKeys(input, allowedKeys) || schemaVersion !== "jaques-reviewed-presentation-registry-apply/v1" || !summary || restartRequired === null || reason === null || !["changed", "unchanged", "changed-unverified", "refused"].includes(outcome ?? "")) return null;
   return { schemaVersion, outcome: outcome as ReviewedPresentationRegistryChangeApplyResponse["outcome"], summary, restartRequired, ...(reason ? { reason } : {}) };
 }
 
@@ -164,7 +164,7 @@ function decodeReviewedPresentationRegistryPreviewMatch(value: unknown): Reviewe
   const input = object(value); if (!input) return null;
   const schemaVersion = text(input.schemaVersion); const eligible = bool(input.eligible);
   const reason = input.reason === undefined ? undefined : text(input.reason) ?? null;
-  if (schemaVersion !== "uis-reviewed-presentation-registry-preview-match/v1" || eligible === null || reason === null) return null;
+  if (schemaVersion !== "jaques-reviewed-presentation-registry-preview-match/v1" || eligible === null || reason === null) return null;
   if (eligible) return exactKeys(input, ["schemaVersion", "eligible"]) ? { schemaVersion, eligible: true } : null;
   if (!exactKeys(input, ["schemaVersion", "eligible", "reason"]) || !reason || !REVIEWED_PRESENTATION_REGISTRY_PREVIEW_MISMATCH_REASONS.has(reason as ReviewedPresentationRegistryPreviewMismatchReason)) return null;
   return { schemaVersion, eligible: false, reason: reason as ReviewedPresentationRegistryPreviewMismatchReason };
@@ -175,7 +175,7 @@ export function decodeBootstrap(value: unknown): StudioBootstrap {
   const preview = input && decodeSnapshot(input.preview); const registry = input && decodeRegistry(input.registry); const presentationInspection = input && decodeInspection(input.presentationInspection); const profiles = input && stringArray(input.profiles); const variables = input && decodeVariables(input.variables);
   const reviewedDesign = input?.reviewedDesign === undefined ? undefined : decodeReviewedDesignSummary(input.reviewedDesign);
   const reviewedPresentationRegistry = input?.reviewedPresentationRegistry === undefined ? undefined : decodeReviewedPresentationRegistrySummary(input.reviewedPresentationRegistry);
-  if (schemaVersion !== "uis-studio-bootstrap/v1" || !preview || !registry || !presentationInspection || !profiles || !variables || (input?.reviewedDesign !== undefined && !reviewedDesign) || (input?.reviewedPresentationRegistry !== undefined && !reviewedPresentationRegistry)) throw new StudioBridgeError(null, "The local preview service returned an unsupported response.");
+  if (schemaVersion !== "jaques-studio-bootstrap/v1" || !preview || !registry || !presentationInspection || !profiles || !variables || (input?.reviewedDesign !== undefined && !reviewedDesign) || (input?.reviewedPresentationRegistry !== undefined && !reviewedPresentationRegistry)) throw new StudioBridgeError(null, "The local preview service returned an unsupported response.");
   return { schemaVersion, preview, registry, presentationInspection, profiles, variables, ...(reviewedDesign ? { reviewedDesign } : {}), ...(reviewedPresentationRegistry ? { reviewedPresentationRegistry } : {}) };
 }
 
@@ -191,7 +191,7 @@ export class StudioBridge {
   public constructor(private readonly nonce: string) {}
   private async request(path: string, method: "GET" | "POST", body?: unknown): Promise<unknown> {
     let response: Response;
-    try { response = await fetch(`${API}${path}`, { method, headers: { "X-UIS-Nonce": this.nonce, ...(body !== undefined ? { "Content-Type": "application/json" } : {}) }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }); }
+    try { response = await fetch(`${API}${path}`, { method, headers: { "X-JAQUES-Nonce": this.nonce, ...(body !== undefined ? { "Content-Type": "application/json" } : {}) }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }); }
     catch { throw new StudioBridgeError(null, "The local preview service is unavailable. Your last accepted preview is still shown."); }
     if (!response.ok) {
       const reviewed = path.startsWith("/reviewed-design") || path.startsWith("/reviewed-presentation-registry");
@@ -206,7 +206,7 @@ export class StudioBridge {
   async reset(): Promise<PreviewSnapshot> { return this.snapshot(await this.request("/preview/reset", "POST")); }
   async applyReviewedDesign(summary: ReviewedDesignChangeSummary): Promise<ReviewedDesignChangeApplyResponse> {
     const value = await this.request("/reviewed-design/apply", "POST", {
-      schemaVersion: "uis-reviewed-design-apply/v1",
+      schemaVersion: "jaques-reviewed-design-apply/v1",
       confirmation: { planId: summary.planId, targetPath: summary.targetPath, beforeDigest: summary.beforeDigest, afterDigest: summary.afterDigest },
     });
     const response = decodeReviewedDesignApplyResponse(value);
@@ -215,7 +215,7 @@ export class StudioBridge {
   }
   async applyReviewedPresentationRegistry(summary: ReviewedPresentationRegistryChangeSummary): Promise<ReviewedPresentationRegistryChangeApplyResponse> {
     const value = await this.request("/reviewed-presentation-registry/apply", "POST", {
-      schemaVersion: "uis-reviewed-presentation-registry-apply/v1",
+      schemaVersion: "jaques-reviewed-presentation-registry-apply/v1",
       confirmation: { planId: summary.planId, targetPath: summary.targetPath, variableId: summary.variableId, mode: summary.mode, beforeDigest: summary.beforeDigest, afterDigest: summary.afterDigest },
     });
     const response = decodeReviewedPresentationRegistryApplyResponse(value);

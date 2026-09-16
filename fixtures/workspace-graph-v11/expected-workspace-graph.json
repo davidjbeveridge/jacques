@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "uis-workspace-graph/v1",
+  "schemaVersion": "jaques-workspace-graph/v1",
   "workspaceId": "graph-workspace",
   "repositories": [
     {

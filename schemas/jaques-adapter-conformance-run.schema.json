@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-adapter-conformance-run/1/schema.json",
+  "title": "JAQUES pinned web/Vite adapter conformance run v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "outcome", "scope", "runner", "reportDigest", "baselineVerdict", "checks", "receipts", "counts", "limitations"],
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "properties": {
+            "scope": {"const": "react-vite-fixture-v1"},
+            "runner": {"properties": {"id": {"const": "jaques/react-vite-in-memory-static"}}},
+            "receipts": {
+              "prefixItems": [
+                {"properties": {"operation": {"const": "react-static-analysis"}}},
+                {"properties": {"operation": {"const": "react-pure-planning"}}}
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "scope": {"const": "vue-vite-fixture-v1"},
+            "runner": {"properties": {"id": {"const": "jaques/vue-vite-in-memory-static"}}},
+            "receipts": {
+              "prefixItems": [
+                {"properties": {"operation": {"const": "vue-static-analysis"}}},
+                {"properties": {"operation": {"const": "vue-pure-planning"}}}
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "scope": {"const": "solid-vite-fixture-v1"},
+            "runner": {"properties": {"id": {"const": "jaques/solid-vite-in-memory-static"}}},
+            "receipts": {
+              "prefixItems": [
+                {"properties": {"operation": {"const": "solid-static-analysis"}}},
+                {"properties": {"operation": {"const": "solid-pure-planning"}}}
+              ]
+            }
+          }
+        },
+        {
+          "properties": {
+            "scope": {"const": "svelte-vite-fixture-v1"},
+            "runner": {"properties": {"id": {"const": "jaques/svelte-vite-in-memory-static"}}},
+            "receipts": {
+              "prefixItems": [
+                {"properties": {"operation": {"const": "svelte-static-analysis"}}},
+                {"properties": {"operation": {"const": "svelte-pure-planning"}}}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "properties": {
+    "schemaVersion": {"const": "jaques-adapter-conformance-run/v1"},
+    "kind": {"const": "jaques-adapter-conformance-run"},
+    "outcome": {"const": "completed"},
+    "scope": {"enum": ["react-vite-fixture-v1", "vue-vite-fixture-v1", "solid-vite-fixture-v1", "svelte-vite-fixture-v1"]},
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "mode", "releaseEligible"],
+      "properties": {
+        "id": {"enum": ["jaques/react-vite-in-memory-static", "jaques/vue-vite-in-memory-static", "jaques/solid-vite-in-memory-static", "jaques/svelte-vite-in-memory-static"]},
+        "mode": {"const": "pure-in-memory"},
+        "releaseEligible": {"const": false}
+      }
+    },
+    "reportDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "baselineVerdict": {"const": "nonConformant"},
+    "checks": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "prefixItems": [
+        {"$ref": "#/$defs/observedFrameworkDetection"},
+        {"$ref": "#/$defs/observedSurfaceRootDetection"},
+        {"$ref": "#/$defs/observedComponentIndexing"},
+        {"$ref": "#/$defs/unsupportedDesignSystemOwnership"},
+        {"$ref": "#/$defs/observedImportBoundary"},
+        {"$ref": "#/$defs/observedPresentationBindings"},
+        {"$ref": "#/$defs/unsupportedDevelopmentPreview"},
+        {"$ref": "#/$defs/unsupportedComponentInspection"},
+        {"$ref": "#/$defs/observedFixturePlanning"},
+        {"$ref": "#/$defs/observedScreenshotPlanning"},
+        {"$ref": "#/$defs/observedStaticValidation"},
+        {"$ref": "#/$defs/unsupportedBuildInvocation"},
+        {"$ref": "#/$defs/observedGeneratedFileValidation"},
+        {"$ref": "#/$defs/unsupportedIdempotentInstallation"},
+        {"$ref": "#/$defs/observedSafeFailure"}
+      ],
+      "items": false
+    },
+    "receipts": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "status", "componentCount"],
+          "properties": {
+            "operation": {"enum": ["react-static-analysis", "vue-static-analysis", "solid-static-analysis", "svelte-static-analysis"]},
+            "status": {"const": "observedPassed"},
+            "componentCount": {"type": "integer", "minimum": 1, "maximum": 32}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "status"],
+          "properties": {
+            "operation": {"enum": ["react-pure-planning", "vue-pure-planning", "solid-pure-planning", "svelte-pure-planning"]},
+            "status": {"const": "observedPassed"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "status", "planDigest"],
+          "properties": {
+            "operation": {"const": "screenshot-plan"},
+            "status": {"const": "observedPassed"},
+            "planDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operation": {"const": "test-plan"},
+            "status": {"const": "observedPassed"},
+            "planDigest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"}
+          },
+          "required": ["operation", "status", "planDigest"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["operation", "status"],
+          "properties": {
+            "operation": {"const": "unsupported-runtime-boundary"},
+            "status": {"const": "observedPassed"}
+          }
+        }
+      ],
+      "items": false
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["observedPassed", "observedFailed", "unsupported", "notRun"],
+      "properties": {
+        "observedPassed": {"const": 10},
+        "observedFailed": {"const": 0},
+        "unsupported": {"const": 5},
+        "notRun": {"const": 0}
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "prefixItems": [
+        {"const": "no-write"},
+        {"const": "no-process"},
+        {"const": "no-network"},
+        {"const": "no-browser"},
+        {"const": "no-runtime"},
+        {"const": "no-accessibility"},
+        {"const": "no-release-conformance"}
+      ],
+      "items": false
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "status"],
+      "properties": {
+        "requirement": {"type": "string"},
+        "status": {"enum": ["observedPassed", "observedFailed", "unsupported", "notRun"]}
+      }
+    },
+    "observedFrameworkDetection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "framework-detection"}, "status": {"const": "observedPassed"}}}]},
+    "observedSurfaceRootDetection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "surface-root-detection"}, "status": {"const": "observedPassed"}}}]},
+    "observedComponentIndexing": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "component-indexing"}, "status": {"const": "observedPassed"}}}]},
+    "unsupportedDesignSystemOwnership": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "design-system-ownership-detection"}, "status": {"const": "unsupported"}}}]},
+    "observedImportBoundary": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "import-boundary-validation"}, "status": {"const": "observedPassed"}}}]},
+    "observedPresentationBindings": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "presentation-binding-generation"}, "status": {"const": "observedPassed"}}}]},
+    "unsupportedDevelopmentPreview": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "development-preview-override-application"}, "status": {"const": "unsupported"}}}]},
+    "unsupportedComponentInspection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "component-inspection"}, "status": {"const": "unsupported"}}}]},
+    "observedFixturePlanning": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "fixture-planning"}, "status": {"const": "observedPassed"}}}]},
+    "observedScreenshotPlanning": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "screenshot-planning"}, "status": {"const": "observedPassed"}}}]},
+    "observedStaticValidation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "static-validation"}, "status": {"const": "observedPassed"}}}]},
+    "unsupportedBuildInvocation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "native-or-framework-build-invocation"}, "status": {"const": "unsupported"}}}]},
+    "observedGeneratedFileValidation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "generated-file-validation"}, "status": {"const": "observedPassed"}}}]},
+    "unsupportedIdempotentInstallation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "idempotent-installation"}, "status": {"const": "unsupported"}}}]},
+    "observedSafeFailure": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "safe-failure-when-unsupported"}, "status": {"const": "observedPassed"}}}]}
+  }
+}

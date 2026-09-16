@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-skill-descriptor/1/schema.json",
+  "title": "JAQUES skill descriptor",
+  "type": "object",
+  "required": ["schemaVersion", "skill"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "skill": { "$ref": "#/$defs/identifier" },
+    "provides": { "type": "array", "items": { "$ref": "#/$defs/capability" }, "uniqueItems": true },
+    "accepts": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+    "produces": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+    "ordering": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } },
+    "mutatesRepository": { "type": "boolean" },
+    "supportedHosts": { "type": "array", "items": { "$ref": "#/$defs/identifier" }, "uniqueItems": true },
+    "fallback": { "$ref": "#/$defs/identifier" }
+  },
+  "patternProperties": { "^x-[a-z][a-z0-9-]*$": true },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "capability": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)+$" }
+  }
+}

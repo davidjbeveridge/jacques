@@ -6,7 +6,7 @@ Accepted for the first implementation slice.
 
 ## Decision
 
-UIS provides `uis-adapter-react-native` as a deterministic, static-only
+JAQUES provides `jaques-adapter-react-native` as a deterministic, static-only
 React Native and Expo read-model adapter. It requires explicit manifest evidence
 for `react-native` or `expo`, a `src/` or `app/` root, and a traversal-free
 in-memory snapshot. Only explicit uppercase `.tsx` exports are indexed. It

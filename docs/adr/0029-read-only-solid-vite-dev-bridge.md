@@ -6,11 +6,11 @@ Accepted for one fixture-installed, local-browser evidence slice.
 
 ## Decision
 
-`uis-adapter-web` remains a pure, in-memory planner. For an explicit
+`jaques-adapter-web` remains a pure, in-memory planner. For an explicit
 Solid/Vite `src/` surface with a direct `solid-js` dependency, exactly one
 `src/main.tsx` or `src/main.jsx` entry, and the required generated-CSS
 side-effect import, `plan_vite_dev_bridge` returns a content-addressed
-`src/uis.dev-bridge.ts` artifact. It is not a CLI persistence route and does
+`src/jaques.dev-bridge.ts` artifact. It is not a CLI persistence route and does
 not add an adapter capability claim for installation or generated CSS.
 
 The artifact exports an installer. The checked-in Solid/Vite fixture explicitly
@@ -18,12 +18,12 @@ imports it, then calls it only when `import.meta.env.DEV` is true with its
 declared surface ID, `web`. Production Vite output is checked to contain no
 bridge global. Development installation creates one non-enumerable,
 non-writable, non-configurable, frozen
-`window.__UIS_SOLID_DEV_BRIDGE__` read model. Its only operation is `inspect()`.
+`window.__JAQUES_SOLID_DEV_BRIDGE__` read model. Its only operation is `inspect()`.
 
 Each inspection returns a fresh frozen snapshot containing:
 
-- `uis-solid-dev-bridge/v1` schema version;
-- fixed `uis/solid` adapter identity and version;
+- `jaques-solid-dev-bridge/v1` schema version;
+- fixed `jaques/solid` adapter identity and version;
 - the explicitly supplied surface ID plus planner-declared Solid/Vite/source
   facts;
 - lexically ordered, de-duplicated component IDs from the bounded planner; and

@@ -1,20 +1,20 @@
 {
-  "schemaVersion": "uis-adapter-conformance-report/v1",
-  "kind": "uis-adapter-conformance-report",
+  "schemaVersion": "jaques-adapter-conformance-report/v1",
+  "kind": "jaques-adapter-conformance-report",
   "scope": {
     "id": "react-vite",
     "surfaceFamily": "web",
     "hostProfile": "vite",
     "fixtureManifest": {
       "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
-      "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f"
+      "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f"
     }
   },
   "adapter": {
-    "id": "uis/react",
+    "id": "jaques/react",
     "version": "0.1.0",
     "descriptorPath": "fixtures/adapter-conformance/v1/react-vite-adapter-descriptor.json",
-    "descriptorSha256": "sha256:67946079d7031209ed50e4a55e8a20a84ac26e4955924831f4ad121649803ed9",
+    "descriptorSha256": "sha256:dd65107134f043876947dbfb53158ecd84c04dce50831aaf2406d800ebab4f33",
     "surface": "react",
     "framework": "vite"
   },
@@ -26,20 +26,155 @@
   },
   "baselineVerdict": "nonConformant",
   "checks": [
-    {"requirement": "framework-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "surface-root-detection", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "component-indexing", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "design-system-ownership-detection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "import-boundary-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "presentation-binding-generation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "development-preview-override-application", "status": "unsupported", "evidence": [], "gapReason": "requires-runtime"},
-    {"requirement": "component-inspection", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "fixture-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "screenshot-planning", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "static-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "native-or-framework-build-invocation", "status": "unsupported", "evidence": [], "gapReason": "requires-build-toolchain"},
-    {"requirement": "generated-file-validation", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]},
-    {"requirement": "idempotent-installation", "status": "unsupported", "evidence": [], "gapReason": "not-implemented"},
-    {"requirement": "safe-failure-when-unsupported", "status": "passed", "evidence": [{"kind": "filesystemSnapshot", "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json", "sha256": "sha256:6ec60c571d8b8dbfb0a98b1945929c7578b405f26c68a3d4203d7a729e36121f", "sanitization": "notRequired"}]}
+    {
+      "requirement": "framework-detection",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "surface-root-detection",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "component-indexing",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "design-system-ownership-detection",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "import-boundary-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "presentation-binding-generation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "development-preview-override-application",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "requires-runtime"
+    },
+    {
+      "requirement": "component-inspection",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "fixture-planning",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "screenshot-planning",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "static-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "native-or-framework-build-invocation",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "requires-build-toolchain"
+    },
+    {
+      "requirement": "generated-file-validation",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    },
+    {
+      "requirement": "idempotent-installation",
+      "status": "unsupported",
+      "evidence": [],
+      "gapReason": "not-implemented"
+    },
+    {
+      "requirement": "safe-failure-when-unsupported",
+      "status": "passed",
+      "evidence": [
+        {
+          "kind": "filesystemSnapshot",
+          "path": "fixtures/adapter-conformance/v1/react-vite-fixture-manifest.json",
+          "sha256": "sha256:1c4a48345ad32b0cd721a8369741a5b01e007548c535457df862b13af8e0743f",
+          "sanitization": "notRequired"
+        }
+      ]
+    }
   ]
 }

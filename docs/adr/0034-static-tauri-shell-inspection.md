@@ -6,7 +6,7 @@ Accepted for a bounded foundation.
 
 ## Context
 
-At the initial foundation, Tauri was a required UIS web/desktop surface but the
+At the initial foundation, Tauri was a required JAQUES web/desktop surface but the
 repository contained no pinned Tauri crate or npm dependency and the local
 environment provided no `tauri` command. Adding a dependency or installing a
 global tool merely to claim a desktop build would have made the evidence
@@ -16,7 +16,7 @@ does not change this adapter's static boundary.
 
 ## Decision
 
-Add `uis-adapter-tauri`, a pure snapshot adapter that validates a declared
+Add `jaques-adapter-tauri`, a pure snapshot adapter that validates a declared
 Tauri v2 `src-tauri/tauri.conf.json`. It reports only the product name,
 identifier, a lexically workspace-resolved local relative string frontend
 distribution path, an optional strict local HTTP(S) development URL, and

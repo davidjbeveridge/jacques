@@ -6,7 +6,7 @@ Accepted. This supersedes the reconstruction-era marker-only decision.
 
 ## Context
 
-UIS commitments span architecture, design contracts, adapters, safety,
+JAQUES commitments span architecture, design contracts, adapters, safety,
 interoperability, Studio, skills, and release work. A summary table can silently
 lose clauses when the specification changes.
 
@@ -19,7 +19,7 @@ source. The earlier marker-only contract could not validate that exact file.
 Requirements tooling supports two explicit coverage strategies:
 
 1. **Adjacent markers** (the default): an authored Markdown source contains an
-   immediately adjacent uis:req marker for each uppercase MUST or MUST NOT
+   immediately adjacent jaques:req marker for each uppercase MUST or MUST NOT
    block. The validator rejects unmarked blocks, bad markers, duplicates,
    orphan ledger entries, and hash drift.
 2. **Reconciled blocks**: an immutable or externally maintained source is left
@@ -34,7 +34,7 @@ false semantic classifications during initial import; owners and acceptance
 references remain explicit in the checked-in ledger.
 
 The completed Phase-0 follow-up adds a separate
-`uis-normativity-classifications` v1 ledger for bounded non-uppercase
+`jaques-normativity-classifications` v1 ledger for bounded non-uppercase
 candidates. It records the complete source byte length and digest, every
 candidate range, normalized and raw block digest, disposition, rationale, and
 resolved requirement or stable release-gate reference. Independently testable

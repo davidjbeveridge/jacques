@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-mcp-design-source-intake/1/schema.json",
+  "title": "JAQUES offline external-MCP design-source intake descriptor v1",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "id", "provenance", "snapshot"],
+  "properties": {
+    "schemaVersion": {"const": "1"},
+    "kind": {"const": "jaques-mcp-design-source-intake"},
+    "id": {"$ref": "#/$defs/id"},
+    "provenance": {"const": "external-mcp-declared-unverified"},
+    "snapshot": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"$ref": "#/$defs/path"},
+        "sha256": {"$ref": "#/$defs/digest"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  }
+}

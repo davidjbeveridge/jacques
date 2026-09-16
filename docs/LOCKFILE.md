@@ -1,6 +1,6 @@
-# UIS local lockfile
+# JAQUES local lockfile
 
-`ui-system.lock.json` is the generated resolution snapshot for a UIS
+`jaques.lock.json` is the generated resolution snapshot for a JAQUES
 workspace. The exact artifact requirement is in specification section 6.2.
 
 The current implementation is deliberately local-only and has two immutable
@@ -24,19 +24,19 @@ For a graph-bound v1.1 lockfile, generation and validation reopen every
 declared repository, system, and surface root through the workspace's
 no-follow boundary before resolving the lockfile. A missing or symlinked root
 refuses rather than being followed. A supplied v1.0 lockfile for a declared
-graph is rejected with `UIS-LOCK-009`; regenerate it instead of editing its
+graph is rejected with `JAQUES-LOCK-009`; regenerate it instead of editing its
 schema version.
 
 Generate a proposed canonical file without writing:
 
 ```sh
-uis lock generate --workspace .
+jaques lock generate --workspace .
 ```
 
 Validate the fixed root file:
 
 ```sh
-uis lock validate --workspace .
+jaques lock validate --workspace .
 ```
 
 The validator requires byte-for-byte canonical JSON as well as matching

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "jaques-lockfile",
+  "workspace": {
+    "id": "minimal-workspace",
+    "version": "0.1.0",
+    "manifestDigest": "1b99932b1188600e10ca702c9706affa59233d7953e315c8fbe18cce514e4200"
+  },
+  "resolvedSystems": [
+    {
+      "id": "minimal-workspace",
+      "version": "0.1.0",
+      "source": "self-system"
+    }
+  ],
+  "resolvedRepositories": [
+    {
+      "id": "minimal-workspace",
+      "role": "application-system",
+      "topology": "embedded",
+      "source": "self-repository"
+    }
+  ],
+  "packageVersions": [],
+  "contractVersions": {
+    "manifest": "1.0",
+    "presentationRegistry": "1.0"
+  },
+  "adapterVersions": [
+    {
+      "surfaceId": "web",
+      "adapterId": "jaques/react-css-modules",
+      "versionRequirement": "^0.1"
+    }
+  ],
+  "brandSnapshot": null,
+  "presentationRegistry": {
+    "path": "presentation-registry.yaml",
+    "schemaVersion": "1.0",
+    "digest": "8f198be0651899ab3c36d033ad0f7527b66bf6beb416027414033e94d65f5b1c"
+  },
+  "consumerRelationships": [],
+  "compatibleSurfaceVersions": [
+    {
+      "surfaceId": "web",
+      "versionRequirement": "=0.1.0"
+    }
+  ],
+  "lastSuccessfulSynchronization": null
+}

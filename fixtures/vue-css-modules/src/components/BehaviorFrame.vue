@@ -5,8 +5,8 @@ defineEmits(['action']);
 </script>
 
 <template>
-  <section :class="styles.frame" data-uis-behavior-frame>
+  <section :class="styles.frame" data-jaques-behavior-frame>
     <div><slot /></div>
-    <button type="button" data-uis-child-action @click="$emit('action')">Child action</button>
+    <button type="button" data-jaques-child-action @click="$emit('action')">Child action</button>
   </section>
 </template>

@@ -4,15 +4,15 @@ This is a narrow, local inspection foundation. It reads exactly one explicitly
 selected repository-relative YAML descriptor and one declared local HTML file.
 
 ```text
-uis design inspect html --workspace <dir> --descriptor <repository-relative-path> [--json]
-uis design validate html --workspace <dir> --descriptor <repository-relative-path> [--json]
+jaques design inspect html --workspace <dir> --descriptor <repository-relative-path> [--json]
+jaques design validate html --workspace <dir> --descriptor <repository-relative-path> [--json]
 ```
 
 The nested form remains accepted. The descriptor is:
 
 ```yaml
 schemaVersion: 1
-kind: uis-html-intake
+kind: jaques-html-intake
 html:
   path: artifacts/local-capture.html
   contentType: text/html

@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "kind": "uis-adapter-descriptor",
+  "kind": "jaques-adapter-descriptor",
   "adapter": {
-    "id": "uis/react",
+    "id": "jaques/react",
     "version": "0.1.0"
   },
   "protocolVersions": [
@@ -30,7 +30,7 @@
       "vite.config.ts"
     ],
     "write": [
-      ".ui-system",
+      ".jaques",
       "app",
       "src"
     ]

@@ -8,9 +8,9 @@ export default defineConfig({
     cssCodeSplit: false,
     rollupOptions: {
       output: {
-        entryFileNames: "assets/uis-studio.js",
-        chunkFileNames: "assets/uis-studio.js",
-        assetFileNames: (asset) => asset.name?.endsWith(".css") ? "assets/uis-studio.css" : "assets/[name][extname]",
+        entryFileNames: "assets/jaques-studio.js",
+        chunkFileNames: "assets/jaques-studio.js",
+        assetFileNames: (asset) => asset.name?.endsWith(".css") ? "assets/jaques-studio.css" : "assets/[name][extname]",
         inlineDynamicImports: true,
       },
     },

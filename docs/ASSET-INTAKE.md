@@ -1,26 +1,26 @@
 # Read-only generic asset intake
 
-UIS has a bounded first-party intake slice for explicitly selected SVG and
+JAQUES has a bounded first-party intake slice for explicitly selected SVG and
 PDF assets. It is local and read-only:
 
 ```text
-uis design inspect asset --workspace <dir> --descriptor <repo-relative> [--json]
-uis design validate asset --workspace <dir> --descriptor <repo-relative> [--json]
+jaques design inspect asset --workspace <dir> --descriptor <repo-relative> [--json]
+jaques design validate asset --workspace <dir> --descriptor <repo-relative> [--json]
 ```
 
-The nested `uis design asset inspect|validate` spelling is also accepted. Both
+The nested `jaques design asset inspect|validate` spelling is also accepted. Both
 `--workspace` and `--descriptor` are required; the current directory is never
 used as an implicit workspace.
 
 ## Descriptor
 
 The descriptor is a closed, versioned YAML document (`schemaVersion: "1"`,
-`kind: uis-asset-intake`) with an ASCII-safe `id`, root
+`kind: jaques-asset-intake`) with an ASCII-safe `id`, root
 `provenance: author-declared`, and one declared asset:
 
 ```yaml
 schemaVersion: "1"
-kind: uis-asset-intake
+kind: jaques-asset-intake
 id: primary-logo
 provenance: author-declared
 asset:

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-component-promotion-request.schema.json",
+  "type": "object", "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "id", "candidate", "contributionTarget", "inputs", "declaredUses", "searchEvidence"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"}, "kind": {"const": "jaques-component-promotion-request"}, "id": {"type": "string", "minLength": 1},
+    "candidate": {"$ref": "#/$defs/candidate"}, "contributionTarget": {"enum": ["embedded", "external", "unspecified"]},
+    "inputs": {"type":"object", "additionalProperties":false, "required":["registry","changePacket"], "properties":{"registry":{"$ref":"#/$defs/input"},"changePacket":{"$ref":"#/$defs/input"}}},
+    "declaredUses": {"type":"array", "minItems":1, "items":{"type":"object","additionalProperties":false,"required":["consumerId","evidenceId"],"properties":{"consumerId":{"type":"string","minLength":1},"evidenceId":{"type":"string","minLength":1}}}},
+    "searchEvidence": {"type":"array", "minItems":1, "items":{"type":"object","additionalProperties":false,"required":["id","path","digest","status","coverage"],"properties":{"id":{"type":"string","minLength":1},"path":{"type":"string","minLength":1},"digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"},"status":{"enum":["passed","failed"]},"coverage":{"enum":["bounded","unknown"]}}}}
+  },
+  "$defs": {"input":{"type":"object","additionalProperties":false,"required":["path","digest"],"properties":{"path":{"type":"string","minLength":1},"digest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}},"candidate":{"type":"object","additionalProperties":false,"required":["id","contractPath","contractDigest"],"properties":{"id":{"type":"string","minLength":1},"contractPath":{"type":"string","minLength":1},"contractDigest":{"type":"string","pattern":"^sha256:[a-f0-9]{64}$"}}}}
+}

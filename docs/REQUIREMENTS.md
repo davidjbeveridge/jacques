@@ -1,9 +1,9 @@
-# UIS requirements traceability
+# JAQUES requirements traceability
 
 ## Current status
 
 The exact authoritative specification is preserved in
-[UIS-SPEC.md](UIS-SPEC.md). The machine ledger in requirements.yaml now
+[JAQUES-SPEC.md](JAQUES-SPEC.md). The machine ledger in requirements.yaml now
 tracks all 98 uppercase MUST and MUST NOT Markdown blocks found by the
 deterministic scanner in that unmodified source.
 
@@ -39,11 +39,11 @@ reconciled-blocks coverage mode:
 
 Run the following to inspect the exact mapping and validate it:
 
-    cargo run -p uis-cli -- requirements reconcile docs/UIS-SPEC.md --json
-    cargo run -p uis-cli -- requirements validate docs/UIS-SPEC.md docs/requirements.yaml
-    cargo run -p uis-cli -- requirements candidates reconcile docs/UIS-SPEC.md --json
-    cargo run -p uis-cli -- requirements candidates validate \
-      docs/UIS-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
+    cargo run -p jaques-cli -- requirements reconcile docs/JAQUES-SPEC.md --json
+    cargo run -p jaques-cli -- requirements validate docs/JAQUES-SPEC.md docs/requirements.yaml
+    cargo run -p jaques-cli -- requirements candidates reconcile docs/JAQUES-SPEC.md --json
+    cargo run -p jaques-cli -- requirements candidates validate \
+      docs/JAQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
       docs/normativity-classifications.yaml
 
 ## Ownership map
@@ -62,7 +62,7 @@ plan:
 | Tool and asset interoperability | design-source interop | 9 |
 | Brand and presentation registry | brand registry | 2 |
 | Presentation Studio | presentation Studio | 5 |
-| MCP and CLI | uis-mcp and uis-cli | 3 |
+| MCP and CLI | jaques-mcp and jaques-cli | 3 |
 | Skills, plugins, external binding | skills plugin | 3 |
 | Harness integration | harness integration | 3 |
 | Application policy and UI quality | application policy | 2 |

@@ -1,4 +1,4 @@
-# Jacques
+# Jaques
 
 **Reusable design-system skills for coding agents, backed by deterministic UI tooling.**
 
@@ -8,13 +8,13 @@ Named after the meticulous cleaner shrimp from *Finding Nemo*.
 [Image: Disney/Pixar, via Disney Japan](https://www.disney.co.jp/fc/pixar/finding-nemo/character/jacque).
 This independent project is not affiliated with Disney or Pixar. The character image is not project-owned artwork.
 
-Jacques helps a coding agent establish design rules, plan and implement UI changes,
+Jaques helps a coding agent establish design rules, plan and implement UI changes,
 and verify the result. Reuse it across projects instead of rebuilding your design
 workflow in every conversation. Ordinary changes need one agent; supported
 validation, generation, and drift checks run without model calls.
 
-The project was developed as UIS. Its executable remains **`uis`** and its entry
-skill remains **`interface-system`**. Use those names when running it.
+The executable and entry skill are both **`jaques`**. Specialist skills use the
+`jaques-` prefix. See [migration instructions](docs/RENAMING.md) for older installations.
 
 ## Install
 
@@ -25,7 +25,7 @@ source-based development installation.
 ```sh
 git clone git@github.com:davidjbeveridge/jacques.git
 cd jacques
-cargo build --locked -p uis-cli
+cargo build --locked -p jaques-cli
 ```
 
 ### Recommended: project-local skills
@@ -38,7 +38,7 @@ node scripts/install-local.mjs \
 ```
 
 This installs seven skills into that project and the executable into
-`~/.local/bin/uis`. It does not create design rules or change application code.
+`~/.local/bin/jaques`. It does not create design rules or change application code.
 
 For a user-level installation instead:
 
@@ -52,10 +52,10 @@ Codex task in your consumer project so its skill catalog can refresh.
 Verify the executable:
 
 ```sh
-~/.local/bin/uis --help
+~/.local/bin/jaques --help
 ```
 
-Add `~/.local/bin` to PATH if you want to type just `uis`. Repeat installation
+Add `~/.local/bin` to PATH if you want to type just `jaques`. Repeat installation
 is supported; the installer refuses to overwrite locally modified managed
 files. See [custom destinations and installation details](docs/LOCAL-INSTALL.md).
 
@@ -63,49 +63,49 @@ files. See [custom destinations and installation details](docs/LOCAL-INSTALL.md)
 
 Open your consumer project in Codex and paste this setup prompt:
 
-> Use the interface-system skill to set up this project's design system. Inspect
+> Use the jaques skill to set up this project's design system. Inspect
 > the existing UI and conventions, preserve product behavior, and create the
 > minimum reusable design guidance and supported configuration. Verify the setup
 > and explain what is ready. Keep this task scoped to setup.
 
 For a UI change:
 
-> Use interface-system to improve [screen or component]. The desired change is
+> Use jaques to improve [screen or component]. The desired change is
 > [describe it]. Reuse our design rules and components, preserve existing
 > behavior, implement the change, and verify the affected screen. Prefer
 > deterministic checks and keep the work bounded.
 
 Installation and project setup are separate. Setup establishes project-specific
-guidance such as `DESIGN.md` and supported UIS configuration. Once configured,
+guidance such as `DESIGN.md` and supported JAQUES configuration. Once configured,
 validate without model calls:
 
 ```sh
-~/.local/bin/uis check --workspace /absolute/path/to/your-project --ci --json
+~/.local/bin/jaques check --workspace /absolute/path/to/your-project --ci --json
 ```
 
 For a configured Next.js surface named `web`, check generated bindings:
 
 ```sh
-~/.local/bin/uis generate next-bindings validate \
+~/.local/bin/jaques generate next-bindings validate \
   --workspace /absolute/path/to/your-project --surface web --json
 ```
 
 Use your declared surface ID. Static checks do not replace browser,
 accessibility, or native runtime verification. Generation uses explicit
 plan/apply steps; see the [Next.js adoption guide](docs/NEXTJS-ADOPTION.md)
-and `uis --help` for commands.
+and `jaques --help` for commands.
 
 ## Included skills
 
 | Skill | Purpose |
 | --- | --- |
-| `interface-system` | Entry point that selects the appropriate workflow |
-| `bootstrap-ui-system` | Adopt the system in a project |
-| `design-ui-change` | Define the intended UI and states |
-| `plan-ui-change` | Plan bounded implementation work |
-| `implement-ui-change` | Implement the planned change |
-| `evolve-ui-system` | Update shared design rules and reusable elements |
-| `review-ui-change` | Review against the project's contracts |
+| `jaques` | Entry point that selects the appropriate workflow |
+| `jaques-bootstrap` | Adopt the system in a project |
+| `jaques-design` | Define the intended UI and states |
+| `jaques-plan` | Plan bounded implementation work |
+| `jaques-implement` | Implement the planned change |
+| `jaques-evolve` | Update shared design rules and reusable elements |
+| `jaques-review` | Review against the project's contracts |
 
 ## Current status
 
@@ -120,7 +120,7 @@ proof does not establish complete React/Tauri runtime support.
 
 - [Build status and verification](docs/BUILD-STATUS.md)
 - [Delivery roadmap](docs/EXECUTION-PLAN.md)
-- [Full product specification](docs/UIS-SPEC.md)
+- [Full product specification](docs/JAQUES-SPEC.md)
 - [Validation boundaries](docs/CHECK-TIERS.md)
 - [Historical implementation notes](docs/IMPLEMENTATION-HISTORY.md)
 
@@ -141,5 +141,4 @@ node --test scripts/install-local.test.mjs
 ```
 
 Follow the [execution policy](AGENTS.md) for bounded milestones and verification.
-Crate names, configuration formats, and skill names retain `uis` naming for
-compatibility.
+Crates, configuration formats, generated files, and skills use `jaques` naming.

@@ -8,7 +8,7 @@ contract freezing remain separate Phase-0 work.
 
 ## Context
 
-UIS needs safe reviewable mutations before framework generation, Studio, or MCP
+JAQUES needs safe reviewable mutations before framework generation, Studio, or MCP
 can be credible. The full specification requires plan/apply, declared scope,
 hash preconditions, locking, atomic writes, verification, idempotence, and no
 generic shell or filesystem capability. Building a broad generic write API

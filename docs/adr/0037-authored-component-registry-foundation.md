@@ -6,11 +6,11 @@ Accepted as a bounded Phase-10 foundation slice.
 
 ## Decision
 
-UIS defines `uis-component-registry` v1 as a canonical, versioned YAML index
+JAQUES defines `jaques-component-registry` v1 as a canonical, versioned YAML index
 of known component contracts. Each entry records its repository-relative
 contract path and version, lifecycle status, ownership, layer, consumer version
 requirements, and semantic impact roots. The Rust core validates structure and
-deterministic semantics; the CLI exposes read-only `uis component registry
+deterministic semantics; the CLI exposes read-only `jaques component registry
 inspect|validate` routes.
 
 When a caller explicitly supplies contract content in memory, the validator

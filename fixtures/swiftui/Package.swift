@@ -2,22 +2,22 @@
 import PackageDescription
 
 let package = Package(
-    name: "UISSwiftUIFixture",
+    name: "JAQUESSwiftUIFixture",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "UISSwiftUIFixture", targets: ["UISSwiftUIFixture"]),
-        .executable(name: "UISSwiftUIFixtureApp", targets: ["UISSwiftUIFixtureApp"]),
+        .library(name: "JAQUESSwiftUIFixture", targets: ["JAQUESSwiftUIFixture"]),
+        .executable(name: "JAQUESSwiftUIFixtureApp", targets: ["JAQUESSwiftUIFixtureApp"]),
     ],
     targets: [
-        .target(name: "UISSwiftUIFixture", path: "Sources"),
+        .target(name: "JAQUESSwiftUIFixture", path: "Sources"),
         .executableTarget(
-            name: "UISSwiftUIFixtureApp",
-            dependencies: ["UISSwiftUIFixture"],
+            name: "JAQUESSwiftUIFixtureApp",
+            dependencies: ["JAQUESSwiftUIFixture"],
             path: "App"
         ),
         .executableTarget(
-            name: "UISSwiftUIFixtureVerification",
-            dependencies: ["UISSwiftUIFixture"],
+            name: "JAQUESSwiftUIFixtureVerification",
+            dependencies: ["JAQUESSwiftUIFixture"],
             path: "Verification"
         ),
     ]

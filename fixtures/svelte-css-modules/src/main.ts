@@ -1,10 +1,10 @@
-import './uis.presentation.generated.css';
+import './jaques.presentation.generated.css';
 import { mount } from 'svelte';
 import App from './App.svelte';
-import { installUisSvelteDevBridge } from './uis.dev-bridge';
+import { installJaquesSvelteDevBridge } from './jaques.dev-bridge';
 
 if (import.meta.env.DEV) {
-  installUisSvelteDevBridge('web');
+  installJaquesSvelteDevBridge('web');
 }
 
 mount(App, { target: document.getElementById('app')! });

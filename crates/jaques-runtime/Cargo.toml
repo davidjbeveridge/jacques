@@ -1,0 +1,31 @@
+[package]
+name = "jaques-runtime"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+jaques-core = { path = "../jaques-core" }
+jaques-adapter-api = { path = "../jaques-adapter-api" }
+jaques-interop-affinity = { path = "../jaques-interop-affinity" }
+jaques-adapter-conformance = { path = "../jaques-adapter-conformance" }
+jaques-interop-mcp-source = { path = "../jaques-interop-mcp-source" }
+jaques-interop-penpot = { path = "../jaques-interop-penpot" }
+jaques-interop-figma = { path = "../jaques-interop-figma" }
+jaques-types = { path = "../jaques-types" }
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+yaml_serde.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+getrandom.workspace = true
+rustix.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true
+
+[lints]
+workspace = true

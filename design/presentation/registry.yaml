@@ -1,6 +1,6 @@
 schemaVersion: "1.0"
-kind: uis-presentation-registry
-id: uis-presentation
+kind: jaques-presentation-registry
+id: jaques-presentation
 version: 0.1.0
 defaultMode: light
 modes:
@@ -16,7 +16,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --uis-color-canvas
+        customProperty: --jaques-color-canvas
   - id: color.surface
     type: color
     values:
@@ -25,7 +25,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --uis-color-surface
+        customProperty: --jaques-color-surface
   - id: color.text.primary
     type: color
     values:
@@ -34,7 +34,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --uis-color-text-primary
+        customProperty: --jaques-color-text-primary
   - id: color.action.primary
     type: color
     values:
@@ -43,7 +43,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --uis-color-action-primary
+        customProperty: --jaques-color-action-primary
   - id: space.layout.default
     type: dimension
     values:
@@ -51,7 +51,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --uis-space-layout-default
+        customProperty: --jaques-space-layout-default
   - id: space.layout.compact
     type: dimension
     values:
@@ -65,10 +65,10 @@ variables:
     editable: false
     projections:
       css:
-        customProperty: --uis-font-ui
-x-uis:
+        customProperty: --jaques-font-ui
+x-jaques:
   authority: local-registry
   exchangeProfiles:
     - strict-stitch
-    - extended-uis
+    - extended-jaques
     - dtcg-2025.10

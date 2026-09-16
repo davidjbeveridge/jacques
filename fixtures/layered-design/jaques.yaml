@@ -1,0 +1,27 @@
+schemaVersion: "1.0"
+kind: jaques-manifest
+id: layered-design-fixture
+version: 0.1.0
+repository:
+  role: application-system
+  topology: embedded
+design:
+  entryPoints:
+    - DESIGN.md
+    - design/shared.md
+    - apps/web/DESIGN.md
+  surfaceContracts:
+    web: apps/web/DESIGN.md
+policy:
+  profile: jaques
+  releaseChannel: development
+surfaces:
+  - id: web
+    path: apps/web
+    adapter:
+      id: jaques/react-css-modules
+      version: ^0.1
+    capabilityProfile: web-default
+generated: []
+validation:
+  commands: []

@@ -1,10 +1,10 @@
-# UIS: delivery and quota plan
+# JAQUES: delivery and quota plan
 
 ## Objective
 
 First consumer: TradeAssembly Studio, React/Next.js in `webapp/`. Tauri remains
-later desktop scope. Install UIS, adopt it, complete one visible UI iteration,
-then prove reuse in a second project. Full UIS-SPEC.md scope remains committed;
+later desktop scope. Install JAQUES, adopt it, complete one visible UI iteration,
+then prove reuse in a second project. Full JAQUES-SPEC.md scope remains committed;
 this intermediate milestone is not product completion. BUILD-PLAN and release
 ledgers remain traceability references, not repeated per-edit reading material.
 
@@ -14,7 +14,7 @@ User authorized Codex-only execution with renewed quota. Gemini is deferred.
 Mechanical work may fall back from Spark to Luna or Terra when Spark is
 unavailable; use Luna for copy, classification and simple planned code.
 The September 5 quota figures below are historical, not current capacity.
-A0–A3 are complete for local use. Studio now has a redesigned, working Strategy Library; 90 regression tests, three UIS browser tests and four authenticated library tests passed, plus the production frontend build. A4 (second-consumer reuse) is next after user feedback. This does not complete the full product or release certification.
+A0–A3 are complete for local use. Studio now has a redesigned, working Strategy Library; 90 regression tests, three JAQUES browser tests and four authenticated library tests passed, plus the production frontend build. A4 (second-consumer reuse) is next after user feedback. This does not complete the full product or release certification.
 
 ## Capacity and routing
 
@@ -24,8 +24,8 @@ Local configured roles were inspected; global settings remain intact. The
 repository `.codex/config.toml` records Terra High and one Luna Medium worker,
 but the installed CLI doctor still resolves global Astra Medium from this
 directory: project-file activation is not established. Use
-`bash scripts/uis-session.sh` for explicit CLI session overrides. In Codex
-Desktop, a new UIS task needs the equivalent task-level model setting; files
+`bash scripts/jaques-session.sh` for explicit CLI session overrides. In Codex
+Desktop, a new JAQUES task needs the equivalent task-level model setting; files
 do not change this active root. No global override was made.
 The launcher was checked with `doctor --json`: config load passed and resolved
 `gpt-5.6-terra`. The overall doctor has unrelated failures; this is config
@@ -71,10 +71,10 @@ rebuilding completed fixtures.
 |---|---|---|
 | A0 | Preserve original; durable checkout, local Git baseline, adoption branch | Tools |
 | A1 | Next App Router bindings plan/apply/validate; drift refusal; repeated apply unchanged; Vite regression passes | Luna Medium + tests |
-| A2 | Local binary and entry-skill installation; minimal consumer config; usable outside UIS checkout | Tools; Luna only for missing code |
+| A2 | Local binary and entry-skill installation; minimal consumer config; usable outside JAQUES checkout | Tools; Luna only for missing code |
 | A3 | Studio worktree: map variables, migrate one representative screen/shared controls, show behavior and run required consumer gates | Terra decisions, one Luna packet |
-| A4 | Second supported consumer without UIS patches; narrow CI and quickstart | Tools + bounded portability fix |
-| B | UIS Presentation Studio preview/change/save loop through shared Rust/MCP operations | Luna, Terra integration |
+| A4 | Second supported consumer without JAQUES patches; narrow CI and quickstart | Tools + bounded portability fix |
+| B | JAQUES Presentation Studio preview/change/save loop through shared Rust/MCP operations | Luna, Terra integration |
 | C | Complete web and Tauri lifecycle gaps; retain Phase 4A proof and shared scenarios | One platform batch at a time |
 | D1–D3 | React Native, SwiftUI, Compose: one complete native reference, then each platform's real build/interaction/accessibility/package proof | Luna; optional isolated Gemini batch |
 | E | Affinity/Penpot, optional Figma, AI-tool exchanges: actual import/export/round-trip with shared provenance/loss reporting | One integration packet per tool |

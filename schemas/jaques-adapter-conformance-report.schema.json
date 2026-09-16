@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-adapter-conformance-report/1/schema.json",
+  "title": "JAQUES adapter conformance report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "scope", "adapter", "execution", "baselineVerdict", "checks"],
+  "properties": {
+    "schemaVersion": {"const": "jaques-adapter-conformance-report/v1"},
+    "kind": {"const": "jaques-adapter-conformance-report"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "adapter": {"$ref": "#/$defs/adapter"},
+    "execution": {"$ref": "#/$defs/execution"},
+    "baselineVerdict": {"enum": ["nonConformant", "incomplete"]},
+    "checks": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "prefixItems": [
+        {"$ref": "#/$defs/frameworkDetection"},
+        {"$ref": "#/$defs/surfaceRootDetection"},
+        {"$ref": "#/$defs/componentIndexing"},
+        {"$ref": "#/$defs/designSystemOwnershipDetection"},
+        {"$ref": "#/$defs/importBoundaryValidation"},
+        {"$ref": "#/$defs/presentationBindingGeneration"},
+        {"$ref": "#/$defs/developmentPreviewOverrideApplication"},
+        {"$ref": "#/$defs/componentInspection"},
+        {"$ref": "#/$defs/fixturePlanning"},
+        {"$ref": "#/$defs/screenshotPlanning"},
+        {"$ref": "#/$defs/staticValidation"},
+        {"$ref": "#/$defs/frameworkBuildInvocation"},
+        {"$ref": "#/$defs/generatedFileValidation"},
+        {"$ref": "#/$defs/idempotentInstallation"},
+        {"$ref": "#/$defs/safeFailureWhenUnsupported"}
+      ],
+      "items": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"baselineVerdict": {"const": "incomplete"}}},
+      "then": {"properties": {"checks": {"contains": {"properties": {"status": {"const": "notRun"}}, "required": ["status"]}}}}
+    },
+    {
+      "if": {"properties": {"baselineVerdict": {"const": "nonConformant"}}},
+      "then": {"properties": {"checks": {"contains": {"properties": {"status": {"enum": ["failed", "unsupported"]}}, "required": ["status"]}}}}
+    }
+  ],
+  "$defs": {
+    "repoPath": {"type": "string", "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)[A-Za-z0-9._/-]+[^/]$"},
+    "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "surfaceFamily", "hostProfile", "fixtureManifest"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "surfaceFamily": {"enum": ["web", "desktop", "native"]},
+        "hostProfile": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+        "fixtureManifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": {"$ref": "#/$defs/repoPath"},
+            "sha256": {"$ref": "#/$defs/digest"}
+          }
+        }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "descriptorPath", "descriptorSha256", "surface", "framework"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"},
+        "descriptorPath": {"$ref": "#/$defs/repoPath"},
+        "descriptorSha256": {"$ref": "#/$defs/digest"},
+        "surface": {"enum": ["react", "vue", "solid", "svelte", "reactNative", "swiftUi", "compose", "tauri"]},
+        "framework": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "runner", "sideEffects", "hostScan"],
+      "properties": {
+        "mode": {"const": "static-fixture-evaluation"},
+        "runner": {"const": "not-implemented"},
+        "sideEffects": {"const": "none"},
+        "hostScan": {"const": false}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "sha256", "sanitization"],
+      "properties": {
+        "kind": {"const": "filesystemSnapshot"},
+        "path": {"$ref": "#/$defs/repoPath"},
+        "sha256": {"$ref": "#/$defs/digest"},
+        "sanitization": {"const": "notRequired"}
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirement", "status", "evidence"],
+      "properties": {
+        "requirement": {"type": "string"},
+        "status": {"enum": ["passed", "failed", "unsupported", "notRun"]},
+        "evidence": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/evidence"}},
+        "gapReason": {"enum": ["not-implemented", "requires-runtime", "requires-browser", "requires-build-toolchain", "requires-native-toolchain", "outside-current-scope", "not-applicable"]}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "passed"}}}, "then": {"properties": {"evidence": {"minItems": 1}}, "not": {"required": ["gapReason"]}}},
+        {"if": {"properties": {"status": {"enum": ["failed", "unsupported", "notRun"]}}}, "then": {"required": ["gapReason"], "properties": {"evidence": {"maxItems": 0}}}}
+      ]
+    },
+    "frameworkDetection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "framework-detection"}}}]},
+    "surfaceRootDetection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "surface-root-detection"}}}]},
+    "componentIndexing": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "component-indexing"}}}]},
+    "designSystemOwnershipDetection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "design-system-ownership-detection"}}}]},
+    "importBoundaryValidation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "import-boundary-validation"}}}]},
+    "presentationBindingGeneration": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "presentation-binding-generation"}}}]},
+    "developmentPreviewOverrideApplication": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "development-preview-override-application"}}}]},
+    "componentInspection": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "component-inspection"}}}]},
+    "fixturePlanning": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "fixture-planning"}}}]},
+    "screenshotPlanning": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "screenshot-planning"}}}]},
+    "staticValidation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "static-validation"}}}]},
+    "frameworkBuildInvocation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "native-or-framework-build-invocation"}}}]},
+    "generatedFileValidation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "generated-file-validation"}}}]},
+    "idempotentInstallation": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "idempotent-installation"}}}]},
+    "safeFailureWhenUnsupported": {"allOf": [{"$ref": "#/$defs/check"}, {"properties": {"requirement": {"const": "safe-failure-when-unsupported"}}}]}
+  }
+}

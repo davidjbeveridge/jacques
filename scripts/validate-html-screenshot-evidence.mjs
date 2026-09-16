@@ -150,7 +150,7 @@ function loadContract(fixtureRoot) {
   }
   exactKeys(value, ['schemaVersion', 'kind', 'source', 'server', 'viewport', 'dom', 'accessibility'], 'HTML screenshot evidence contract');
   assertion(value.schemaVersion === 1, 'schemaVersion must be 1.');
-  assertion(value.kind === 'uis-html-screenshot-evidence', 'kind must be uis-html-screenshot-evidence.');
+  assertion(value.kind === 'jaques-html-screenshot-evidence', 'kind must be jaques-html-screenshot-evidence.');
 
   exactKeys(value.source, ['descriptor', 'path', 'digest', 'structure'], 'source');
   assertion(value.source.descriptor === htmlDescriptorPath, 'source.descriptor must name the fixed local HTML descriptor.');
@@ -168,10 +168,10 @@ function loadContract(fixtureRoot) {
   return value;
 }
 
-function runUis(arguments_, label) {
+function runJaques(arguments_, label) {
   const result = spawnSync(
     'cargo',
-    ['run', '--offline', '-q', '-p', 'uis-cli', '--', ...arguments_],
+    ['run', '--offline', '-q', '-p', 'jaques-cli', '--', ...arguments_],
     {
       cwd: repositoryRoot,
       encoding: 'utf8',
@@ -189,18 +189,18 @@ function runUis(arguments_, label) {
 }
 
 function validateInputSource(fixtureRoot, contract) {
-  const validation = runUis([
+  const validation = runJaques([
     'design', 'validate', 'html', '--workspace', fixtureRoot,
     '--descriptor', htmlDescriptorPath, '--json',
   ], 'HTML descriptor validation');
   assertion(validation?.operation === 'validate' && validation?.outcome === 'valid', 'HTML descriptor validation did not succeed.');
 
-  const inspection = runUis([
+  const inspection = runJaques([
     'design', 'inspect', 'html', '--workspace', fixtureRoot,
     '--descriptor', htmlDescriptorPath, '--json',
   ], 'HTML descriptor inspection');
   const metadata = inspection?.metadata;
-  assertion(inspection?.schemaVersion === 'uis-html-inspection/v1' && metadata, 'HTML descriptor inspection has no valid metadata.');
+  assertion(inspection?.schemaVersion === 'jaques-html-inspection/v1' && metadata, 'HTML descriptor inspection has no valid metadata.');
   assertion(metadata.path === contract.source.path, 'HTML descriptor inspection returned an unexpected HTML path.');
   assertion(metadata.contentType === 'text/html', 'HTML descriptor inspection returned an unexpected content type.');
   assertion(metadata.digest === contract.source.digest, 'HTML descriptor inspection digest does not match the evidence contract.');
@@ -243,7 +243,7 @@ async function startFixtureServer(source, requestLog) {
 }
 
 function browserExecutable() {
-  const override = process.env.UIS_CHROME_BIN;
+  const override = process.env.JAQUES_CHROME_BIN;
   if (override && existsSync(override) && lstatSync(override).isFile()) return override;
   const cache = join(homedir(), '.cache', 'puppeteer', 'chrome-headless-shell');
   const candidates = [];
@@ -258,7 +258,7 @@ function browserExecutable() {
   if (existsSync(cache)) collect(cache);
   candidates.sort();
   if (candidates.length > 0) return candidates.at(-1);
-  fail('No local Chromium executable found. Set UIS_CHROME_BIN to a local Chromium-family executable.');
+  fail('No local Chromium executable found. Set JAQUES_CHROME_BIN to a local Chromium-family executable.');
 }
 
 async function chromiumDebugPort(chrome, profile, startError) {
@@ -386,7 +386,7 @@ function propertyValue(node, name) {
 }
 
 async function accessibilityNode(client, selector) {
-  const objectGroup = 'uis-html-screenshot-evidence';
+  const objectGroup = 'jaques-html-screenshot-evidence';
   const resolved = await client.send('Runtime.evaluate', {
     expression: `document.querySelector(${JSON.stringify(selector)})`,
     objectGroup,
@@ -485,9 +485,9 @@ function temporaryScreenshotWorkspace(runRoot, screenshot, dimensions) {
   const workspace = join(runRoot, 'screenshot-intake');
   mkdirSync(join(workspace, 'artifacts'), { recursive: true });
   mkdirSync(join(workspace, 'design', 'screenshot'), { recursive: true });
-  writeFileSync(join(workspace, 'ui-system.yaml'), [
+  writeFileSync(join(workspace, 'jaques.yaml'), [
     'schemaVersion: "1.0"',
-    'kind: uis-manifest',
+    'kind: jaques-manifest',
     'id: html-screenshot-evidence-output',
     'version: 0.1.0',
     'repository:',
@@ -496,7 +496,7 @@ function temporaryScreenshotWorkspace(runRoot, screenshot, dimensions) {
     'design:',
     '  entryPoints: []',
     'policy:',
-    '  profile: uis',
+    '  profile: jaques',
     '  releaseChannel: development',
     'surfaces: []',
     'generated: []',
@@ -505,7 +505,7 @@ function temporaryScreenshotWorkspace(runRoot, screenshot, dimensions) {
   writeFileSync(join(workspace, 'artifacts', 'local-capture.png'), screenshot);
   writeFileSync(join(workspace, 'design', 'screenshot', 'local-capture.screenshot.yaml'), [
     'schemaVersion: 1',
-    'kind: uis-screenshot-intake',
+    'kind: jaques-screenshot-intake',
     'screenshot:',
     '  path: artifacts/local-capture.png',
     '  format: png',
@@ -522,18 +522,18 @@ function temporaryScreenshotWorkspace(runRoot, screenshot, dimensions) {
 function validateTemporaryScreenshot(runRoot, screenshot, dimensions) {
   const workspace = temporaryScreenshotWorkspace(runRoot, screenshot, dimensions);
   const descriptor = 'design/screenshot/local-capture.screenshot.yaml';
-  const validation = runUis([
+  const validation = runJaques([
     'design', 'validate', 'screenshot', '--workspace', workspace,
     '--descriptor', descriptor, '--json',
   ], 'Temporary screenshot descriptor validation');
   assertion(validation?.operation === 'validate' && validation?.outcome === 'valid', 'Temporary screenshot descriptor validation did not succeed.');
-  const inspection = runUis([
+  const inspection = runJaques([
     'design', 'inspect', 'screenshot', '--workspace', workspace,
     '--descriptor', descriptor, '--json',
   ], 'Temporary screenshot descriptor inspection');
   const metadata = inspection?.metadata;
   assertion(
-    inspection?.schemaVersion === 'uis-screenshot-inspection/v1'
+    inspection?.schemaVersion === 'jaques-screenshot-inspection/v1'
       && metadata?.path === 'artifacts/local-capture.png'
       && metadata.format === 'png'
       && metadata.digest === digest(screenshot)
@@ -572,7 +572,7 @@ export async function validateHtmlScreenshotEvidence({ fixtureRoot = canonicalFi
   assertion(process.platform !== 'win32', 'This bounded source-intake fixture requires the Unix HTML/screenshot readers.');
   const contract = loadContract(fixtureRoot);
   const source = validateInputSource(fixtureRoot, contract);
-  const runRoot = mkdtempSync(join(tmpdir(), 'uis-html-screenshot-evidence-'));
+  const runRoot = mkdtempSync(join(tmpdir(), 'jaques-html-screenshot-evidence-'));
   let server;
   let chrome;
   let client;
@@ -674,7 +674,7 @@ export async function validateHtmlScreenshotEvidence({ fixtureRoot = canonicalFi
     client.assertHealthy();
     assertion(consoleFailures.length === 0, 'Local static fixture emitted browser console failures.');
     return {
-      schemaVersion: 'uis-html-screenshot-evidence/v1',
+      schemaVersion: 'jaques-html-screenshot-evidence/v1',
       source: { digest: contract.source.digest, descriptorValidated: true },
       viewport: contract.viewport,
       dom: contract.dom,

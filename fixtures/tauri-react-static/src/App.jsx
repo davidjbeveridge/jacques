@@ -35,22 +35,22 @@ export function App() {
   return (
     <main
       className={styles.fixtureShell}
-      data-uis-token="color.action.primary"
-      data-uis-variant="default"
-      data-uis-state="ready"
+      data-jaques-token="color.action.primary"
+      data-jaques-variant="default"
+      data-jaques-state="ready"
     >
-      <h1>UIS Tauri React fixture</h1>
+      <h1>JAQUES Tauri React fixture</h1>
       <p>Deterministic Vite frontend fixture.</p>
       <section
         className={styles.behaviorFrame}
-        data-uis-behavior-frame
-        data-uis-frame-border="2px"
+        data-jaques-behavior-frame
+        data-jaques-frame-border="2px"
         aria-label="Scoped frame, 2 pixel border"
       >
         <button
-          id="uis-tauri-controlled-toggle"
+          id="jaques-tauri-controlled-toggle"
           type="button"
-          data-uis-controlled-toggle
+          data-jaques-controlled-toggle
           aria-label="Toggle controlled state"
           aria-pressed={controlled}
           onClick={() => {
@@ -61,33 +61,33 @@ export function App() {
           Controlled: {controlled ? 'on' : 'off'}
         </button>
         <input
-          id="uis-tauri-uncontrolled-input"
-          data-uis-uncontrolled-input
+          id="jaques-tauri-uncontrolled-input"
+          data-jaques-uncontrolled-input
           ref={uncontrolledInputRef}
           defaultValue="seed"
           aria-label="Uncontrolled value"
         />
         <ChildAction onAction={() => setChildEvents((current) => current + 1)} />
-        <span data-uis-slot-content>Shared slot content</span>
+        <span data-jaques-slot-content>Shared slot content</span>
         <output
-          data-uis-controlled-status
+          data-jaques-controlled-status
           role="status"
           aria-live="polite"
           aria-atomic="true"
         >
           <span>Controlled state: {controlled ? 'on' : 'off'}</span>
         </output>
-        <output data-uis-event-count>Child events: {childEvents}</output>
+        <output data-jaques-event-count>Child events: {childEvents}</output>
       </section>
       <button
-        id="uis-tauri-webview-activate"
+        id="jaques-tauri-webview-activate"
         type="button"
         aria-label="Activate Tauri bridge"
         onClick={activateNativeBridge}
       >
         Activate Tauri bridge
       </button>
-      <p id="uis-tauri-webview-status" aria-live="polite">
+      <p id="jaques-tauri-webview-status" aria-live="polite">
         Bridge status: {bridgeStatus}
       </p>
     </main>
@@ -96,7 +96,7 @@ export function App() {
 
 function ChildAction({ onAction }) {
   return (
-    <button type="button" id="uis-tauri-child-action" data-uis-child-action onClick={onAction}>
+    <button type="button" id="jaques-tauri-child-action" data-jaques-child-action onClick={onAction}>
       Child action
     </button>
   );

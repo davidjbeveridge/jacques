@@ -1,5 +1,5 @@
 schemaVersion: "1.1"
-kind: uis-presentation-registry
+kind: jaques-presentation-registry
 id: semantic-runtime-projection
 version: 0.1.0
 defaultMode: light

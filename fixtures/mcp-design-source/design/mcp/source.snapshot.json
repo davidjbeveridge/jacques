@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "kind": "uis-mcp-design-source-snapshot",
+  "kind": "jaques-mcp-design-source-snapshot",
   "provider": {"id": "redacted-provider", "version": "1.0"},
   "upstream": {"sourceRefSha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
   "capture": {"method": "resource", "protocolRevision": "2025-01", "capturedAt": "2026-08-27T12:34:56Z"},

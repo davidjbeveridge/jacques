@@ -1,37 +1,63 @@
 {
-  "schemaVersion": "uis-phase-4a-receipt/v1",
-  "kind": "uis-phase-4a-receipt",
+  "schemaVersion": "jaques-phase-4a-receipt/v1",
+  "kind": "jaques-phase-4a-receipt",
   "target": "react-vite",
-  "adapter": { "id": "uis/react", "version": "0.1.0" },
+  "adapter": {
+    "id": "jaques/react",
+    "version": "0.1.0"
+  },
   "surface": "web",
   "fixture": {
     "id": "react-vite",
     "root": "fixtures/react-vite-bindings",
-    "inputDigest": "sha256:af83988830a0620c67189a7a7e38ea6acf18f8c76398f54a5a29bbf6d40dbe77"
+    "inputDigest": "sha256:12cfecb04944168ac33eb2690f2abb4ee94436adbdb95fa2eb66a4f49636e8a2"
   },
   "execution": {
     "commandId": "phase-4a.receipt.react-vite.v1",
     "command": "bash scripts/validate-react-vite-ssr-fixture.sh",
     "runner": "scripts/validate-react-vite-ssr-fixture.sh",
-    "runnerSha256": "sha256:0a4b3e0e209a704b2c8b9bced00f3b0c49353e8e0d34c514322149e36b50d6ec",
+    "runnerSha256": "sha256:42afdf20657d0c7785df116d70f8e27172f6a70ab5ea0485bfaee5cd7fea89e1",
     "hostProfile": "vite",
     "runtimeEvidence": {
-      "result": { "schemaVersion": "uis-phase-4a-runtime-result/v1", "target": "react-vite", "runId": "d58e35dd61a13cd915857504e4a2c8fb", "outcome": "passed" },
-      "resultTranscriptSha256": "sha256:7bc73edd1d13c62c67661fa93c9da3b6be30f1e93898bb30bcd426b6b78a8fb8",
+      "result": {
+        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "target": "react-vite",
+        "runId": "c3c3c2a1a972060136db9d1dc5e28505",
+        "outcome": "passed"
+      },
+      "resultTranscriptSha256": "sha256:67dc3ce349df50b5cba35e9efe7999713331fb778529c6e9c0b41938807d5806",
       "hostPlatform": "darwin"
     }
   },
   "commonContract": {
-    "semantic-token-variant-state": { "status": "passed" },
-    "controlled-toggle-input-retention": { "status": "passed" },
-    "child-slot-event": { "status": "passed" },
-    "css-modules-frame": { "status": "passed" },
-    "keyboard-accessible-control": { "status": "passed" },
-    "keyboard-enter": { "status": "passed" },
-    "keyboard-space": { "status": "passed" }
+    "semantic-token-variant-state": {
+      "status": "passed"
+    },
+    "controlled-toggle-input-retention": {
+      "status": "passed"
+    },
+    "child-slot-event": {
+      "status": "passed"
+    },
+    "css-modules-frame": {
+      "status": "passed"
+    },
+    "keyboard-accessible-control": {
+      "status": "passed"
+    },
+    "keyboard-enter": {
+      "status": "passed"
+    },
+    "keyboard-space": {
+      "status": "passed"
+    }
   },
   "keyboardCapability": "supported",
-  "platformCapabilities": { "darwin": "supported", "linux": "supported", "win32": "unsupported" },
+  "platformCapabilities": {
+    "darwin": "supported",
+    "linux": "supported",
+    "win32": "unsupported"
+  },
   "targetResult": {
     "status": "passed",
     "verifier": "scripts/validate-react-vite-ssr-fixture.sh"

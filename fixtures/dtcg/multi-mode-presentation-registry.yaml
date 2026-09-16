@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: uis-presentation-registry
+kind: jaques-presentation-registry
 id: dtcg-multi-mode
 version: 0.1.0
 defaultMode: light

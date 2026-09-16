@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-html-intake.schema.json",
+  "title": "JAQUES HTML intake v1",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "html"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"const": "jaques-html-intake"},
+    "html": {"type": "object", "required": ["path", "contentType", "digest"], "properties": {"path": {"type": "string"}, "contentType": {"const": "text/html"}, "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}, "patternProperties": {"^x-": {}}, "additionalProperties": false}
+  },
+  "patternProperties": {"^x-": {}},
+  "additionalProperties": false
+}

@@ -11,21 +11,21 @@ import { join, resolve, sep } from 'node:path';
 
 const workspaceRoot = resolve(import.meta.dirname, '..');
 const fixtureSource = join(workspaceRoot, 'fixtures/tauri-react-static');
-const productName = 'UIS Tauri React Static Fixture';
-const nativeBinaryName = 'uis-tauri-react-fixture';
+const productName = 'JAQUES Tauri React Static Fixture';
+const nativeBinaryName = 'jaques-tauri-react-fixture';
 const initialWindowTitle = productName;
-const webviewActionWindowTitle = 'UIS Tauri React Fixture — webview action active';
-const activatedWindowTitle = 'UIS Tauri React Fixture — native menu active';
-const inputRetentionVerifiedWindowTitle = 'UIS Tauri React Fixture — uncontrolled input retained';
+const webviewActionWindowTitle = 'JAQUES Tauri React Fixture — webview action active';
+const activatedWindowTitle = 'JAQUES Tauri React Fixture — native menu active';
+const inputRetentionVerifiedWindowTitle = 'JAQUES Tauri React Fixture — uncontrolled input retained';
 const initialBridgeStatus = 'Ready for native bridge';
 const acknowledgedBridgeStatus = 'Native bridge acknowledged';
-const runtimeRunId = process.env.UIS_PHASE_4A_RUNTIME_RUN_ID;
+const runtimeRunId = process.env.JAQUES_PHASE_4A_RUNTIME_RUN_ID;
 if (runtimeRunId !== undefined && !/^[0-9a-f]{32}$/.test(runtimeRunId)) {
-  throw new Error('UIS_PHASE_4A_RUNTIME_RUN_ID must be exactly 32 lowercase hexadecimal characters.');
+  throw new Error('JAQUES_PHASE_4A_RUNTIME_RUN_ID must be exactly 32 lowercase hexadecimal characters.');
 }
 function emitRuntimeResult() {
   if (runtimeRunId === undefined) return;
-  process.stdout.write(`UIS_PHASE_4A_RUNTIME_RESULT ${JSON.stringify({ schemaVersion: 'uis-phase-4a-runtime-result/v1', target: 'tauri-react', runId: runtimeRunId, outcome: 'passed' })}\n`);
+  process.stdout.write(`JAQUES_PHASE_4A_RUNTIME_RESULT ${JSON.stringify({ schemaVersion: 'jaques-phase-4a-runtime-result/v1', target: 'tauri-react', runId: runtimeRunId, outcome: 'passed' })}\n`);
 }
 let runRoot;
 let appPath;
@@ -111,17 +111,17 @@ function verifyStaticFixtureContract() {
   const styles = readFileSync(join(fixtureSource, 'src/App.module.css'), 'utf8');
   const requiredAppMarkers = [
     "import styles from './App.module.css';",
-    'data-uis-token="color.action.primary"',
-    'data-uis-variant="default"',
-    'data-uis-state="ready"',
-    'data-uis-controlled-toggle',
-    'data-uis-uncontrolled-input',
+    'data-jaques-token="color.action.primary"',
+    'data-jaques-variant="default"',
+    'data-jaques-state="ready"',
+    'data-jaques-controlled-toggle',
+    'data-jaques-uncontrolled-input',
     'ref={uncontrolledInputRef}',
     'defaultValue="seed"',
     "invoke('record_input_retention'",
-    'data-uis-child-action',
-    'data-uis-slot-content',
-    'data-uis-frame-border="2px"',
+    'data-jaques-child-action',
+    'data-jaques-slot-content',
+    'data-jaques-frame-border="2px"',
     'role="status"',
     'aria-live="polite"',
     'aria-atomic="true"',
@@ -129,13 +129,13 @@ function verifyStaticFixtureContract() {
   for (const marker of requiredAppMarkers) {
     if (!app.includes(marker)) throw new Error(`Tauri common fixture marker is absent: ${marker}`);
   }
-  if (!/--uis-color-action-primary\s*:\s*[^;{}]+;/.test(styles)) {
+  if (!/--jaques-color-action-primary\s*:\s*[^;{}]+;/.test(styles)) {
     throw new Error('Tauri common fixture does not declare the color.action.primary token.');
   }
-  if (!/\.behaviorFrame\s*\{[^{}]*\bborder:\s*2px\s+solid\s+var\(\s*--uis-color-action-primary\s*\)\s*;[^{}]*\}/.test(styles)) {
+  if (!/\.behaviorFrame\s*\{[^{}]*\bborder:\s*2px\s+solid\s+var\(\s*--jaques-color-action-primary\s*\)\s*;[^{}]*\}/.test(styles)) {
     throw new Error('Tauri common fixture does not use color.action.primary for the scoped 2px semantic frame.');
   }
-  if (!/<section\b(?=[^>]*\bclassName=\{\s*styles\.behaviorFrame\s*\})(?=[^>]*\bdata-uis-behavior-frame\b)[^>]*>/.test(app)) {
+  if (!/<section\b(?=[^>]*\bclassName=\{\s*styles\.behaviorFrame\s*\})(?=[^>]*\bdata-jaques-behavior-frame\b)[^>]*>/.test(app)) {
     throw new Error('Tauri common fixture does not assign the behaviorFrame CSS-module class to its behavior frame.');
   }
   const native = readFileSync(join(fixtureSource, 'src-tauri/src/main.rs'), 'utf8');
@@ -177,7 +177,7 @@ const verifyInitialWindowMenuAndWebView = (pid) => applescript(
       if (name of window 1) is not expectedTitle then error "unexpected fixture window title"
       if not (exists menu bar item processName of menu bar 1) then error "fixture application menu is not visible"
       tell menu bar item processName of menu bar 1
-        if not (exists menu item "About UIS Fixture" of menu 1) then error "fixture menu action is absent"
+        if not (exists menu item "About JAQUES Fixture" of menu 1) then error "fixture menu action is absent"
       end tell
       set windowContents to entire contents of window 1
       set bridgeButtons to {}
@@ -197,7 +197,7 @@ const verifyInitialWindowMenuAndWebView = (pid) => applescript(
             try
               set candidateDescription to description of candidate
             end try
-            if candidateIdentifier is "uis-tauri-webview-activate" or candidateName is "Activate Tauri bridge" or candidateDescription is "Activate Tauri bridge" then set end of bridgeButtons to candidate
+            if candidateIdentifier is "jaques-tauri-webview-activate" or candidateName is "Activate Tauri bridge" or candidateDescription is "Activate Tauri bridge" then set end of bridgeButtons to candidate
           end if
         end try
         try
@@ -240,7 +240,7 @@ function activateWebViewBridge(pid) {
             try
               set candidateDescription to description of candidate
             end try
-            if candidateIdentifier is "uis-tauri-webview-activate" or candidateName is "Activate Tauri bridge" or candidateDescription is "Activate Tauri bridge" then set end of bridgeButtons to candidate
+            if candidateIdentifier is "jaques-tauri-webview-activate" or candidateName is "Activate Tauri bridge" or candidateDescription is "Activate Tauri bridge" then set end of bridgeButtons to candidate
           end if
         end try
       end repeat
@@ -282,8 +282,8 @@ const verifyCommonFixtureInitialState = (pid) => applescript(
             try
               set candidateDescription to description of candidate
             end try
-            if candidateIdentifier is "uis-tauri-controlled-toggle" or candidateName is "Toggle controlled state" or candidateName is "Controlled: off" or candidateName is "Controlled: on" or candidateDescription is "Toggle controlled state" then set controlledToggle to candidate
-            if candidateIdentifier is "uis-tauri-child-action" or candidateName is "Child action" or candidateDescription is "Child action" then set childAction to candidate
+            if candidateIdentifier is "jaques-tauri-controlled-toggle" or candidateName is "Toggle controlled state" or candidateName is "Controlled: off" or candidateName is "Controlled: on" or candidateDescription is "Toggle controlled state" then set controlledToggle to candidate
+            if candidateIdentifier is "jaques-tauri-child-action" or candidateName is "Child action" or candidateDescription is "Child action" then set childAction to candidate
           end if
           if (role of candidate) is "AXTextField" then
             set candidateIdentifier to ""
@@ -298,7 +298,7 @@ const verifyCommonFixtureInitialState = (pid) => applescript(
             try
               set candidateDescription to description of candidate
             end try
-            if candidateIdentifier is "uis-tauri-uncontrolled-input" or candidateName is "Uncontrolled value" or candidateDescription is "Uncontrolled value" then set inputField to candidate
+            if candidateIdentifier is "jaques-tauri-uncontrolled-input" or candidateName is "Uncontrolled value" or candidateDescription is "Uncontrolled value" then set inputField to candidate
           end if
           try
             if value of candidate is "Shared slot content" then set slotFound to true
@@ -439,7 +439,7 @@ function activateNativeMenuAction(pid) {
     if (unix id of fixtureProcess) is not targetPID then error "fixture process identity does not match the temporary app"
     tell fixtureProcess
       tell menu bar item processName of menu bar 1
-        click menu item "About UIS Fixture" of menu 1
+        click menu item "About JAQUES Fixture" of menu 1
       end tell
     end tell
   end tell
@@ -499,7 +499,7 @@ process.once('SIGTERM', () => exitForSignal('SIGTERM'));
 let failure;
 try {
   verifyStaticFixtureContract();
-  runRoot = mkdtempSync(join(tmpdir(), 'uis-tauri-react-runtime-'));
+  runRoot = mkdtempSync(join(tmpdir(), 'jaques-tauri-react-runtime-'));
   const fixtureCopy = join(runRoot, 'fixture');
   cpSync(fixtureSource, fixtureCopy, {
     recursive: true,

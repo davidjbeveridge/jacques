@@ -1,0 +1,107 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "jaques-lockfile",
+  "workspace": {
+    "id": "semantic-runtime-projection",
+    "version": "0.1.0",
+    "manifestDigest": "0a88c2751d06516573b184b1a34e86cd89f2e2d478dcbfec132173238d053e10"
+  },
+  "resolvedSystems": [
+    {
+      "id": "semantic-runtime-projection",
+      "version": "0.1.0",
+      "source": "self-system"
+    }
+  ],
+  "resolvedRepositories": [
+    {
+      "id": "semantic-runtime-projection",
+      "role": "application-system",
+      "topology": "monorepo",
+      "source": "self-repository"
+    }
+  ],
+  "packageVersions": [],
+  "contractVersions": {
+    "manifest": "1.1",
+    "presentationRegistry": "1.1"
+  },
+  "adapterVersions": [
+    {
+      "surfaceId": "compose-android",
+      "adapterId": "jaques/compose",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "react-native",
+      "adapterId": "jaques/react-native",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "react-web",
+      "adapterId": "jaques/react-css-modules",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "solid-web",
+      "adapterId": "jaques/solid-css-modules",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "svelte-web",
+      "adapterId": "jaques/svelte-css-modules",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "swiftui-ios",
+      "adapterId": "jaques/swiftui",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "vue-web",
+      "adapterId": "jaques/vue-css-modules",
+      "versionRequirement": "^0.1"
+    }
+  ],
+  "brandSnapshot": {
+    "path": "brand-snapshot.yaml",
+    "hash": "1da61c9160cab7366f96ded1ab35855238a390e8353facb5ccf634488347683e"
+  },
+  "presentationRegistry": {
+    "path": "presentation-registry.yaml",
+    "schemaVersion": "1.1",
+    "digest": "f18adfcc7c2980e25ae65c03df45587d9110e721fd01b8a60d7038afa74fe2be"
+  },
+  "consumerRelationships": [],
+  "compatibleSurfaceVersions": [
+    {
+      "surfaceId": "compose-android",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "react-native",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "react-web",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "solid-web",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "svelte-web",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "swiftui-ios",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "vue-web",
+      "versionRequirement": "=0.1.0"
+    }
+  ],
+  "lastSuccessfulSynchronization": null
+}

@@ -6,19 +6,19 @@ Accepted for a narrow Phase-3 regression foundation.
 
 ## Decision
 
-UIS adds a checked-in, versioned, closed MCP transcript corpus exercised only
-through the existing in-memory `uis-mcp` stdio server and optional injected
+JAQUES adds a checked-in, versioned, closed MCP transcript corpus exercised only
+through the existing in-memory `jaques-mcp` stdio server and optional injected
 `PreviewSession`. The harness compares complete expected JSON-RPC responses in
 order after recursive object-key canonicalization. It validates its own corpus
 as bounded, duplicate-free closed JSON before it drives any server behavior.
 
-Workspace failures now return only the fixed `UIS-MCP-WORKSPACE` category. They
+Workspace failures now return only the fixed `JAQUES-MCP-WORKSPACE` category. They
 must not serialize runtime filesystem or operating-system error text through
 MCP.
 
 Workspace and graph inspection serialize a fixed allowlisted manifest
 projection, never the preservation-oriented typed manifest directly. Runtime
-root/manifest paths, vendor or UIS extension values, and declared validation
+root/manifest paths, vendor or JAQUES extension values, and declared validation
 commands are therefore not part of MCP output.
 
 ## Consequences

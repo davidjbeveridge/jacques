@@ -2,13 +2,13 @@
 
 ## Decision
 
-Add `uis-change-plan` v1 for one manifest-declared UTF-8 `DESIGN.md`
+Add `jaques-change-plan` v1 for one manifest-declared UTF-8 `DESIGN.md`
 replacement. Planning produces a canonical, content-addressed plan that binds
 the selected change packet, manifest, optional presentation registry, current
 target bytes, requested replacement bytes, and one typed `ChangeSet`.
 
 Apply accepts only a plan whose exact bytes and packet are material references
-in an `accepted` `uis-review-bundle`, resolved through `uis-review-evidence`.
+in an `accepted` `jaques-review-bundle`, resolved through `jaques-review-evidence`.
 Selected input reads are workspace-relative and no-follow. The apply path
 rechecks mutable manifest/registry/target state inside its worktree-local lock
 before its existing atomic replacement.

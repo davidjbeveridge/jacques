@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "UIS Tauri React Static Fixture",
+  "productName": "JAQUES Tauri React Static Fixture",
   "version": "0.0.0",
-  "identifier": "com.example.uis.tauri.fixture",
+  "identifier": "com.example.jaques.tauri.fixture",
   "build": {
     "beforeBuildCommand": "npm run build",
     "beforeDevCommand": "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
@@ -21,7 +21,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "UIS Tauri React Static Fixture",
+        "title": "JAQUES Tauri React Static Fixture",
         "width": 960,
         "height": 720,
         "resizable": true

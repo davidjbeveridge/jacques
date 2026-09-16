@@ -6,14 +6,14 @@ it does not rewrite components, configure Next.js, start a server, or provide
 a Next.js live-preview bridge. `src/app` is outside this initial increment.
 
 For TradeAssembly Studio the intended manifest surface is `webapp`, the adapter
-is `uis/react`, and its generated root is `webapp/app`. The root layout must
-side-effect import `./uis.presentation.generated.css`. Adoption must establish
+is `jaques/react`, and its generated root is `webapp/app`. The root layout must
+side-effect import `./jaques.presentation.generated.css`. Adoption must establish
 the manifest and presentation registry before these commands can work.
 
 ```sh
-uis generate next-bindings plan --workspace /path/to/consumer --surface web --json > next-plan.json
-uis generate next-bindings apply --workspace /path/to/consumer --plan-file next-plan.json --json
-uis generate next-bindings validate --workspace /path/to/consumer --surface web --json
+jaques generate next-bindings plan --workspace /path/to/consumer --surface web --json > next-plan.json
+jaques generate next-bindings apply --workspace /path/to/consumer --plan-file next-plan.json --json
+jaques generate next-bindings validate --workspace /path/to/consumer --surface web --json
 ```
 
 The existing safe writer checks declared ownership, source/target drift, and

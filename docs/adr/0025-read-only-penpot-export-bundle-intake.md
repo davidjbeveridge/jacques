@@ -6,7 +6,7 @@ Accepted as a bounded foundation.
 
 ## Decision
 
-UIS will accept an explicitly selected, repository-relative Penpot export
+JAQUES will accept an explicitly selected, repository-relative Penpot export
 bundle sidecar and inspect it locally. The Penpot JSON export remains
 semantically opaque; the intake checks bounded JSON syntax, the sidecar shape,
 safe bounded paths, optional SHA-256
@@ -16,11 +16,11 @@ node, and provider extension identifiers.
 The canonical interface is:
 
 ```text
-uis design inspect penpot --workspace <dir> --bundle <path> [--json]
-uis design validate penpot --workspace <dir> --bundle <path> [--json]
+jaques design inspect penpot --workspace <dir> --bundle <path> [--json]
+jaques design validate penpot --workspace <dir> --bundle <path> [--json]
 ```
 
-The nested `uis design penpot inspect|validate` forms remain compatibility
+The nested `jaques design penpot inspect|validate` forms remain compatibility
 aliases.
 
 The foundation is strictly read-only and offline. It performs no network

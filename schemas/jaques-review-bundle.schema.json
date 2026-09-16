@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jaques.dev/schemas/jaques-review-bundle/1.0/schema.json",
+  "title": "JAQUES review bundle",
+  "description": "Authored references and metadata for UI-change review material. This schema does not generate, capture, inspect, or attest to referenced material.",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "id", "version", "title", "changePacket", "implementationPlan", "codeDiff", "presentationDiff", "componentContractDiff", "beforeScreenshots", "afterScreenshots", "visualDiffs", "accessibilityReport", "overflowReport", "contentQualityReport", "responsiveReport", "consumerImpactReport", "externalSkillFindings", "finalVerdict"],
+  "properties": {
+    "schemaVersion": { "enum": ["1.0", "1.1"] },
+    "kind": { "const": "jaques-review-bundle" },
+    "id": { "$ref": "#/$defs/id" },
+    "version": { "$ref": "#/$defs/semver" },
+    "title": { "$ref": "#/$defs/text" },
+    "workspaceManifest": { "$ref": "#/$defs/workspaceManifest" },
+    "policyDeviations": { "$ref": "#/$defs/policyDeviations" },
+    "changePacket": { "$ref": "#/$defs/artifact" },
+    "implementationPlan": { "$ref": "#/$defs/artifact" },
+    "codeDiff": { "$ref": "#/$defs/artifact" },
+    "presentationDiff": { "$ref": "#/$defs/artifact" },
+    "componentContractDiff": { "$ref": "#/$defs/artifact" },
+    "beforeScreenshots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/screenshot" } },
+    "afterScreenshots": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/screenshot" } },
+    "visualDiffs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/visualDiff" } },
+    "accessibilityReport": { "$ref": "#/$defs/artifact" },
+    "overflowReport": { "$ref": "#/$defs/artifact" },
+    "contentQualityReport": { "$ref": "#/$defs/artifact" },
+    "responsiveReport": { "$ref": "#/$defs/artifact" },
+    "consumerImpactReport": { "$ref": "#/$defs/artifact" },
+    "externalSkillFindings": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+    "finalVerdict": { "$ref": "#/$defs/verdict" },
+    "x-jaques": { "$ref": "#/$defs/extensions" },
+    "x-vendor": { "$ref": "#/$defs/extensions" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": "1.0" } }, "required": ["schemaVersion"] },
+      "then": { "not": { "anyOf": [{ "required": ["workspaceManifest"] }, { "required": ["policyDeviations"] }] } }
+    },
+    {
+      "if": { "properties": { "schemaVersion": { "const": "1.1" } }, "required": ["schemaVersion"] },
+      "then": { "required": ["workspaceManifest", "policyDeviations"] }
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*).*$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "artifact": { "type": "object", "required": ["id", "path", "description"], "properties": { "id": { "$ref": "#/$defs/id" }, "path": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" } }, "additionalProperties": false },
+    "workspaceManifest": { "type": "object", "required": ["id", "path", "description"], "properties": { "id": { "const": "workspace-manifest" }, "path": { "const": "jaques.yaml" }, "description": { "const": "Authored workspace manifest containing declared policy deviations." } }, "additionalProperties": false },
+    "policyDeviations": { "type": "object", "required": ["schemaVersion", "policyId", "items"], "properties": { "schemaVersion": { "const": "jaques-policy-deviations/v1" }, "policyId": { "const": "strict-simple" }, "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/policyDeviation" } } }, "additionalProperties": false },
+    "policyDeviation": { "type": "object", "required": ["id", "ruleId", "surfaceIds", "reason"], "properties": { "id": { "$ref": "#/$defs/id" }, "ruleId": { "enum": ["strict-simple.tailwind", "strict-simple.shadcn-ui", "strict-simple.panda-css", "strict-simple.park-ui", "strict-simple.mantine", "strict-simple.material-ui-public-architecture", "strict-simple.chakra-ui", "strict-simple.ant-design", "strict-simple.prime-react", "strict-simple.fluent-ui-public-architecture", "strict-simple.runtime-css-in-js", "strict-simple.sx-props", "strict-simple.utility-class-strings", "strict-simple.generic-style-prop-systems", "strict-simple.generic-box-components", "strict-simple.generalized-theme-engines", "strict-simple.direct-private-library-imports", "strict-simple.arbitrary-polymorphic-component-props"] }, "surfaceIds": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }, "reason": { "$ref": "#/$defs/text" } }, "additionalProperties": false },
+    "screenshot": { "type": "object", "required": ["id", "comparisonId", "path", "description"], "properties": { "id": { "$ref": "#/$defs/id" }, "comparisonId": { "$ref": "#/$defs/id" }, "path": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" } }, "additionalProperties": false },
+    "visualDiff": { "type": "object", "required": ["id", "beforeScreenshotId", "afterScreenshotId", "path", "description"], "properties": { "id": { "$ref": "#/$defs/id" }, "beforeScreenshotId": { "$ref": "#/$defs/id" }, "afterScreenshotId": { "$ref": "#/$defs/id" }, "path": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" } }, "additionalProperties": false },
+    "verdict": { "type": "object", "required": ["status", "rationale"], "properties": { "status": { "enum": ["pending", "accepted", "changes-requested"] }, "rationale": { "$ref": "#/$defs/text" } }, "additionalProperties": false },
+    "extensionMetadata": { "type": "object", "required": ["note"], "properties": { "note": { "$ref": "#/$defs/text" }, "references": { "type": "array", "items": { "$ref": "#/$defs/text" } }, "tags": { "type": "array", "items": { "$ref": "#/$defs/id" } } }, "additionalProperties": false },
+    "extensions": { "type": "object", "additionalProperties": { "$ref": "#/$defs/extensionMetadata" } }
+  }
+}

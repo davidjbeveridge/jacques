@@ -1,0 +1,68 @@
+schemaVersion: "1.1"
+kind: jaques-manifest
+id: graph-workspace
+version: 1.0.0
+repository:
+  role: mixed
+  topology: monorepo
+repositories:
+  - id: design-repo
+    role: design-system
+    topology: monorepo
+    location:
+      type: workspace
+      path: packages/design
+  - id: remote-repo
+    role: mixed
+    topology: microfrontend
+    location:
+      type: workspace
+      path: apps/remotes
+systems:
+  - id: primitives
+    kind: design-contract
+    version: 1.2.0
+    repository: design-repo
+    location:
+      type: workspace
+      path: packages/design/contracts
+  - id: ui-kit
+    kind: design-system
+    version: 1.3.0
+    repository: design-repo
+    location:
+      type: workspace
+      path: packages/design/ui
+    dependencies:
+      - system: primitives
+        version: ^1.2
+design:
+  entryPoints:
+    - DESIGN.md
+  registry: presentation-registry.yaml
+  brandSnapshot: brand-snapshot.yaml
+policy:
+  profile: jaques
+  releaseChannel: development
+surfaces:
+  - id: web
+    path: apps/web
+    adapter:
+      id: jaques/react-css-modules
+      version: ^0.1
+    capabilityProfile: web-default
+    consumes:
+      - system: ui-kit
+        version: ^1.3
+  - id: remote
+    path: apps/remotes/catalog
+    adapter:
+      id: jaques/vue-css-modules
+      version: ^0.1
+    capabilityProfile: web-default
+    consumes:
+      - system: primitives
+        version: ^1.2
+generated: []
+validation:
+  commands: []

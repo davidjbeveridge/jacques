@@ -23,13 +23,13 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const maxFileBytes = 256 * 1024;
 const maxTreeBytes = 1024 * 1024;
 const canonicalSkills = [
-  'interface-system',
-  'bootstrap-ui-system',
-  'design-ui-change',
-  'plan-ui-change',
-  'implement-ui-change',
-  'evolve-ui-system',
-  'review-ui-change',
+  'jaques',
+  'jaques-bootstrap',
+  'jaques-design',
+  'jaques-plan',
+  'jaques-implement',
+  'jaques-evolve',
+  'jaques-review',
 ];
 
 function fail(message) {
@@ -109,8 +109,8 @@ function assertList(actual, expected, label) {
   }
 }
 
-function runUis(commandArguments) {
-  const run = spawnSync('cargo', ['run', '--locked', '-q', '-p', 'uis-cli', '--', ...commandArguments], {
+function runJaques(commandArguments) {
+  const run = spawnSync('cargo', ['run', '--locked', '-q', '-p', 'jaques-cli', '--', ...commandArguments], {
     cwd: root,
     encoding: 'utf8',
     env: { PATH: process.env.PATH ?? '' },
@@ -140,7 +140,7 @@ function assertEvaluationMapping(mapping, expectedScenario, expectedRoutes) {
   const bytes = safeRead(absolute(mapping.source));
   assertEqual(digest(bytes), mapping.sha256, `evaluation digest ${mapping.source}`);
   const source = bytes.toString('utf8');
-  assertEqual(/entrySkill: interface-system/.test(source), true, 'evaluation entry skill');
+  assertEqual(/entrySkill: jaques/.test(source), true, 'evaluation entry skill');
   assertEqual(/mutationAuthority: approved/.test(source), true, 'evaluation mutation authority');
   let previous = -1;
   for (const route of expectedRoutes) {
@@ -152,20 +152,20 @@ function assertEvaluationMapping(mapping, expectedScenario, expectedRoutes) {
 
 const fixture = json(absolute('fixtures/plugin-distribution/v1/distribution.fixture.json'));
 assertEqual(fixture.schemaVersion, 1, 'fixture schema version');
-assertEqual(fixture.kind, 'uis-plugin-distribution-fixture', 'fixture kind');
+assertEqual(fixture.kind, 'jaques-plugin-distribution-fixture', 'fixture kind');
 assertEqual(fixture.host, 'fixture-host', 'fixture host label');
-assertEqual(fixture.plugin, 'plugins/interface-system-plugin', 'fixture plugin path');
-assertEqual(fixture.genericSkillSource, 'plugins/interface-system-plugin/skills', 'generic source');
+assertEqual(fixture.plugin, 'plugins/jaques-plugin', 'fixture plugin path');
+assertEqual(fixture.genericSkillSource, 'plugins/jaques-plugin/skills', 'generic source');
 assertEqual(fixture.evaluationMappings.length, 2, 'evaluation mapping count');
 assertEvaluationMapping(fixture.evaluationMappings[0], 'naive-ui-change', [
-  'design-ui-change', 'plan-ui-change', 'implement-ui-change', 'review-ui-change',
+  'jaques-design', 'jaques-plan', 'jaques-implement', 'jaques-review',
 ]);
 assertEvaluationMapping(fixture.evaluationMappings[1], 'system-adoption', canonicalSkills.slice(1));
 
 const pluginRoot = absolute(fixture.plugin);
 const manifest = json(absolute('fixtures/plugin-distribution/v1/plugin-manifest.json'));
 assertEqual(manifest.schemaVersion, 1, 'plugin manifest schema version');
-assertEqual(manifest.kind, 'uis-plugin-manifest', 'plugin manifest kind');
+assertEqual(manifest.kind, 'jaques-plugin-manifest', 'plugin manifest kind');
 assertEqual(manifest.plugin, fixture.plugin, 'plugin manifest path');
 const declared = Object.keys(manifest.files).sort();
 const actual = regularFiles(pluginRoot).map((path) => relative(pluginRoot, path).split(sep).join('/')).sort();
@@ -179,49 +179,49 @@ for (const path of declared) {
 }
 
 const pluginJson = json(join(pluginRoot, '.codex-plugin/plugin.json'));
-assertEqual(pluginJson.name, 'interface-system-plugin', 'plugin name');
+assertEqual(pluginJson.name, 'jaques-plugin', 'plugin name');
 assertEqual(pluginJson.version, '0.1.0', 'plugin version');
 assertEqual(pluginJson.skills, './skills/', 'plugin skills path');
 assertEqual(pluginJson.mcpServers, './.mcp.json', 'plugin MCP path');
 assertList(pluginJson.interface.defaultPrompt, [
-  'Help me adopt UIS in this repository.',
-  'Plan a safe UI change with UIS.',
-  'Review this interface change with UIS.',
+  'Help me adopt JAQUES in this repository.',
+  'Plan a safe UI change with JAQUES.',
+  'Review this interface change with JAQUES.',
 ], 'starter prompts');
 const mcp = json(join(pluginRoot, '.mcp.json'));
-assertEqual(JSON.stringify(mcp), JSON.stringify({ mcpServers: { uis: { command: 'uis-mcp', args: [] } } }), 'static MCP routing');
+assertEqual(JSON.stringify(mcp), JSON.stringify({ mcpServers: { jaques: { command: 'jaques-mcp', args: [] } } }), 'static MCP routing');
 
 const generic = json(absolute('distribution/generic-skill-bundle/manifest.json'));
 assertEqual(generic.schemaVersion, 1, 'generic manifest schema version');
-assertEqual(generic.kind, 'uis-generic-skill-distribution', 'generic manifest kind');
+assertEqual(generic.kind, 'jaques-generic-skill-distribution', 'generic manifest kind');
 assertEqual(generic.source, fixture.genericSkillSource, 'generic manifest source');
 assertList(generic.skills, canonicalSkills, 'generic skill list');
 assertEqual(generic.hostEvidence, 'fixture-host-only', 'generic host evidence label');
 
 for (const skill of canonicalSkills) {
-  for (const filename of ['SKILL.md', 'uis-skill.yaml']) {
+  for (const filename of ['SKILL.md', 'jaques-skill.yaml']) {
     const canonical = safeRead(absolute(`skills/${skill}/${filename}`));
     const packaged = safeRead(join(pluginRoot, `skills/${skill}/${filename}`));
     assertEqual(digest(packaged), digest(canonical), `canonical packaged ${skill}/${filename}`);
   }
 }
 
-const fixtureRoot = mkdtempSync(join(tmpdir(), 'uis-plugin-fixture-'));
-if (basename(fixtureRoot).startsWith('uis-plugin-fixture-') === false) fail('unexpected fixture directory');
+const fixtureRoot = mkdtempSync(join(tmpdir(), 'jaques-plugin-fixture-'));
+if (basename(fixtureRoot).startsWith('jaques-plugin-fixture-') === false) fail('unexpected fixture directory');
 try {
-  writeStaged(fixtureRoot, 'ui-system.yaml', safeRead(absolute('fixtures/minimal/ui-system.yaml')));
+  writeStaged(fixtureRoot, 'jaques.yaml', safeRead(absolute('fixtures/minimal/jaques.yaml')));
   for (const skill of canonicalSkills) {
-    for (const filename of ['SKILL.md', 'uis-skill.yaml']) {
+    for (const filename of ['SKILL.md', 'jaques-skill.yaml']) {
       writeStaged(fixtureRoot, `skills/${skill}/${filename}`, safeRead(join(pluginRoot, `skills/${skill}/${filename}`)));
     }
   }
-  const discovery = runUis(['skills', 'discover', '--workspace', fixtureRoot, '--json']);
+  const discovery = runJaques(['skills', 'discover', '--workspace', fixtureRoot, '--json']);
   assertList(discovery.skills.map((skill) => skill.name).sort(), [...canonicalSkills].sort(), 'fixture-host discovery');
   assertEqual(discovery.skills.every((skill) => skill.report?.diagnostics?.length === 0), true, 'fixture-host descriptor validation');
-  const workflow = runUis(['skills', 'resolve', 'workflow.interface-system', '--workspace', fixtureRoot, '--host', 'codex', '--json']);
-  assertEqual(workflow.selected, 'interface-system', 'fixture-host workflow resolution');
-  const bootstrap = runUis(['skills', 'resolve', 'implementation.bootstrap', '--workspace', fixtureRoot, '--host', 'codex', '--json']);
-  assertEqual(bootstrap.selected, 'bootstrap-ui-system', 'fixture-host specialist resolution');
+  const workflow = runJaques(['skills', 'resolve', 'workflow.jaques', '--workspace', fixtureRoot, '--host', 'codex', '--json']);
+  assertEqual(workflow.selected, 'jaques', 'fixture-host workflow resolution');
+  const bootstrap = runJaques(['skills', 'resolve', 'implementation.bootstrap', '--workspace', fixtureRoot, '--host', 'codex', '--json']);
+  assertEqual(bootstrap.selected, 'jaques-bootstrap', 'fixture-host specialist resolution');
 } finally {
   rmSync(fixtureRoot, { recursive: true, force: true });
 }

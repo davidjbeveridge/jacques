@@ -1,5 +1,5 @@
 schemaVersion: "1"
-kind: uis-asset-intake
+kind: jaques-asset-intake
 id: primary-logo
 provenance: author-declared
 asset:

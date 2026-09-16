@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: uis-component-registry
+kind: jaques-component-registry
 id: product-components
 version: 1.0.0
 components:
