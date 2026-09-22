@@ -24,7 +24,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "Read-only JACQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {
@@ -82,7 +82,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "Read-only JACQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {"id": "crlf-ping", "jsonrpc": "2.0", "result": {}}
@@ -133,7 +133,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "Read-only JACQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {"error": {"code": -32600, "message": "Invalid Request"}, "id": null, "jsonrpc": "2.0"},
@@ -171,7 +171,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "Read-only JACQUES inspection only. This server does not expose preview, persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {
@@ -220,7 +220,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "JACQUES inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {
@@ -295,7 +295,7 @@
             "capabilities": {"resources": {"listChanged": false}, "tools": {"listChanged": false}},
             "instructions": "JACQUES inspection and one daemon-owned, nonpersistent presentation preview are available. This server exposes no persistence, commands, paths, network listeners, or arbitrary execution.",
             "protocolVersion": "2025-06-18",
-            "serverInfo": {"name": "jacques-mcp", "version": "0.1.0"}
+            "serverInfo": {"name": "jacques-mcp", "version": "0.3.0-alpha.3"}
           }
         },
         {

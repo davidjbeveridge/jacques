@@ -1,6 +1,6 @@
 {
   "name": "jacques-plugin",
-  "version": "0.1.0",
+  "version": "0.3.0-alpha.3",
   "description": "Codex-first distribution of the JACQUES orchestration and specialist skills.",
   "author": { "name": "MakeLark, LLC" },
   "license": "Proprietary",

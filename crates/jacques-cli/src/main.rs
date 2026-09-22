@@ -141,6 +141,10 @@ fn run(arguments: &[String]) -> Result<ExitCode, String> {
         "adapter" => adapter_command(&arguments[1..]),
         "serve" => serve_command(&arguments[1..]),
         "mcp" => mcp_command(&arguments[1..]),
+        "--version" | "-V" | "version" => {
+            println!("jacques {}", env!("CARGO_PKG_VERSION"));
+            Ok(ExitCode::SUCCESS)
+        }
         "--help" | "-h" | "help" => {
             print_help();
             Ok(ExitCode::SUCCESS)

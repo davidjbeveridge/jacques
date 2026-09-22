@@ -179,8 +179,9 @@ for (const path of declared) {
 }
 
 const pluginJson = json(join(pluginRoot, '.codex-plugin/plugin.json'));
+const release = json(absolute('release.json'));
 assertEqual(pluginJson.name, 'jacques-plugin', 'plugin name');
-assertEqual(pluginJson.version, '0.1.0', 'plugin version');
+assertEqual(pluginJson.version, release.version, 'plugin version');
 assertEqual(pluginJson.skills, './skills/', 'plugin skills path');
 assertEqual(pluginJson.mcpServers, './.mcp.json', 'plugin MCP path');
 assertList(pluginJson.interface.defaultPrompt, [

@@ -126,10 +126,11 @@ proof does not establish complete React/Tauri runtime support.
 
 ## Releases
 
-Pushes to `main` automatically create versioned source releases. Ordinary alpha
-iterations increment the alpha number; stable releases increment the patch.
-Edit `release.json` to select a new minor/major series or release channel.
-See [automatic release instructions](docs/AUTOMATIC-RELEASES.md).
+`main` contains only passing, integrated checkpoints. Release creation is
+explicit and local: it versions the Rust workspace, plugin, and Studio together;
+runs the full release gate; builds a native bundle containing `jacques` and the
+seven skills; then creates an immutable Git tag and GitHub Release. See the
+[release instructions](docs/RELEASES.md).
 
 ## Develop
 

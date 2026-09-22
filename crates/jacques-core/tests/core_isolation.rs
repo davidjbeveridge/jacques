@@ -77,7 +77,7 @@ const APPROVED_WORKSPACE_DEPENDENCY_DECLARATIONS: &[(&str, &str)] = &[
 // changed Cargo.lock closure and its capability implications before accepting
 // it. It is intentionally not a claim that all third-party code is pure.
 const REVIEWED_RUNTIME_CLOSURE_SHA256: &str =
-    "903bdcab9a382b69105b56dae7cc75291129861ff4d59ab91ab77d8e57639c48";
+    "87b40eb918a1e0dcceb53027bb2808a09164413aad739b3c13f1e7f7aea92aa5";
 
 // These are qualified paths or crate roots rather than ordinary words. The
 // list is deliberately small and maintained with the approved dependency
