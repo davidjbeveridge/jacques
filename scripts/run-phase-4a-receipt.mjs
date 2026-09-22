@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..');
 const targets = {
   'react-vite': {
-    adapter: 'jaques/react', version: '0.1.0', surface: 'web', host: 'vite',
+    adapter: 'jacques/react', version: '0.1.0', surface: 'web', host: 'vite',
     platformCapabilities: { darwin: 'supported', linux: 'supported', win32: 'unsupported' },
     fixture: 'fixtures/react-vite-bindings',
     runner: 'scripts/validate-react-vite-ssr-fixture.sh',
@@ -16,7 +16,7 @@ const targets = {
     closure: ['scripts/validate-react-vite-ssr-fixture.sh', 'scripts/validate-react-vite-ssr-fixture.mjs', 'scripts/validate-vite-keyboard-accessibility.mjs'],
   },
   'vue-vite': {
-    adapter: 'jaques/vue', version: '0.1.0', surface: 'web', host: 'vite',
+    adapter: 'jacques/vue', version: '0.1.0', surface: 'web', host: 'vite',
     platformCapabilities: { darwin: 'supported', linux: 'supported', win32: 'unsupported' },
     fixture: 'fixtures/vue-css-modules',
     runner: 'scripts/validate-vue-vite-ssr-fixture.sh',
@@ -24,7 +24,7 @@ const targets = {
     closure: ['scripts/validate-vue-vite-ssr-fixture.sh', 'scripts/validate-vue-vite-ssr-fixture.mjs', 'scripts/validate-vite-keyboard-accessibility.mjs'],
   },
   'solid-vite': {
-    adapter: 'jaques/solid', version: '0.1.0', surface: 'web', host: 'vite',
+    adapter: 'jacques/solid', version: '0.1.0', surface: 'web', host: 'vite',
     platformCapabilities: { darwin: 'supported', linux: 'supported', win32: 'unsupported' },
     fixture: 'fixtures/solid-css-modules',
     runner: 'scripts/validate-solid-vite-ssr-fixture.sh',
@@ -32,7 +32,7 @@ const targets = {
     closure: ['scripts/validate-solid-vite-ssr-fixture.sh', 'scripts/validate-solid-vite-ssr-fixture.mjs', 'scripts/validate-vite-keyboard-accessibility.mjs'],
   },
   'svelte-vite': {
-    adapter: 'jaques/svelte', version: '0.1.0', surface: 'web', host: 'vite',
+    adapter: 'jacques/svelte', version: '0.1.0', surface: 'web', host: 'vite',
     platformCapabilities: { darwin: 'supported', linux: 'supported', win32: 'unsupported' },
     fixture: 'fixtures/svelte-css-modules',
     runner: 'scripts/validate-svelte-vite-ssr-fixture.sh',
@@ -40,7 +40,7 @@ const targets = {
     closure: ['scripts/validate-svelte-vite-ssr-fixture.sh', 'scripts/validate-svelte-vite-ssr-fixture.mjs', 'scripts/validate-vite-keyboard-accessibility.mjs'],
   },
   'tauri-react': {
-    adapter: 'jaques/tauri', version: '0.1.0', surface: 'desktop', host: 'macos-tauri-webview',
+    adapter: 'jacques/tauri', version: '0.1.0', surface: 'desktop', host: 'macos-tauri-webview',
     platformCapabilities: { darwin: 'supported', linux: 'unsupported', win32: 'unsupported' },
     fixture: 'fixtures/tauri-react-static',
     runner: 'scripts/validate-tauri-react-runtime-fixture.mjs',
@@ -67,7 +67,7 @@ const MAX_FIXTURE_FILES = 512;
 const MAX_FIXTURE_BYTES = 16 * 1024 * 1024;
 const MAX_RECEIPT_BYTES = 256 * 1024;
 const MAX_RUNTIME_OUTPUT_BYTES = 4 * 1024 * 1024;
-const runtimeResultPrefix = 'JAQUES_PHASE_4A_RUNTIME_RESULT ';
+const runtimeResultPrefix = 'JACQUES_PHASE_4A_RUNTIME_RESULT ';
 
 const sha256 = (bytes) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`;
 const comparePaths = (left, right) => left < right ? -1 : left > right ? 1 : 0;
@@ -133,7 +133,7 @@ function runnerClosureDigest(config) {
   return digestFiles(files);
 }
 function runtimeResult(target, runId) {
-  return { schemaVersion: 'jaques-phase-4a-runtime-result/v1', target, runId, outcome: 'passed' };
+  return { schemaVersion: 'jacques-phase-4a-runtime-result/v1', target, runId, outcome: 'passed' };
 }
 function runtimeEvidence(config, target, runId, output) {
   if (config.platformCapabilities[process.platform] !== 'supported') {
@@ -172,8 +172,8 @@ function storedRuntimeEvidence(config, target, evidence) {
 function expected(config, target, inputDigest, runnerDigest, evidence) {
   const commonContract = Object.fromEntries(commonProbeNames.map((name) => [name, { status: 'passed' }]));
   return {
-    schemaVersion: 'jaques-phase-4a-receipt/v1',
-    kind: 'jaques-phase-4a-receipt',
+    schemaVersion: 'jacques-phase-4a-receipt/v1',
+    kind: 'jacques-phase-4a-receipt',
     target,
     adapter: { id: config.adapter, version: config.version },
     surface: config.surface,
@@ -219,7 +219,7 @@ function verify(target, receiptPath) {
   try { evidence = storedRuntimeEvidence(config, target, receipt.execution?.runtimeEvidence); } catch (error) { fail(error.message); }
   const expectedReceipt = expected(config, target, inputDigest, runnerDigest, evidence);
   if (JSON.stringify(receipt) !== JSON.stringify(expectedReceipt)) fail('receipt does not match the fixed target, inputs, runner closure, or required passed contract');
-  process.stdout.write(`${JSON.stringify({ schemaVersion: 'jaques-phase-4a-receipt-verification/v1', kind: 'jaques-phase-4a-receipt-verification', target, outcome: 'verified' })}\n`);
+  process.stdout.write(`${JSON.stringify({ schemaVersion: 'jacques-phase-4a-receipt-verification/v1', kind: 'jacques-phase-4a-receipt-verification', target, outcome: 'verified' })}\n`);
 }
 const mode = process.argv[2];
 if (mode === 'verify') {
@@ -239,7 +239,7 @@ if (mode === 'verify') {
     cwd: root,
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, JAQUES_PHASE_4A_RUNTIME_RUN_ID: runId },
+    env: { ...process.env, JACQUES_PHASE_4A_RUNTIME_RUN_ID: runId },
   });
   if (result.error || result.status !== 0) fail((result.stderr || result.stdout || result.error?.message || 'fixture verifier failed').trim());
   let evidence;

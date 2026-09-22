@@ -6,7 +6,7 @@ Accepted for one macOS-only SwiftPM build and native interaction smoke slice.
 
 ## Decision
 
-`jaques-adapter-native` remains a pure, in-memory static planner for SwiftUI. It
+`jacques-adapter-native` remains a pure, in-memory static planner for SwiftUI. It
 does not invoke SwiftPM, Xcode, native-window APIs, accessibility APIs, or a
 Studio transport, and it does not advertise native execution.
 

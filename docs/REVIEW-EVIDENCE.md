@@ -1,7 +1,7 @@
 # Read-only review evidence
 
-Run `jaques review evidence --workspace <root> --descriptor <relative YAML> --json`.
-The descriptor has `schemaVersion: "1.0"`, `kind: jaques-review-evidence`, one
+Run `jacques review evidence --workspace <root> --descriptor <relative YAML> --json`.
+The descriptor has `schemaVersion: "1.0"`, `kind: jacques-review-evidence`, one
 content-addressed `bundle`, and `materials` containing every authored review
 reference exactly once. Each item is `{ id, path, sha256 }`.
 
@@ -13,17 +13,17 @@ contents.
 
 ## Policy-aware review bundles
 
-When `jaques.yaml` declares `policy.deviations`, use a
-`jaques-review-bundle` with `schemaVersion: "1.1"`. It must declare the fixed
+When `jacques.yaml` declares `policy.deviations`, use a
+`jacques-review-bundle` with `schemaVersion: "1.1"`. It must declare the fixed
 workspace-manifest material and the same strict-simple deviation collection:
 
 ```yaml
 workspaceManifest:
   id: workspace-manifest
-  path: jaques.yaml
+  path: jacques.yaml
   description: Authored workspace manifest containing declared policy deviations.
 policyDeviations:
-  schemaVersion: jaques-policy-deviations/v1
+  schemaVersion: jacques-policy-deviations/v1
   policyId: strict-simple
   items:
     - id: allow-runtime-css-in-js
@@ -32,11 +32,11 @@ policyDeviations:
       reason: Required temporarily while the owned editor surface is migrated.
 ```
 
-The evidence descriptor must include `workspace-manifest` at `jaques.yaml`
+The evidence descriptor must include `workspace-manifest` at `jacques.yaml`
 with its SHA-256 alongside every other authored reference. Resolution reads it
 through the same no-follow boundary, validates the manifest, compares the
 declared collections independent of item and surface ordering, and emits
-`jaques-review-evidence-resolution/v2` with normalized `policyDeviations` only
+`jacques-review-evidence-resolution/v2` with normalized `policyDeviations` only
 on an exact match.
 
 Version-1 review bundles and evidence remain unchanged: they resolve only

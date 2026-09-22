@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-adapter-descriptor",
+  "kind": "jacques-adapter-descriptor",
   "adapter": {
-    "id": "jaques/react",
+    "id": "jacques/react",
     "version": "0.1.0"
   },
   "protocolVersions": [
@@ -34,7 +34,7 @@
       "packages/ui"
     ],
     "write": [
-      "apps/web/.jaques"
+      "apps/web/.jacques"
     ]
   },
   "discoveryStatus": "declared"

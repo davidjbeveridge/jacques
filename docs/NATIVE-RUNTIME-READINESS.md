@@ -17,7 +17,7 @@ It exits:
 - `2` for invalid arguments.
 
 The JSON result is the closed
-`jaques-native-runtime-readiness/v1` shape. It emits only check IDs and
+`jacques-native-runtime-readiness/v1` shape. It emits only check IDs and
 `pass`/`fail` status; it deliberately omits absolute paths, device names or
 identifiers, versions, environment values, and child-command output.
 

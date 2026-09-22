@@ -5,16 +5,16 @@ import { App } from "./App";
 
 const nonce = "a".repeat(64);
 const payload = {
-  schemaVersion: "jaques-studio-bootstrap/v1",
+  schemaVersion: "jacques-studio-bootstrap/v1",
   preview: { activeMode: "light", activeProfile: "workstation", overrides: [], resolvedValues: { "color.action.primary": "#0a7f7a" }, canUndo: false, canRedo: false, hasChanges: false, diagnostics: { diagnostics: [] } },
   registry: { id: "test-system", version: "0.1.0", modes: [{ id: "light" }, { id: "dark" }] }, profiles: ["workstation", "compact"], variables: [{ id: "color.action.primary", type: "color", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [], affects: [] }],
-  presentationInspection: { schemaVersion: "jaques-presentation-inspection/v1", present: true, valid: true, registry: { id: "test-system", version: "0.1.0", defaultMode: "light", modes: [{ id: "light", extends: null }, { id: "dark", extends: null }] }, variables: [{ id: "color.action.primary", type: "color", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [], affects: [] }], resolvedDefaultValues: { "color.action.primary": "#0a7f7a" }, diagnostics: { diagnostics: [] } },
+  presentationInspection: { schemaVersion: "jacques-presentation-inspection/v1", present: true, valid: true, registry: { id: "test-system", version: "0.1.0", defaultMode: "light", modes: [{ id: "light", extends: null }, { id: "dark", extends: null }] }, variables: [{ id: "color.action.primary", type: "color", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [], affects: [] }], resolvedDefaultValues: { "color.action.primary": "#0a7f7a" }, diagnostics: { diagnostics: [] } },
 };
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); sessionStorage.clear(); history.replaceState(null, "", "/"); });
 
 describe("Presentation Studio bridge", () => {
   it("filters and selects variables, then dispatches an allowed preview payload", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const variables = [
       { id: "color.action.primary", domain: "action", label: "Primary action", type: "color", editable: true, allowedModes: ["light"], allowedScopes: ["web"], constraints: [], affects: ["Button"] },
       { id: "layout.gap", domain: "layout", label: "Layout gap", type: "length", editable: true, allowedModes: ["light"], allowedScopes: ["web"], constraints: [{ kind: "minimum", value: 4 }, { kind: "maximum", value: 24 }, { kind: "step", value: 4 }, { kind: "unit", value: "px" }], affects: ["Stack"] },
@@ -38,7 +38,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("normalizes documented legacy types for editors and clears the inspector when no filtered variable remains", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const variables = [
       { id: "layout.gap", domain: "layout", label: "Layout gap", type: "dimension", editable: true, allowedModes: ["light"], allowedScopes: [], constraints: [{ kind: "minimum", value: 4 }, { kind: "unit", value: "px" }], affects: [] },
       { id: "typography.body.family", domain: "typography", label: "Body family", type: "fontFamily", editable: true, allowedModes: ["light"], allowedScopes: [], constraints: [], affects: [] },
@@ -67,7 +67,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("shows local constraint errors and refuses to edit locked or unknown variable kinds", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const variables = [
       { id: "layout.gap", domain: "layout", label: "Layout gap", type: "length", editable: true, allowedModes: ["light"], allowedScopes: [], constraints: [{ kind: "minimum", value: 4 }, { kind: "unit", value: "px" }], affects: [] },
       { id: "brand.locked", domain: "brand-mapping", label: "Locked brand", type: "boolean", editable: false, allowedModes: ["light"], allowedScopes: [], constraints: [], affects: [] },
@@ -87,7 +87,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("uses the explicit demo only when requested", () => {
-    history.replaceState(null, "", "/#jaques-demo=1");
+    history.replaceState(null, "", "/#jacques-demo=1");
     const fetchMock = vi.fn(); vi.stubGlobal("fetch", fetchMock);
     render(() => <App />);
     expect(screen.getByText("Local demo — changes affect this preview only.")).toBeTruthy();
@@ -96,17 +96,17 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("boots with the nonce header and removes it from the URL", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(payload), { status: 200 })); vi.stubGlobal("fetch", fetchMock);
     render(() => <App />);
     await screen.findByText("test-system");
-    expect(fetchMock).toHaveBeenCalledWith("/api/studio/bootstrap", expect.objectContaining({ headers: expect.objectContaining({ "X-JAQUES-Nonce": nonce }) }));
-    expect(location.hash).toBe(""); expect(sessionStorage.getItem("jaques.studio.nonce")).toBe(nonce);
+    expect(fetchMock).toHaveBeenCalledWith("/api/studio/bootstrap", expect.objectContaining({ headers: expect.objectContaining({ "X-JACQUES-Nonce": nonce }) }));
+    expect(location.hash).toBe(""); expect(sessionStorage.getItem("jacques.studio.nonce")).toBe(nonce);
     expect(document.body.textContent).not.toContain(nonce);
   });
 
   it("rejects unsupported inspection domains and constraints", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     for (const mutation of [
       (invalid: any) => { invalid.presentationInspection.variables[0].domain = "unrecognized-domain"; },
       (invalid: any) => { invalid.presentationInspection.variables[0].constraints = [{ kind: "arbitrary", value: "unsupported" }]; },
@@ -121,7 +121,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("keeps the last accepted state on a rejected apply", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(payload), { status: 200 })).mockResolvedValueOnce(new Response("refused", { status: 422 })); vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup(); render(() => <App />); await screen.findByText("test-system");
     const field = screen.getByRole("textbox", { name: "VALUE" }); await user.clear(field); await user.type(field, "#5b2c6f"); fireEvent.blur(field);
@@ -131,25 +131,25 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("clears an expired nonce without rendering it", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(payload), { status: 200 })).mockResolvedValueOnce(new Response("unauthorized", { status: 401 })); vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup(); render(() => <App />); await screen.findByText("test-system");
     const field = screen.getByRole("textbox", { name: "VALUE" }); await user.clear(field); await user.type(field, "#5b2c6f"); fireEvent.blur(field);
-    await waitFor(() => expect(sessionStorage.getItem("jaques.studio.nonce")).toBeNull());
+    await waitFor(() => expect(sessionStorage.getItem("jacques.studio.nonce")).toBeNull());
     expect(document.body.textContent).not.toContain(nonce);
   });
 
   it("clears an expired nonce when bootstrap is unauthorized", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("unauthorized", { status: 401 })));
     render(() => <App />);
-    await waitFor(() => expect(sessionStorage.getItem("jaques.studio.nonce")).toBeNull());
+    await waitFor(() => expect(sessionStorage.getItem("jacques.studio.nonce")).toBeNull());
     expect(screen.getByRole("status").textContent).toMatch(/no longer authorized/);
     expect(document.body.textContent).not.toContain(nonce);
   });
 
   it("keeps explicit demo preview edits reversible", async () => {
-    history.replaceState(null, "", "/#jaques-demo=1"); const user = userEvent.setup(); render(() => <App />);
+    history.replaceState(null, "", "/#jacques-demo=1"); const user = userEvent.setup(); render(() => <App />);
     const field = screen.getByRole("textbox", { name: "VALUE" }); await user.clear(field); await user.type(field, "#5b2c6f"); fireEvent.blur(field);
     await user.click(screen.getByRole("button", { name: "Undo preview change" })); expect((field as HTMLInputElement).value).toBe("#0a7f7a");
     await user.click(screen.getByRole("button", { name: "Redo preview change" })); expect((field as HTMLInputElement).value).toBe("#5b2c6f");
@@ -157,7 +157,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("closes the bridged review dialog with Escape", async () => {
-    history.replaceState(null, "", "/#jaques-demo=1");
+    history.replaceState(null, "", "/#jacques-demo=1");
     const user = userEvent.setup(); render(() => <App />);
     const field = screen.getByRole("textbox", { name: "VALUE" }); await user.clear(field); await user.type(field, "#5b2c6f"); fireEvent.blur(field);
     const trigger = screen.getAllByRole("button", { name: /Review changes/ })[0]!;
@@ -173,7 +173,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("marks an invalid color semantically and clears it on Escape recovery", async () => {
-    history.replaceState(null, "", "/#jaques-demo=1");
+    history.replaceState(null, "", "/#jacques-demo=1");
     const user = userEvent.setup(); render(() => <App />);
     const field = screen.getByRole("textbox", { name: "VALUE" }) as HTMLInputElement;
     await user.clear(field); await user.type(field, "not-a-color");
@@ -185,13 +185,13 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("disables review until an accepted preview change exists", () => {
-    history.replaceState(null, "", "/#jaques-demo=1"); render(() => <App />);
+    history.replaceState(null, "", "/#jacques-demo=1"); render(() => <App />);
     for (const button of screen.getAllByRole("button", { name: /Review changes/ })) expect(button).toHaveProperty("disabled", true);
     expect(screen.queryByRole("dialog", { name: /Preview change ready for review/ })).toBeNull();
   });
 
   it("keeps demo review disabled for a selected mode and after returning to the opening mode", async () => {
-    history.replaceState(null, "", "/#jaques-demo=1"); const user = userEvent.setup(); render(() => <App />);
+    history.replaceState(null, "", "/#jacques-demo=1"); const user = userEvent.setup(); render(() => <App />);
     const reviewButton = () => screen.getAllByRole("button", { name: /Review changes/ })[0]!;
     await user.click(screen.getByRole("button", { name: "light" })); expect(reviewButton()).toHaveProperty("disabled", true);
     await user.click(screen.getByRole("button", { name: "dark" })); expect(reviewButton()).not.toHaveProperty("disabled", true);
@@ -199,7 +199,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("sends bounded mode, undo, redo, and reset operations", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const withHistory = { ...payload, preview: { ...payload.preview, canUndo: true, canRedo: true } };
     const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(withHistory), { status: 200 })); vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup(); render(() => <App />); await screen.findByText("test-system");
@@ -210,7 +210,7 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("uses server-owned hasChanges to permit review after a bridged mode change", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const changed = { ...payload.preview, activeMode: "dark", hasChanges: true, canUndo: true };
     const fetchMock = vi.fn().mockResolvedValueOnce(new Response(JSON.stringify(payload), { status: 200 })).mockResolvedValueOnce(new Response(JSON.stringify({ after: changed }), { status: 200 })); vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup(); render(() => <App />); await screen.findByText("test-system");
@@ -221,9 +221,9 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("applies only an explicit launch-bound reviewed design confirmation", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedDesign = {
-      schemaVersion: "jaques-reviewed-design-change/v1",
+      schemaVersion: "jacques-reviewed-design-change/v1",
       planId: "sha256:reviewed-plan",
       targetPath: "DESIGN.md",
       beforeDigest: "sha256:before",
@@ -232,7 +232,7 @@ describe("Presentation Studio bridge", () => {
     };
     const bootstrap = { ...payload, reviewedDesign };
     const applied = {
-      schemaVersion: "jaques-reviewed-design-apply/v1",
+      schemaVersion: "jacques-reviewed-design-apply/v1",
       outcome: "changed",
       summary: reviewedDesign,
       restartRequired: true,
@@ -251,7 +251,7 @@ describe("Presentation Studio bridge", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(fetchMock.mock.calls[1][0]).toBe("/api/reviewed-design/apply");
     expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
-      schemaVersion: "jaques-reviewed-design-apply/v1",
+      schemaVersion: "jacques-reviewed-design-apply/v1",
       confirmation: {
         planId: "sha256:reviewed-plan",
         targetPath: "DESIGN.md",
@@ -263,9 +263,9 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("applies only an explicit accepted presentation registry source change", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1",
       planId: "sha256:registry-plan",
       targetPath: "presentation-registry.yaml",
       variableId: "color.action.primary",
@@ -278,13 +278,13 @@ describe("Presentation Studio bridge", () => {
     };
     const bootstrap = { ...payload, reviewedPresentationRegistry };
     const applied = {
-      schemaVersion: "jaques-reviewed-presentation-registry-apply/v1",
+      schemaVersion: "jacques-reviewed-presentation-registry-apply/v1",
       outcome: "changed",
       summary: reviewedPresentationRegistry,
       restartRequired: true,
     };
     const matching = {
-      schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1",
+      schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1",
       eligible: true,
     };
     const fetchMock = vi.fn()
@@ -304,7 +304,7 @@ describe("Presentation Studio bridge", () => {
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
     expect(fetchMock.mock.calls[2][0]).toBe("/api/reviewed-presentation-registry/apply");
     expect(JSON.parse(fetchMock.mock.calls[2][1].body)).toEqual({
-      schemaVersion: "jaques-reviewed-presentation-registry-apply/v1",
+      schemaVersion: "jacques-reviewed-presentation-registry-apply/v1",
       confirmation: {
         planId: "sha256:registry-plan",
         targetPath: "presentation-registry.yaml",
@@ -318,11 +318,11 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("clears stale registry readiness after the daemon refuses source apply", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
     };
-    const matching = { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: true };
+    const matching = { schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: true };
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...payload, reviewedPresentationRegistry }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify(matching), { status: 200 }))
@@ -339,13 +339,13 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("requires a fresh exact preview match and can preview the accepted value without writing source", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "dark", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "dark", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
     };
     const bootstrap = { ...payload, preview: { ...payload.preview, activeProfile: undefined }, reviewedPresentationRegistry };
-    const ineligible = { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-override-mismatch" };
-    const eligible = { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: true };
+    const ineligible = { schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-override-mismatch" };
+    const eligible = { schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: true };
     const changedMode = { ...payload.preview, activeMode: "dark", activeProfile: undefined, hasChanges: true, canUndo: true };
     const changedPreview = { ...changedMode, overrides: [{ modeId: "dark", variableId: "color.action.primary", value: "#5b2c6f" }], resolvedValues: { "color.action.primary": "#5b2c6f" } };
     const fetchMock = vi.fn()
@@ -372,12 +372,12 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("refreshes the snapshot when previewing an accepted value changes mode before the value is refused", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "dark", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "dark", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
     };
     const bootstrap = { ...payload, preview: { ...payload.preview, activeProfile: undefined }, reviewedPresentationRegistry };
-    const ineligible = { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-override-mismatch" };
+    const ineligible = { schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-override-mismatch" };
     const changedMode = { ...bootstrap.preview, activeMode: "dark", hasChanges: true, canUndo: true };
     const refreshed = { ...bootstrap, preview: changedMode };
     const fetchMock = vi.fn()
@@ -399,12 +399,12 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("does not overwrite unrelated preview state while preparing an accepted source change", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
     };
     const bootstrap = { ...payload, reviewedPresentationRegistry };
-    const ineligible = { schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-profile-active" };
+    const ineligible = { schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: false, reason: "preview-profile-active" };
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify(bootstrap), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify(ineligible), { status: 200 }));
@@ -420,13 +420,13 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("rejects a malformed registry preview-match response", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const reviewedPresentationRegistry = {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before-registry", afterDigest: "sha256:after-registry", beforeValue: "#0a7f7a", afterValue: "#5b2c6f", reviewStatus: "accepted",
     };
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...payload, reviewedPresentationRegistry }), { status: 200 }))
-      .mockResolvedValueOnce(new Response(JSON.stringify({ schemaVersion: "jaques-reviewed-presentation-registry-preview-match/v1", eligible: true, reason: "preview-mode-mismatch" }), { status: 200 }));
+      .mockResolvedValueOnce(new Response(JSON.stringify({ schemaVersion: "jacques-reviewed-presentation-registry-preview-match/v1", eligible: true, reason: "preview-mode-mismatch" }), { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup();
     render(() => <App />);
@@ -437,9 +437,9 @@ describe("Presentation Studio bridge", () => {
   });
 
   it("rejects malformed accepted presentation registry metadata", async () => {
-    history.replaceState(null, "", `/#jaques-nonce=${nonce}`);
+    history.replaceState(null, "", `/#jacques-nonce=${nonce}`);
     const invalid = { ...payload, reviewedPresentationRegistry: {
-      schemaVersion: "jaques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before", afterDigest: "sha256:after", beforeValue: "#0a7f7a", reviewStatus: "accepted",
+      schemaVersion: "jacques-reviewed-presentation-registry-change/v1", planId: "sha256:registry-plan", targetPath: "presentation-registry.yaml", variableId: "color.action.primary", mode: "light", beforeDigest: "sha256:before", afterDigest: "sha256:after", beforeValue: "#0a7f7a", reviewStatus: "accepted",
     } };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(invalid), { status: 200 })));
     render(() => <App />);

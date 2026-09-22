@@ -1,6 +1,6 @@
 :root {
-  --jaques-color-action-primary: #0f766e;
-  --jaques-space-layout-compact: 0.75rem;
+  --jacques-color-action-primary: #0f766e;
+  --jacques-space-layout-compact: 0.75rem;
 }
 
 .fixtureShell {
@@ -21,7 +21,7 @@
 
 .behaviorFrame {
   display: grid;
-  gap: var(--jaques-space-layout-compact);
-  border: 2px solid var(--jaques-color-action-primary);
-  padding: var(--jaques-space-layout-compact);
+  gap: var(--jacques-space-layout-compact);
+  border: 2px solid var(--jacques-color-action-primary);
+  padding: var(--jacques-space-layout-compact);
 }

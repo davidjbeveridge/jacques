@@ -1,0 +1,16 @@
+[package]
+name = "jacques-adapter-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Pure deterministic SwiftUI and Jetpack Compose adapter foundation for JACQUES"
+
+[dependencies]
+serde_json.workspace = true
+jacques-adapter-api = { path = "../jacques-adapter-api" }
+jacques-core = { path = "../jacques-core" }
+jacques-types = { path = "../jacques-types" }
+
+[lints]
+workspace = true

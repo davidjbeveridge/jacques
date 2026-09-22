@@ -11,38 +11,38 @@ export function App() {
 
   onMount(() => {
     setHydrated(true);
-    globalThis.__JAQUES_SOLID_VITE_SSR_HYDRATED__ = true;
+    globalThis.__JACQUES_SOLID_VITE_SSR_HYDRATED__ = true;
   });
 
   return (
-    <main data-jaques-render="server" data-jaques-hydrated={hydrated() ? 'true' : 'false'}>
-      <h1>JAQUES Solid/Vite fixture</h1>
+    <main data-jacques-render="server" data-jacques-hydrated={hydrated() ? 'true' : 'false'}>
+      <h1>JACQUES Solid/Vite fixture</h1>
       <button
         type="button"
-        data-jaques-hydrated={hydrated() ? 'true' : 'false'}
+        data-jacques-hydrated={hydrated() ? 'true' : 'false'}
         onClick={() => setCount((current) => current + 1)}
       >
         Hydration counter: {count()}
       </button>
-      <section data-jaques-behavior-probe>
+      <section data-jacques-behavior-probe>
         <AccountSummary />
         <button
           aria-pressed={toggled() ? 'true' : 'false'}
           aria-label="Toggle controlled state"
-          data-jaques-controlled-toggle
+          data-jacques-controlled-toggle
           onClick={() => setToggled((current) => !current)}
           type="button"
         >
           Controlled: {toggled() ? 'on' : 'off'}
         </button>
-        <input data-jaques-uncontrolled-input defaultValue="seed" />
+        <input data-jacques-uncontrolled-input defaultValue="seed" />
         <BehaviorBoundary onChildEvent={() => setChildEvents((current) => current + 1)}>
-          <span data-jaques-slot-content>Shared slot content</span>
+          <span data-jacques-slot-content>Shared slot content</span>
         </BehaviorBoundary>
-        <div data-jaques-controlled-status role="status" aria-live="polite" aria-atomic="true">
+        <div data-jacques-controlled-status role="status" aria-live="polite" aria-atomic="true">
           Controlled state: {toggled() ? 'on' : 'off'}
         </div>
-        <output data-jaques-event-count>Child events: {childEvents()}</output>
+        <output data-jacques-event-count>Child events: {childEvents()}</output>
       </section>
     </main>
   );

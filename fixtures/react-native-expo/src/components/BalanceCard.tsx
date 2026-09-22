@@ -33,12 +33,12 @@ export function BalanceCard({
       accessibilityLabel={stateDescription + ' Available balance ' + balance + '.'}
       accessible
       style={[styles.card, { backgroundColor: cardColor }]}
-      testID="jaques-native-balance-card"
+      testID="jacques-native-balance-card"
     >
-      <Text style={[styles.label, { color: textColor }]} testID="jaques-native-balance-label">
+      <Text style={[styles.label, { color: textColor }]} testID="jacques-native-balance-label">
         Available balance
       </Text>
-      <Text style={[styles.balance, { color: textColor }]} testID="jaques-native-balance-value">
+      <Text style={[styles.balance, { color: textColor }]} testID="jacques-native-balance-value">
         {balance}
       </Text>
     </View>

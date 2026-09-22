@@ -41,9 +41,9 @@ run_ios_checks() {
   local expo_fixture="$workspace_root/fixtures/react-native-expo"
 
   if [ "$(uname -s 2>/dev/null || true)" = "Darwin" ]; then
-    record_check "JAQUES-NATIVE-READY-IOS-001" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-001" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-001" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-001" "fail"
   fi
 
   if command -v xcode-select >/dev/null 2>&1; then
@@ -52,31 +52,31 @@ run_ios_checks() {
   if [[ "$developer_dir" == */Xcode.app/Contents/Developer ]] &&
     command -v xcodebuild >/dev/null 2>&1 &&
     xcodebuild -version >/dev/null 2>&1; then
-    record_check "JAQUES-NATIVE-READY-IOS-002" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-002" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-002" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-002" "fail"
   fi
 
   if command -v xcrun >/dev/null 2>&1 &&
     xcrun --sdk iphonesimulator --show-sdk-path >/dev/null 2>&1; then
-    record_check "JAQUES-NATIVE-READY-IOS-003" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-003" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-003" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-003" "fail"
   fi
 
   if command -v node >/dev/null 2>&1 &&
     node --version >/dev/null 2>&1 &&
     command -v npm >/dev/null 2>&1 &&
     npm --version >/dev/null 2>&1; then
-    record_check "JAQUES-NATIVE-READY-IOS-004" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-004" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-004" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-004" "fail"
   fi
 
   if command -v pod >/dev/null 2>&1 && pod --version >/dev/null 2>&1; then
-    record_check "JAQUES-NATIVE-READY-IOS-005" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-005" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-005" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-005" "fail"
   fi
 
   if command -v xcrun >/dev/null 2>&1 && command -v node >/dev/null 2>&1; then
@@ -106,12 +106,12 @@ run_ios_checks() {
           }
         });
       ' >/dev/null 2>&1; then
-      record_check "JAQUES-NATIVE-READY-IOS-006" "pass"
+      record_check "JACQUES-NATIVE-READY-IOS-006" "pass"
     else
-      record_check "JAQUES-NATIVE-READY-IOS-006" "fail"
+      record_check "JACQUES-NATIVE-READY-IOS-006" "fail"
     fi
   else
-    record_check "JAQUES-NATIVE-READY-IOS-006" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-006" "fail"
   fi
 
   if [ -f "$expo_fixture/package.json" ] &&
@@ -122,9 +122,9 @@ run_ios_checks() {
     grep -Fq '"prebuild:ios": "expo prebuild --platform ios --no-install"' "$expo_fixture/package.json" &&
     grep -Fq '"export:ios": "expo export --platform ios --output-dir dist-ios"' "$expo_fixture/package.json" &&
     grep -Fq '"bundleIdentifier": "com.example.uisnativefixture"' "$expo_fixture/app.json"; then
-    record_check "JAQUES-NATIVE-READY-IOS-007" "pass"
+    record_check "JACQUES-NATIVE-READY-IOS-007" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-IOS-007" "fail"
+    record_check "JACQUES-NATIVE-READY-IOS-007" "fail"
   fi
 }
 
@@ -139,9 +139,9 @@ run_android_checks() {
     [ -f "$compose_fixture/gradle/wrapper/gradle-wrapper.jar" ] &&
     [ -f "$compose_fixture/gradle/wrapper/gradle-wrapper.properties" ] &&
     grep -Eq '^distributionUrl=.*gradle-8\.9-(bin|all)\.zip' "$compose_fixture/gradle/wrapper/gradle-wrapper.properties"; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-001" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-001" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-001" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-001" "fail"
   fi
 
   if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
@@ -151,35 +151,35 @@ run_android_checks() {
   fi
   if [ -n "$java_command" ] &&
     "$java_command" -version 2>&1 | grep -Eq '(version "17\.|openjdk 17)'; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-002" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-002" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-002" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-002" "fail"
   fi
 
   if [ -n "$sdk_root" ] &&
     [ -f "$sdk_root/platforms/android-35/android.jar" ] &&
     [ -d "$sdk_root/build-tools/34.0.0" ]; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-003" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-003" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-003" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-003" "fail"
   fi
 
   if [ -n "$sdk_root" ] &&
     [ -x "$sdk_root/emulator/emulator" ] &&
     [ -x "$sdk_root/platform-tools/adb" ] &&
     has_android_command_line_tools "$sdk_root"; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-004" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-004" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-004" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-004" "fail"
   fi
 
   if [ -n "$sdk_root" ] && [ -x "$sdk_root/emulator/emulator" ]; then
     avd="$("$sdk_root/emulator/emulator" -list-avds 2>/dev/null | sed -n '1p')"
   fi
   if [ -n "$avd" ]; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-005" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-005" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-005" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-005" "fail"
   fi
 
   case "$(uname -m 2>/dev/null || true)" in
@@ -190,9 +190,9 @@ run_android_checks() {
   if [ -n "$sdk_root" ] &&
     [ -n "$image_arch" ] &&
     [ -d "$sdk_root/system-images/android-35/google_apis/$image_arch" ]; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-006" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-006" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-006" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-006" "fail"
   fi
 
   if grep -Fq 'id("com.android.application") version "8.7.3" apply false' "$compose_fixture/build.gradle.kts" &&
@@ -201,9 +201,9 @@ run_android_checks() {
     grep -Fq 'compileSdk = 35' "$compose_fixture/app/build.gradle.kts" &&
     grep -Fq 'targetSdk = 35' "$compose_fixture/app/build.gradle.kts" &&
     grep -Fq 'compose = true' "$compose_fixture/app/build.gradle.kts"; then
-    record_check "JAQUES-NATIVE-READY-ANDROID-007" "pass"
+    record_check "JACQUES-NATIVE-READY-ANDROID-007" "pass"
   else
-    record_check "JAQUES-NATIVE-READY-ANDROID-007" "fail"
+    record_check "JACQUES-NATIVE-READY-ANDROID-007" "fail"
   fi
 }
 
@@ -228,7 +228,7 @@ emit_json() {
   if [ "$overall_ready" -eq 1 ]; then
     ready="true"
   fi
-  printf '{"kind":"jaques-native-runtime-readiness/v1","target":"%s","ready":%s,"checks":[' "$target" "$ready"
+  printf '{"kind":"jacques-native-runtime-readiness/v1","target":"%s","ready":%s,"checks":[' "$target" "$ready"
   while [ "$index" -lt "${#check_ids[@]}" ]; do
     if [ "$index" -gt 0 ]; then
       printf ','

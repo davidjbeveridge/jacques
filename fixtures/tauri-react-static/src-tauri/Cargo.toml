@@ -1,8 +1,8 @@
 [package]
-name = "jaques-tauri-react-fixture"
+name = "jacques-tauri-react-fixture"
 version = "0.0.0"
-description = "Pinned JAQUES Tauri plus React desktop fixture"
-authors = ["JAQUES contributors"]
+description = "Pinned JACQUES Tauri plus React desktop fixture"
+authors = ["JACQUES contributors"]
 license = "Apache-2.0"
 edition = "2024"
 rust-version = "1.85"

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/jacques-mcp-design-source-snapshot/1/schema.json",
+  "title": "JACQUES offline external-MCP design-source snapshot v1",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "provider", "upstream", "capture", "trust", "artifacts", "capabilities", "losses"],
+  "properties": {
+    "schemaVersion": {"const": "1"},
+    "kind": {"const": "jacques-mcp-design-source-snapshot"},
+    "provider": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "version": {"$ref": "#/$defs/version"}
+      },
+      "additionalProperties": false
+    },
+    "upstream": {
+      "type": "object",
+      "required": ["sourceRefSha256"],
+      "properties": {"sourceRefSha256": {"$ref": "#/$defs/digest"}},
+      "additionalProperties": false
+    },
+    "capture": {
+      "type": "object",
+      "required": ["method", "protocolRevision", "capturedAt"],
+      "properties": {
+        "method": {"enum": ["resource", "tool-result"]},
+        "protocolRevision": {"$ref": "#/$defs/version"},
+        "capturedAt": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+      },
+      "additionalProperties": false
+    },
+    "trust": {"const": "external-unverified"},
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/status"}
+    },
+    "losses": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "items": {"$ref": "#/$defs/status"}
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9._+-]+$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "status": {
+      "type": "object",
+      "required": ["id", "status"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "status": {"enum": ["manual", "unavailable"]}
+      },
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["id", "type", "mediaType", "sha256", "evidence"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "type": {"enum": ["design-md", "dtcg", "html", "image", "svg", "pdf", "structured-json"]},
+        "mediaType": {"enum": ["text/markdown", "application/json", "text/html", "image/png", "image/jpeg", "image/svg+xml", "application/pdf"]},
+        "sha256": {"$ref": "#/$defs/digest"},
+        "evidence": {"$ref": "#/$defs/evidence"}
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "payload"],
+          "properties": {
+            "kind": {"const": "base64"},
+            "payload": {"type": "string", "minLength": 4, "maxLength": 349528, "pattern": "^[A-Za-z0-9+/]+={0,2}$"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["kind", "lossStatus"],
+          "properties": {
+            "kind": {"const": "metadata-only"},
+            "lossStatus": {"enum": ["manual", "unavailable"]}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

@@ -6,10 +6,10 @@ Accepted for one fixture-installed, local-browser evidence slice.
 
 ## Decision
 
-`jaques-adapter-web` remains a pure, in-memory planner. For an explicit Vue 3/Vite
+`jacques-adapter-web` remains a pure, in-memory planner. For an explicit Vue 3/Vite
 `src/` surface with the required generated-CSS entry import,
 `plan_vite_dev_bridge` returns a content-addressed
-`src/jaques.dev-bridge.ts` artifact. It is not a new CLI persistence route and
+`src/jacques.dev-bridge.ts` artifact. It is not a new CLI persistence route and
 does not add an adapter capability claim for installation.
 
 The artifact exports an installer. The checked-in Vue/Vite fixture explicitly
@@ -17,12 +17,12 @@ imports it, then calls it only when `import.meta.env.DEV` is true with its
 declared surface ID, `web`. Production Vite output is checked to contain no
 bridge global. Development installation creates one non-enumerable,
 non-writable, non-configurable, frozen
-`window.__JAQUES_VUE_DEV_BRIDGE__` read model. Its only operation is `inspect()`.
+`window.__JACQUES_VUE_DEV_BRIDGE__` read model. Its only operation is `inspect()`.
 
 Each inspection returns a fresh frozen snapshot containing:
 
-- `jaques-vue-dev-bridge/v1` schema version;
-- fixed `jaques/vue` adapter identity and version;
+- `jacques-vue-dev-bridge/v1` schema version;
+- fixed `jacques/vue` adapter identity and version;
 - the explicitly supplied surface ID plus planner-detected Vue/Vite/source
   facts;
 - lexically ordered, de-duplicated component IDs from the bounded planner; and

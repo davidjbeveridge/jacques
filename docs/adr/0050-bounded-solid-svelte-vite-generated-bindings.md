@@ -6,22 +6,22 @@ Accepted for a narrow generated-file persistence slice.
 
 ## Decision
 
-`jaques-adapter-web` remains a pure, in-memory planner. The CLI and runtime add
+`jacques-adapter-web` remains a pure, in-memory planner. The CLI and runtime add
 two distinct host routes:
 
 ```text
-jaques generate solid-bindings plan|apply|validate
-jaques generate svelte-bindings plan|apply|validate
+jacques generate solid-bindings plan|apply|validate
+jacques generate svelte-bindings plan|apply|validate
 ```
 
 Each route accepts only its manifest-declared direct Vite surface. Solid
 requires direct `solid-js` evidence and exactly one `src/main.tsx` or
 `src/main.jsx` entry. Svelte requires direct `svelte` evidence and exactly one
 `src/main.ts` or `src/main.js` entry. The selected entry must explicitly
-side-effect import `./jaques.presentation.generated.css`.
+side-effect import `./jacques.presentation.generated.css`.
 
 Plan, apply, and validate operate on exactly
-`src/jaques.presentation.generated.css`. Each plan binds the fixed package/Vite/
+`src/jacques.presentation.generated.css`. Each plan binds the fixed package/Vite/
 entry input candidates, including required absence, the manifest-declared
 input,
 registry, manifest, adapter version requirement, and prior target state. The

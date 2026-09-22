@@ -1,0 +1,71 @@
+schemaVersion: "1.0"
+kind: jacques-manifest
+id: jacques-toolkit
+version: 0.1.0
+repository:
+  role: mixed
+  topology: monorepo
+design:
+  entryPoints:
+    - DESIGN.md
+  registry: design/presentation/registry.yaml
+policy:
+  profile: jacques
+  releaseChannel: development
+surfaces:
+  - id: cli
+    path: crates/jacques-cli
+    adapter:
+      id: jacques/rust-cli
+      version: ^0.1
+    capabilityProfile: terminal
+  - id: studio
+    path: studio
+    adapter:
+      id: jacques/react-vite
+      version: ^0.1
+    capabilityProfile: workstation
+  - id: react-vite-runtime-fixture
+    path: fixtures/react-vite-bindings
+    adapter:
+      id: jacques/react-css-modules
+      version: ^0.1
+    capabilityProfile: web-default
+    x-jacques:
+      runtimeFixture: react-vite-ssr-hydration
+  - id: vue-vite-runtime-fixture
+    path: fixtures/vue-css-modules
+    adapter:
+      id: jacques/vue
+      version: ^0.1
+    capabilityProfile: web-default
+    x-jacques:
+      runtimeFixture: vue-vite-ssr-hydration
+  - id: solid-vite-runtime-fixture
+    path: fixtures/solid-css-modules
+    adapter:
+      id: jacques/solid
+      version: ^0.1
+    capabilityProfile: web-default
+    x-jacques:
+      runtimeFixture: solid-vite-ssr-hydration
+  - id: svelte-vite-runtime-fixture
+    path: fixtures/svelte-css-modules
+    adapter:
+      id: jacques/svelte
+      version: ^0.1
+    capabilityProfile: web-default
+    x-jacques:
+      runtimeFixture: svelte-vite-ssr-hydration
+generated:
+  - path: crates/jacques-cli/src/generated
+    owner: cli
+validation:
+  commands:
+    - id: foundation
+      argv:
+        - bash
+        - scripts/validate-foundation.sh
+x-jacques:
+  policyProfile: jacques
+  designEntryPoint: DESIGN.md

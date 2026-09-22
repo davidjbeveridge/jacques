@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "jaques-mcp-stdio-process-corpus/v1",
-  "kind": "jaques-mcp-stdio-process-corpus",
+  "schemaVersion": "jacques-mcp-stdio-process-corpus/v1",
+  "kind": "jacques-mcp-stdio-process-corpus",
   "workspaceIdentity": "minimal-v1",
   "scenarios": [
     {

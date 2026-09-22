@@ -6,13 +6,13 @@ Accepted for a narrow Phase-4/6/7/8 foundation.
 
 ## Decision
 
-JAQUES adds a closed `jaques-adapter-conformance-report` v1 and a sanitized,
+JACQUES adds a closed `jacques-adapter-conformance-report` v1 and a sanitized,
 read-only inspection projection. The v1 route accepts only one explicit
 report selected under a pinned workspace root:
 
 ```text
-jaques adapter conformance inspect --workspace <dir> --report <repository-relative-json> [--json]
-jaques adapter conformance validate --workspace <dir> --report <repository-relative-json> [--json]
+jacques adapter conformance inspect --workspace <dir> --report <repository-relative-json> [--json]
+jacques adapter conformance validate --workspace <dir> --report <repository-relative-json> [--json]
 ```
 
 The report must account for all fifteen requirements in the section-14.3

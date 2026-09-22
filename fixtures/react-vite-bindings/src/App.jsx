@@ -7,32 +7,32 @@ export function App() {
   const [childEvents, setChildEvents] = React.useState(0);
 
   return (
-    <main className={styles.surface} data-jaques-render="server">
-      <h1 className={styles.title}>JAQUES binding fixture</h1>
+    <main className={styles.surface} data-jacques-render="server">
+      <h1 className={styles.title}>JACQUES binding fixture</h1>
       <HydrationProbe />
-      <section data-jaques-behavior-probe>
+      <section data-jacques-behavior-probe>
         <button
           type="button"
-          data-jaques-controlled-toggle
+          data-jacques-controlled-toggle
           aria-label="Toggle controlled state"
           aria-pressed={controlled}
           onClick={() => setControlled((current) => !current)}
         >
           Controlled: {controlled ? 'on' : 'off'}
         </button>
-        <input data-jaques-uncontrolled-input defaultValue="seed" aria-label="Uncontrolled value" />
+        <input data-jacques-uncontrolled-input defaultValue="seed" aria-label="Uncontrolled value" />
         <BehaviorFrame onAction={() => setChildEvents((current) => current + 1)}>
-          <span data-jaques-slot-content>Shared slot content</span>
+          <span data-jacques-slot-content>Shared slot content</span>
         </BehaviorFrame>
         <div
-          data-jaques-controlled-status
+          data-jacques-controlled-status
           role="status"
           aria-live="polite"
           aria-atomic="true"
         >
           Controlled state: {controlled ? 'on' : 'off'}
         </div>
-        <output data-jaques-event-count>Child events: {childEvents}</output>
+        <output data-jacques-event-count>Child events: {childEvents}</output>
       </section>
     </main>
   );
@@ -44,13 +44,13 @@ function HydrationProbe() {
 
   React.useEffect(() => {
     setHydrated(true);
-    globalThis.__JAQUES_REACT_VITE_SSR_HYDRATED__ = true;
+    globalThis.__JACQUES_REACT_VITE_SSR_HYDRATED__ = true;
   }, []);
 
   return (
     <button
       type="button"
-      data-jaques-hydrated={hydrated ? 'true' : 'false'}
+      data-jacques-hydrated={hydrated ? 'true' : 'false'}
       onClick={() => setCount((current) => current + 1)}
     >
       Hydration counter: {count}

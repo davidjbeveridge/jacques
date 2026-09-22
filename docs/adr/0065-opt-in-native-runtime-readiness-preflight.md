@@ -7,7 +7,7 @@ Accepted for prerequisite diagnosis only.
 ## Decision
 
 `scripts/preflight-native-runtime.sh` provides a closed
-`jaques-native-runtime-readiness/v1` text or JSON report for selected iOS, Android,
+`jacques-native-runtime-readiness/v1` text or JSON report for selected iOS, Android,
 or both targets. It exits successfully only when every selected prerequisite
 passes, fails closed when one is unavailable or malformed, and rejects invalid
 arguments.

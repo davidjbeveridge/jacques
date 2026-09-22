@@ -31,7 +31,7 @@ function sourceDigest(root) {
 }
 
 function copyFixture(label) {
-  const root = mkdtempSync(join(tmpdir(), `jaques-html-screenshot-evidence-test-${label}-`));
+  const root = mkdtempSync(join(tmpdir(), `jacques-html-screenshot-evidence-test-${label}-`));
   cpSync(fixtureRoot, root, { recursive: true });
   return root;
 }

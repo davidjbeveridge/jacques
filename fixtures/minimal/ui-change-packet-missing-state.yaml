@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: jaques-ui-change-packet
+kind: jacques-ui-change-packet
 id: diagnostic-packet
 version: 0.1.0
 title: Validate missing fixture state

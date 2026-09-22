@@ -6,7 +6,7 @@ Accepted as a bounded interoperability foundation.
 
 ## Decision
 
-JAQUES defines `jaques-context-packet` v1 as an explicitly selected,
+JACQUES defines `jacques-context-packet` v1 as an explicitly selected,
 repository-local YAML reference list. It permits only a closed set of consumer
 names—Stitch, Claude, Codex, Cursor, and GitHub Copilot—and a bounded set of
 unique repository-relative materials, each bound to a SHA-256 digest.

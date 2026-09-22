@@ -6,7 +6,7 @@ Accepted for the first executable change-aware CI slice.
 
 ## Decision
 
-`jaques-core` owns one pure `jaques-check-plan/v1` planner. It accepts only a typed
+`jacques-core` owns one pure `jacques-check-plan/v1` planner. It accepts only a typed
 manifest (when one parsed successfully), a requested check tier, and explicit
 normalized repository-relative changed paths. It has no filesystem, VCS,
 process, environment, clock, or network access.
@@ -20,12 +20,12 @@ and compatibility or release tier requests return stable diagnostics and no
 partial plan; they never silently become a lower-tier request. ADR 0071 adds a
 separate bounded static `ui` tier while preserving this fast-tier contract.
 
-`jaques check plan` serializes that deterministic plan. `jaques check run` executes
+`jacques check plan` serializes that deterministic plan. `jacques check run` executes
 only the selected in-process validators and returns a separate
-`jaques-check-run/v2` result. It never discovers changes from Git/VCS, runs a
+`jacques-check-run/v2` result. It never discovers changes from Git/VCS, runs a
 manifest-declared command, or grants subprocess authority. A malformed
 manifest produces a manifest-only failing plan/run rather than a panic or an
-attempt to read declared inputs. Existing bare `jaques check --ci` retains the
+attempt to read declared inputs. Existing bare `jacques check --ci` retains the
 full implemented fast-tier behavior for compatibility.
 
 ## Consequences

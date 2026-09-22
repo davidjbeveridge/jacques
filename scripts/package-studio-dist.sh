@@ -7,7 +7,7 @@ set -euo pipefail
 
 workspace_root="$(cd "$(dirname "$0")/.." && pwd)"
 source_dir="${1:-$workspace_root/studio/presentation-studio/dist}"
-destination_dir="$workspace_root/crates/jaques-daemon/studio-dist"
+destination_dir="$workspace_root/crates/jacques-daemon/studio-dist"
 
 if [[ ! -d "$source_dir" ]]; then
   echo "Studio Vite build directory does not exist: $source_dir" >&2
@@ -43,19 +43,19 @@ cleanup() { rm -rf "$staging_dir"; }
 trap cleanup EXIT
 
 sed \
-  -e "s|/$js_file|/assets/jaques-studio.js|g" \
-  -e "s|/$css_file|/assets/jaques-studio.css|g" \
+  -e "s|/$js_file|/assets/jacques-studio.js|g" \
+  -e "s|/$css_file|/assets/jacques-studio.css|g" \
   "$source_index" > "$staging_dir/index.html"
 
-if ! grep -Fq 'src="/assets/jaques-studio.js"' "$staging_dir/index.html" \
-  || ! grep -Fq 'href="/assets/jaques-studio.css"' "$staging_dir/index.html"; then
+if ! grep -Fq 'src="/assets/jacques-studio.js"' "$staging_dir/index.html" \
+  || ! grep -Fq 'href="/assets/jacques-studio.css"' "$staging_dir/index.html"; then
   echo "Studio index rewrite did not produce the fixed daemon routes" >&2
   exit 1
 fi
 
 install -d "$destination_dir"
 install -m 0644 "$staging_dir/index.html" "$destination_dir/index.html"
-install -m 0644 "$source_dir/$js_file" "$destination_dir/jaques-studio.js"
-install -m 0644 "$source_dir/$css_file" "$destination_dir/jaques-studio.css"
+install -m 0644 "$source_dir/$js_file" "$destination_dir/jacques-studio.js"
+install -m 0644 "$source_dir/$css_file" "$destination_dir/jacques-studio.css"
 
 echo "Packaged fixed Studio embed assets into $destination_dir"

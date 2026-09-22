@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.invalid/schemas/jacques-presentation-inspection.schema.json",
+  "title": "JACQUES canonical presentation inspection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "present", "valid", "registry", "variables", "resolvedDefaultValues", "diagnostics"],
+  "properties": {
+    "schemaVersion": { "const": "jacques-presentation-inspection/v1" },
+    "present": { "type": "boolean" },
+    "valid": { "type": "boolean" },
+    "registry": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "version", "defaultMode", "modes"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1 },
+            "version": { "type": "string", "minLength": 1 },
+            "defaultMode": { "type": "string", "minLength": 1 },
+            "modes": { "type": "array", "items": { "$ref": "#/$defs/mode" } }
+          }
+        }
+      ]
+    },
+    "variables": { "type": "array", "items": { "$ref": "#/$defs/variable" } },
+    "resolvedDefaultValues": { "type": "object", "additionalProperties": { "type": "string" } },
+    "diagnostics": { "$ref": "#/$defs/validationReport" }
+  },
+  "$defs": {
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "extends"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "extends": { "type": ["string", "null"] }
+      }
+    },
+    "variable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "editable", "allowedModes", "allowedScopes", "constraints", "affects"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "domain": { "$ref": "#/$defs/domain" },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "editable": { "type": "boolean" },
+        "allowedModes": { "type": "array", "items": { "type": "string" } },
+        "allowedScopes": { "type": "array", "items": { "type": "string" } },
+        "constraints": { "type": "array", "items": { "$ref": "#/$defs/constraint" } },
+        "affects": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "domain": {
+      "enum": ["brand-mapping", "canvas", "surface", "text", "typography", "layout", "action", "control", "field", "navigation", "panel", "table", "status", "overlay", "motion", "focus", "data-visualization", "environment"]
+    },
+    "unit": { "enum": ["px", "rem", "em", "percent", "ms", "s", "deg"] },
+    "constraint": {
+      "oneOf": [
+        {
+          "type": "object", "required": ["kind", "value"],
+          "properties": { "kind": { "const": "minimum" }, "value": { "type": "number" } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "value"],
+          "properties": { "kind": { "const": "maximum" }, "value": { "type": "number" } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "value"],
+          "properties": { "kind": { "const": "step" }, "value": { "type": "number" } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "value"],
+          "properties": { "kind": { "const": "unit" }, "value": { "$ref": "#/$defs/unit" } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "values"],
+          "properties": { "kind": { "const": "enum-values" }, "values": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "ids"],
+          "properties": { "kind": { "const": "references" }, "ids": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "allowed"],
+          "properties": { "kind": { "const": "modes" }, "allowed": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "allowed"],
+          "properties": { "kind": { "const": "profiles" }, "allowed": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false
+        },
+        {
+          "type": "object", "required": ["kind", "foreground", "background", "minimumRatio"],
+          "properties": { "kind": { "const": "contrast" }, "foreground": { "type": "string" }, "background": { "type": "string" }, "minimumRatio": { "type": "number" } }, "additionalProperties": false
+        }
+      ]
+    },
+    "validationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostics"],
+      "properties": {
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["error", "warning", "note"] },
+        "message": { "type": "string" },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["line", "column"],
+          "properties": {
+            "path": { "type": "string" },
+            "line": { "type": "integer", "minimum": 1 },
+            "column": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "pointer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "remediation": { "type": "string" }
+      }
+    }
+  }
+}

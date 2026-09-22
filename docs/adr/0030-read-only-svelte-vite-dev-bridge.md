@@ -6,22 +6,22 @@ Accepted for one fixture-installed, local-browser evidence slice.
 
 ## Decision
 
-`jaques-adapter-web` remains a pure, in-memory planner. For an explicit
+`jacques-adapter-web` remains a pure, in-memory planner. For an explicit
 Svelte/Vite `src/` surface with a direct `svelte` dependency, exactly one
 `src/main.ts` or `src/main.js` entry, and the required generated-CSS side-effect
 import, `plan_vite_dev_bridge` returns a content-addressed
-`src/jaques.dev-bridge.ts` artifact. It is not a CLI persistence route and does
+`src/jacques.dev-bridge.ts` artifact. It is not a CLI persistence route and does
 not add an adapter capability claim for installation or generated CSS.
 
 The artifact exports an installer. The checked-in Svelte/Vite fixture imports
 it, then calls it only when `import.meta.env.DEV` is true with its declared
 surface ID, `web`. Production Vite output is checked to contain no bridge
 global. Development installation creates one non-enumerable, non-writable,
-non-configurable, frozen `window.__JAQUES_SVELTE_DEV_BRIDGE__` read model. Its
+non-configurable, frozen `window.__JACQUES_SVELTE_DEV_BRIDGE__` read model. Its
 only operation is `inspect()`.
 
 Each inspection returns a fresh frozen snapshot containing the
-`jaques-svelte-dev-bridge/v1` schema version, fixed `jaques/svelte` adapter identity
+`jacques-svelte-dev-bridge/v1` schema version, fixed `jacques/svelte` adapter identity
 and version, the supplied surface ID plus planner-declared Svelte/Vite/source
 facts, lexically ordered component IDs, and planner-derived generated CSS
 custom-property names with their current browser-resolved values.

@@ -4,8 +4,8 @@
  * it does not attempt a screen-reader, tab-order, or conformance audit.
  */
 
-const controlSelector = '[data-jaques-controlled-toggle]';
-const statusSelector = '[data-jaques-controlled-status]';
+const controlSelector = '[data-jacques-controlled-toggle]';
+const statusSelector = '[data-jacques-controlled-status]';
 const controlName = 'Toggle controlled state';
 
 async function inspectState(evaluate) {
@@ -48,7 +48,7 @@ function propertyValue(node, name) {
 }
 
 async function accessibilityNode(client, selector) {
-  const objectGroup = 'jaques-vite-keyboard-accessibility';
+  const objectGroup = 'jacques-vite-keyboard-accessibility';
   const resolved = await client.send('Runtime.evaluate', {
     expression: `document.querySelector(${JSON.stringify(selector)})`,
     objectGroup,

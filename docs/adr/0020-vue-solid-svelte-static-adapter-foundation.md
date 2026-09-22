@@ -6,7 +6,7 @@ Accepted for a bounded first implementation slice.
 
 ## Decision
 
-JAQUES provides `jaques-adapter-web` as a single pure adapter implementation with
+JACQUES provides `jacques-adapter-web` as a single pure adapter implementation with
 separate declared descriptors for Vue, Solid, and Svelte. It accepts only an
 in-memory, traversal-free snapshot, requires package dependency and `src/`
 evidence, and emits no side effects. Component indexing is deliberately
@@ -16,14 +16,14 @@ generated binding placement boundaries and creates content-addressed plans.
 
 The later Solid/Vite bridge addition is a deliberately narrow exception to the
 otherwise static-only execution boundary: its pure planner can propose one
-inert-on-import `src/jaques.dev-bridge.ts` read model for a direct `solid-js` Vite
+inert-on-import `src/jacques.dev-bridge.ts` read model for a direct `solid-js` Vite
 surface with exactly one TSX/JSX entry and the generated-CSS import. The
 proposal is not a write, CLI route, generated-CSS persistence route, or adapter
 capability claim; its fixture installs only in development and production-build
 validation checks that the global is absent.
 
 The later Svelte/Vite bridge addition has the same narrow boundary: its pure
-planner can propose one inert-on-import `src/jaques.dev-bridge.ts` read model for
+planner can propose one inert-on-import `src/jacques.dev-bridge.ts` read model for
 a direct `svelte` Vite surface with exactly one TS/JS entry and the
 generated-CSS import. It is not a write, CLI route, generated-CSS persistence
 route, or adapter capability claim; the fixture installs only in development

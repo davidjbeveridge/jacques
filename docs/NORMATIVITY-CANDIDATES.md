@@ -1,4 +1,4 @@
-# JAQUES implicit-normativity triage
+# JACQUES implicit-normativity triage
 
 ## Status
 
@@ -30,7 +30,7 @@ This inventory prevents both bad outcomes:
 - silently excluding a binding commitment; and
 - inventing duplicate requirements merely because a keyword appears.
 
-It does not supersede JAQUES-SPEC.md, requirements.yaml, or RELEASE-GATES.md.
+It does not supersede JACQUES-SPEC.md, requirements.yaml, or RELEASE-GATES.md.
 
 ## Required classification pass
 
@@ -56,8 +56,8 @@ an automatic requirement generator.
 
 Run the source-bound check with:
 
-    cargo run -p jaques-cli -- requirements candidates validate \
-      docs/JAQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
+    cargo run -p jacques-cli -- requirements candidates validate \
+      docs/JACQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
       docs/normativity-classifications.yaml
 
 ## Triage order
@@ -75,7 +75,7 @@ Run the source-bound check with:
 
 ## Current guardrails
 
-- Never change JAQUES-SPEC.md solely to make a scanner easier to use.
+- Never change JACQUES-SPEC.md solely to make a scanner easier to use.
 - Do not auto-promote a token match to a requirement ID.
 - Do not create duplicate IDs for an explicit restatement.
 - Do not call source traceability complete if this classification ledger drifts

@@ -6,9 +6,9 @@ Accepted for one bounded standalone transport-regression slice.
 
 ## Decision
 
-JAQUES adds a closed test-only transcript driven through the compiled `jaques-mcp`
+JACQUES adds a closed test-only transcript driven through the compiled `jacques-mcp`
 binary as a real child process. The harness selects only
-`env!("CARGO_BIN_EXE_jaques-mcp")`, starts it in the checked-in `fixtures/minimal`
+`env!("CARGO_BIN_EXE_jacques-mcp")`, starts it in the checked-in `fixtures/minimal`
 workspace with piped stdin, stdout, and stderr, sends a fixed newline-delimited
 JSON-RPC byte sequence, closes stdin, and waits for clean EOF. No shell,
 caller-selected executable, URL, listener, daemon, network, environment input,

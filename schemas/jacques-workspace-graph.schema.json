@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/jacques-workspace-graph/v1/schema.json",
+  "title": "JACQUES local workspace graph",
+  "description": "A deterministic, read-only projection of explicitly declared workspace-local repositories, interface systems, and compatibility edges. It is not a package, remote, or filesystem discovery result.",
+  "type": "object",
+  "required": ["schemaVersion", "workspaceId", "repositories", "systems", "relationships"],
+  "properties": {
+    "schemaVersion": { "const": "jacques-workspace-graph/v1" },
+    "workspaceId": { "$ref": "#/$defs/identifier" },
+    "repositories": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/repository" }
+    },
+    "systems": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/system" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/relationship" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "workspacePath": {
+      "anyOf": [
+        { "const": "." },
+        { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$)).+$" }
+      ]
+    },
+    "repository": {
+      "type": "object",
+      "required": ["id", "role", "topology", "path", "source"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "role": { "enum": ["application-system", "design-system", "surface", "mixed"] },
+        "topology": { "enum": ["embedded", "monorepo", "separate-system", "separate-surface", "mixed", "microfrontend"] },
+        "path": { "$ref": "#/$defs/workspacePath" },
+        "source": { "enum": ["self-repository", "declared-workspace"] }
+      },
+      "additionalProperties": false
+    },
+    "system": {
+      "type": "object",
+      "required": ["id", "version", "repositoryId", "path", "source"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "kind": { "enum": ["design-system", "design-contract"] },
+        "version": { "$ref": "#/$defs/semver" },
+        "repositoryId": { "$ref": "#/$defs/identifier" },
+        "path": { "$ref": "#/$defs/workspacePath" },
+        "source": { "enum": ["self-system", "declared-workspace"] }
+      },
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "required": ["consumerId", "consumerKind", "systemId", "versionRequirement"],
+      "properties": {
+        "consumerId": { "$ref": "#/$defs/identifier" },
+        "consumerKind": { "enum": ["system", "surface"] },
+        "systemId": { "$ref": "#/$defs/identifier" },
+        "versionRequirement": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

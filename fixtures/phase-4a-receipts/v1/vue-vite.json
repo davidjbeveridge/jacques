@@ -1,31 +1,31 @@
 {
-  "schemaVersion": "jaques-phase-4a-receipt/v1",
-  "kind": "jaques-phase-4a-receipt",
+  "schemaVersion": "jacques-phase-4a-receipt/v1",
+  "kind": "jacques-phase-4a-receipt",
   "target": "vue-vite",
   "adapter": {
-    "id": "jaques/vue",
+    "id": "jacques/vue",
     "version": "0.1.0"
   },
   "surface": "web",
   "fixture": {
     "id": "vue-vite",
     "root": "fixtures/vue-css-modules",
-    "inputDigest": "sha256:d23135a73db64634c68bab0e32cf23d4f8fc71d4f3dd87a2de746de9ff9b7c16"
+    "inputDigest": "sha256:8b92d83341b83ae4fd60be4f47c3eedd198a219a343dba1341410a78e84f2e89"
   },
   "execution": {
     "commandId": "phase-4a.receipt.vue-vite.v1",
     "command": "bash scripts/validate-vue-vite-ssr-fixture.sh",
     "runner": "scripts/validate-vue-vite-ssr-fixture.sh",
-    "runnerSha256": "sha256:3a500996479483f33942f92f6b00232f462b3045c26e90c1eb4cf5af3820725d",
+    "runnerSha256": "sha256:3db696be218f3986e1a8ed821aba8877bdca07dbf8d379165531f6fd8b679cfc",
     "hostProfile": "vite",
     "runtimeEvidence": {
       "result": {
-        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "vue-vite",
-        "runId": "7018826b25075ac6d9c468a7d336b3f2",
+        "runId": "e57a3203dc4152893ac98592337c7982",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:aef7e65a98926e948b144d96b35034eab05eb1cc69448783dee2f322620b37dd",
+      "resultTranscriptSha256": "sha256:33898ef3a40b647edd7867bf0447bffe2939c479b1caed9413fcf2181e6467b0",
       "hostPlatform": "darwin"
     }
   },

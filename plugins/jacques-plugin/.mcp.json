@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jacques": {
+      "command": "jacques-mcp",
+      "args": []
+    }
+  }
+}

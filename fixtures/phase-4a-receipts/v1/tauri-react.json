@@ -1,31 +1,31 @@
 {
-  "schemaVersion": "jaques-phase-4a-receipt/v1",
-  "kind": "jaques-phase-4a-receipt",
+  "schemaVersion": "jacques-phase-4a-receipt/v1",
+  "kind": "jacques-phase-4a-receipt",
   "target": "tauri-react",
   "adapter": {
-    "id": "jaques/tauri",
+    "id": "jacques/tauri",
     "version": "0.1.0"
   },
   "surface": "desktop",
   "fixture": {
     "id": "tauri-react",
     "root": "fixtures/tauri-react-static",
-    "inputDigest": "sha256:761d71237b52ad1150bbc153447a1aa71cf86058216dec7dcc0ff76e9b1a342b"
+    "inputDigest": "sha256:35333e7eee2bf44ad01593d4c4337b11b68ff55b2d8bdbf5231625d4dd3f2194"
   },
   "execution": {
     "commandId": "phase-4a.receipt.tauri-react.v1",
     "command": "node scripts/validate-tauri-react-runtime-fixture.mjs",
     "runner": "scripts/validate-tauri-react-runtime-fixture.mjs",
-    "runnerSha256": "sha256:763e49d5034f47f3c2e1a5b858951727325d1b399e4c7b518c97d41280e721f9",
+    "runnerSha256": "sha256:09ab1204666462375df543610ad62068e567bc27e27902a2af676c320426d4d3",
     "hostProfile": "macos-tauri-webview",
     "runtimeEvidence": {
       "result": {
-        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "tauri-react",
-        "runId": "88499f61404df568f460fe7567f1c8cb",
+        "runId": "4a60600f0dc4849adc049fc0f517de01",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:569dc19e915e3361c566995c70e2944606171ff8a7679d4077d2f34f5f04f8cb",
+      "resultTranscriptSha256": "sha256:02b01a9b37e0faf8f8e4c898b9d1b7f67ca1f79a5ebc98e7a5619f2ef8277cd6",
       "hostPlatform": "darwin"
     }
   },

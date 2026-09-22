@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/jacques-skill-provider-catalog/1/schema.json",
+  "title": "JACQUES skill provider catalog",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "providers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "const": "jacques-skill-provider-catalog" },
+    "providers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/provider" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?![A-Za-z]:)[^\\u0000-\\u001f\\u007f]+$"
+    },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "provider": {
+      "type": "object",
+      "required": [
+        "source",
+        "skill",
+        "skillPath",
+        "skillSha256",
+        "descriptorPath",
+        "descriptorSha256"
+      ],
+      "properties": {
+        "source": { "enum": ["workspace", "user", "bundled", "fallback"] },
+        "skill": { "$ref": "#/$defs/identifier" },
+        "skillPath": { "$ref": "#/$defs/relativePath" },
+        "skillSha256": { "$ref": "#/$defs/sha256" },
+        "descriptorPath": { "$ref": "#/$defs/relativePath" },
+        "descriptorSha256": { "$ref": "#/$defs/sha256" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

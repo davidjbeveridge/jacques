@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-fixture-manifest/v1",
-  "kind": "jaques-adapter-conformance-fixture-manifest",
+  "schemaVersion": "jacques-adapter-conformance-fixture-manifest/v1",
+  "kind": "jacques-adapter-conformance-fixture-manifest",
   "id": "svelte-vite",
   "surface": "svelte",
   "framework": "vite",
@@ -9,55 +9,55 @@
   "fixtureFiles": [
     {
       "path": "fixtures/svelte-css-modules/index.html",
-      "sha256": "sha256:e07922b2673fdfc0a8dab6d6d38bb68537103e6440eb6d8fe36ab4070de68125"
+      "sha256": "sha256:e1bda4634c4fcb9e3bac478a6e45bc4b772640b3e1792aecc9950f6ffb1c568e"
     },
     {
       "path": "fixtures/svelte-css-modules/package-lock.json",
-      "sha256": "sha256:1d308e16ae22ed3377b66e4bd2e2e7978dc5648c355e62c9dfbbdd4d67c4fe6b"
+      "sha256": "sha256:38d273584897c29fcef64bf5adca7f50ded77b1f07393f09dbebc0b98fa6a4dd"
     },
     {
       "path": "fixtures/svelte-css-modules/package.json",
-      "sha256": "sha256:de93868c92d9a8d830427356409e5c11edccc3a43eaf890fa1a857e20f708d16"
+      "sha256": "sha256:4ba6bbe2e9f41672be4d537649b3a058e52af7de9e7373be0eddf4e80d63b766"
     },
     {
       "path": "fixtures/svelte-css-modules/server.mjs",
-      "sha256": "sha256:24277eb9c8edb8eb53177975bd8501706f5a0fa071ab8152b036100999f40965"
+      "sha256": "sha256:dfe719dafad3356f6060d5b5fd0a6f9bbf2528f0ddea752b703dba3e7072ad6e"
     },
     {
       "path": "fixtures/svelte-css-modules/src/App.svelte",
-      "sha256": "sha256:fcb2c6fce5d5ba6bf9658b2271e32926984b52567c74c2e3dbcaa51fdae901c0"
+      "sha256": "sha256:741dec0bfacfd6f2104d835bcaa60afc3566852b64627de85ffcb4b4674e8f45"
     },
     {
       "path": "fixtures/svelte-css-modules/src/entry-client.ts",
-      "sha256": "sha256:804c877d588a08e4fa7130d0a896521b27fb8d40110f91cbc06c3f06c7979ce0"
+      "sha256": "sha256:495a5e730514c5c77593bd9b0c52178e94b921ccaeadd58754d7374ff2745790"
     },
     {
       "path": "fixtures/svelte-css-modules/src/entry-server.ts",
       "sha256": "sha256:f236d0fddbdc9829665ff3397426382050cbf6ca56113a7375cdaa5ba46b6db5"
     },
     {
-      "path": "fixtures/svelte-css-modules/src/jaques.dev-bridge.ts",
-      "sha256": "sha256:ff7da16eef167140eec4380283b28e60ca6a98aa481753c7f07b4fa290b33ec1"
+      "path": "fixtures/svelte-css-modules/src/jacques.dev-bridge.ts",
+      "sha256": "sha256:6fc93a7976213315955133cddf3fe043f75e7a17c9b0004c2f63771ff0670a0d"
     },
     {
-      "path": "fixtures/svelte-css-modules/src/jaques.presentation.generated.css",
-      "sha256": "sha256:c1704deb19188d27fa453d246aa84c612ef460a11efef874e8c6d5d1deddfa76"
+      "path": "fixtures/svelte-css-modules/src/jacques.presentation.generated.css",
+      "sha256": "sha256:2543eb9d0ed7fb417fd346b9c51d354a6cba413e5b4bf981c5ee7aed300357a2"
     },
     {
       "path": "fixtures/svelte-css-modules/src/lib/AccountSummary.module.css",
-      "sha256": "sha256:dbf9dc459adf0f263528bf05c2425a6b0ffd2a17ada87d1c4e5dd040ed95f314"
+      "sha256": "sha256:8e0336e1969c20a37134cbb1048afa4245724edaa9d225c88af31f51b675d42b"
     },
     {
       "path": "fixtures/svelte-css-modules/src/lib/AccountSummary.svelte",
-      "sha256": "sha256:f0fb33bbab2f260b5422e38fa0d595c051d245e6d101857c5b45c27fc9d1fe52"
+      "sha256": "sha256:37fdb15a177a6e17dfbcad4221289ba402b50e94c5cd3e8b5a010b5392b2ffb7"
     },
     {
       "path": "fixtures/svelte-css-modules/src/lib/BehaviorBoundary.svelte",
-      "sha256": "sha256:1814b40109f5d9c92ff3dfc4d9e024f0a682ac6d2e995b2fe44821d2fa118382"
+      "sha256": "sha256:5f69c86e6ee764dcf1d403ec243f0d3be42fe4d39ecd2d9b0871b707cb61f82e"
     },
     {
       "path": "fixtures/svelte-css-modules/src/main.ts",
-      "sha256": "sha256:bc864d76d83dfe68e7671605a9a713c41cfc024aaaed2e43c542dd53f514a5f1"
+      "sha256": "sha256:08c28c5fbadd2486e792164dfaeb1714f9f020ce05c3d3a9cb5ec2c7d72701f1"
     },
     {
       "path": "fixtures/svelte-css-modules/ssr.html",
@@ -79,17 +79,17 @@
   "sourceFacts": [
     {
       "path": "fixtures/svelte-css-modules/package.json",
-      "sha256": "sha256:de93868c92d9a8d830427356409e5c11edccc3a43eaf890fa1a857e20f708d16",
+      "sha256": "sha256:4ba6bbe2e9f41672be4d537649b3a058e52af7de9e7373be0eddf4e80d63b766",
       "syntax": "vite-package"
     },
     {
       "path": "fixtures/svelte-css-modules/src/App.svelte",
-      "sha256": "sha256:fcb2c6fce5d5ba6bf9658b2271e32926984b52567c74c2e3dbcaa51fdae901c0",
+      "sha256": "sha256:741dec0bfacfd6f2104d835bcaa60afc3566852b64627de85ffcb4b4674e8f45",
       "syntax": "svelte-component"
     },
     {
       "path": "fixtures/svelte-css-modules/src/lib/BehaviorBoundary.svelte",
-      "sha256": "sha256:1814b40109f5d9c92ff3dfc4d9e024f0a682ac6d2e995b2fe44821d2fa118382",
+      "sha256": "sha256:5f69c86e6ee764dcf1d403ec243f0d3be42fe4d39ecd2d9b0871b707cb61f82e",
       "syntax": "svelte-component"
     }
   ],

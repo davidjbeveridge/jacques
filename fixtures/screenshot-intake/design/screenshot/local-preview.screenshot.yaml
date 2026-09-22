@@ -1,5 +1,5 @@
 schemaVersion: 1
-kind: jaques-screenshot-intake
+kind: jacques-screenshot-intake
 screenshot:
   path: artifacts/local-preview.jpg
   format: jpeg

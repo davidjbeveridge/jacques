@@ -1,0 +1,8 @@
+{
+  "components": [
+    "AccountCard"
+  ],
+  "execution": "not-implemented",
+  "kind": "jacques-swiftui-preview-plan",
+  "surfaceRoot": "Sources"
+}

@@ -1,17 +1,17 @@
 schemaVersion: 1
-kind: jaques-skill-evaluation
-entrySkill: jaques
+kind: jacques-skill-evaluation
+entrySkill: jacques
 scenario: naive-ui-change
 mutationAuthority: approved
 routes:
   - stage: design
-    skill: jaques-design
+    skill: jacques-design
   - stage: plan
-    skill: jaques-plan
+    skill: jacques-plan
   - stage: implement
-    skill: jaques-implement
+    skill: jacques-implement
   - stage: review
-    skill: jaques-review
+    skill: jacques-review
 requiredStages:
   - design
   - plan

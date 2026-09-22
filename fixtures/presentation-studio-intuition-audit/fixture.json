@@ -1,6 +1,6 @@
 {
   "fixtureId": "presentation-studio-explicit-demo",
-  "target": "studio/presentation-studio/#jaques-demo=1",
+  "target": "studio/presentation-studio/#jacques-demo=1",
   "entryCondition": "Open the explicit local demo only; do not inspect source, DOM, accessibility tree, console, network, or docs before the cold visual pass.",
   "primaryTask": "Change the primary action color, see the preview, recover from a bad value, and open the review-only packet.",
   "successCondition": "A valid preview change is visible and the review dialog makes clear that repository application is unavailable.",
@@ -8,5 +8,5 @@
   "permittedSideEffects": "none",
   "hostScan": false,
   "requiredGates": ["Discover", "Understand", "Act", "Recover", "Confirm"],
-  "evidenceSchema": "jaques-interface-intuition-evidence/v1"
+  "evidenceSchema": "jacques-interface-intuition-evidence/v1"
 }

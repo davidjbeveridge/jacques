@@ -1,10 +1,10 @@
-# JAQUES: fastest path to useful reuse
+# JACQUES: fastest path to useful reuse
 
 Audit date: 2026-09-05. Task examined: `01a0407d-f8f4-7362-9102-8a778a6787f6`, “UI Design System Tool”. This is an analysis and proposed execution change, not a change to the approved specification or active goal.
 
 ## Judgment
 
-Keep the Rust core and existing adapters. Stop using full platform conformance as the prerequisite for personal use. Establish a bounded local-use milestone: install once, adopt in one real repository, complete one visible UI change, and repeat in a second repository without changing JAQUES itself.
+Keep the Rust core and existing adapters. Stop using full platform conformance as the prerequisite for personal use. Establish a bounded local-use milestone: install once, adopt in one real repository, complete one visible UI change, and repeat in a second repository without changing JACQUES itself.
 
 The full specification remains the product destination. Web/native breadth, Studio, interoperability, governance, and release certification remain explicit commitments. They should cease competing simultaneously for the next unit of development effort. A local-use milestone must not be reported as full product completion.
 
@@ -47,13 +47,13 @@ The user explicitly narrowed work to five Phase 4A targets with a five-row accep
 | --- | --- |
 | Deterministic manifests, registry, DESIGN.md, and lock checks | A copied minimal workspace passed lock generation and fast validation in this audit. This validates configuration, not application behavior. |
 | Generated React/Vite CSS lifecycle | Separate scratch workspace passed plan, apply, validate, and repeated apply returning `unchanged`, using the existing binary. It used fixture-derived application files; it is not an independent customer-project proof. |
-| Safe generated-file writes | Current-source `cargo test -p jaques-runtime --test generated_bindings --quiet` passed all 8 tests. |
+| Safe generated-file writes | Current-source `cargo test -p jacques-runtime --test generated_bindings --quiet` passed all 8 tests. |
 | Web/Tauri behavior groundwork | The checked-in Phase 4A ledger records bounded React, Vue, Solid, Svelte, and Tauri runtime receipts. They were not rerun in this audit. |
 | Agent skills and plugin packaging | Seven packaged skills exist. Distribution remains explicitly a fixture, not demonstrated host installation. |
 | Studio/MCP | Inspection, shared preview, and tightly bounded persistence exist. Arbitrary editing/persistence and complete application integration remain unfinished. |
 | Native and design-tool breadth | Useful contracts and groundwork exist; do not confuse declared/offline evidence with complete native implementations or live design-tool integration. |
 
-Current source pointers: `crates/jaques-adapter-react/src/lib.rs:366` for Vite-only restrictions; `fixtures/minimal/jaques.yaml:26` for the legacy adapter ID; `docs/PLUGIN-DISTRIBUTION.md:3` and `:33` for distribution limits; `scripts/validate-phase-2-contract-evidence.sh:24` for prose checks; `docs/PHASE-4A-ACCEPTANCE.md:40` for the closed matrix; `skills/jaques/SKILL.md:26` for workflow routing; `docs/BUILD-PLAN.md:18` for stale phase status.
+Current source pointers: `crates/jacques-adapter-react/src/lib.rs:366` for Vite-only restrictions; `fixtures/minimal/jacques.yaml:26` for the legacy adapter ID; `docs/PLUGIN-DISTRIBUTION.md:3` and `:33` for distribution limits; `scripts/validate-phase-2-contract-evidence.sh:24` for prose checks; `docs/PHASE-4A-ACCEPTANCE.md:40` for the closed matrix; `skills/jacques/SKILL.md:26` for workflow routing; `docs/BUILD-PLAN.md:18` for stale phase status.
 
 ## Proposed delivery sequence
 
@@ -63,7 +63,7 @@ Select a real first consumer and inspect its actual framework/build layout befor
 
 Package the existing executable and one agent entry skill for local use. Provide one tested adoption path that creates or proposes the minimum manifest, DESIGN.md, registry, generated-output ownership, and lockfile. Preserve existing conventions and source. Use one canonical starter template instead of assembling a new manifest from scattered fixtures each time.
 
-Acceptance: invoke JAQUES from outside its checkout; successfully initialize a scratch copy of the chosen consumer; validate it; repeat adoption without duplicate instructions or overwrites. No marketplace publication, all-host installer matrix, or full Studio gate is necessary to prove this local milestone.
+Acceptance: invoke JACQUES from outside its checkout; successfully initialize a scratch copy of the chosen consumer; validate it; repeat adoption without duplicate instructions or overwrites. No marketplace publication, all-host installer matrix, or full Studio gate is necessary to prove this local milestone.
 
 ### 2. Complete one useful change
 
@@ -75,11 +75,11 @@ Acceptance: intended appearance and behavior are visibly demonstrated; relevant 
 
 Adopt the same version in a second real repository, initially on the same supported stack to isolate portability from platform expansion. Add one change-aware CI check. Record commands, prerequisites, and known limits in a short quickstart.
 
-Acceptance: no JAQUES source patch, absolute reference back to the JAQUES development checkout, or custom one-off agent workaround is needed. Record elapsed time and available usage counters for adoption and one subsequent change. Stop and assess whether the tool now saves effort.
+Acceptance: no JACQUES source patch, absolute reference back to the JACQUES development checkout, or custom one-off agent workaround is needed. Record elapsed time and available usage counters for adoption and one subsequent change. Stop and assess whether the tool now saves effort.
 
 After that, resume the full roadmap in finite increments. Prioritize the next framework, Studio interaction, or design-tool route by a real consumer need. Keep all other commitments visible and unsatisfied rather than pretending they disappeared.
 
-## Quota discipline for building and using JAQUES
+## Quota discipline for building and using JACQUES
 
 - One coordinator; normally zero or one implementation worker. Batch cohesive mechanical work. Give workers exact files, one exemplar, acceptance checks, and a compact context packet. Avoid full-history forks.
 - Route ordinary reuse through one entry skill with progressive disclosure. Specialist skills are procedures to load when needed, not a requirement to spawn six agents.

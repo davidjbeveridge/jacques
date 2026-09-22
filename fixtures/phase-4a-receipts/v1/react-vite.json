@@ -1,31 +1,31 @@
 {
-  "schemaVersion": "jaques-phase-4a-receipt/v1",
-  "kind": "jaques-phase-4a-receipt",
+  "schemaVersion": "jacques-phase-4a-receipt/v1",
+  "kind": "jacques-phase-4a-receipt",
   "target": "react-vite",
   "adapter": {
-    "id": "jaques/react",
+    "id": "jacques/react",
     "version": "0.1.0"
   },
   "surface": "web",
   "fixture": {
     "id": "react-vite",
     "root": "fixtures/react-vite-bindings",
-    "inputDigest": "sha256:12cfecb04944168ac33eb2690f2abb4ee94436adbdb95fa2eb66a4f49636e8a2"
+    "inputDigest": "sha256:564c0cc4948701d4acc93cc84c8869a9cfff39e3473e51c52fd910ff80ad6c70"
   },
   "execution": {
     "commandId": "phase-4a.receipt.react-vite.v1",
     "command": "bash scripts/validate-react-vite-ssr-fixture.sh",
     "runner": "scripts/validate-react-vite-ssr-fixture.sh",
-    "runnerSha256": "sha256:42afdf20657d0c7785df116d70f8e27172f6a70ab5ea0485bfaee5cd7fea89e1",
+    "runnerSha256": "sha256:c6522c5612d584a40d5dd4a86dc005b05d94202f22b46901ded7abcc39b18bd1",
     "hostProfile": "vite",
     "runtimeEvidence": {
       "result": {
-        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "react-vite",
-        "runId": "c3c3c2a1a972060136db9d1dc5e28505",
+        "runId": "32529f560ce941a1f24c41419e78f95c",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:67dc3ce349df50b5cba35e9efe7999713331fb778529c6e9c0b41938807d5806",
+      "resultTranscriptSha256": "sha256:49bea6d8716916f7fcd4d2beabf49de5cb5715cbc1ac9d0ed8784713b002fb50",
       "hostPlatform": "darwin"
     }
   },

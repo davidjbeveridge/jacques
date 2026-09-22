@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-fixture-manifest/v1",
-  "kind": "jaques-adapter-conformance-fixture-manifest",
+  "schemaVersion": "jacques-adapter-conformance-fixture-manifest/v1",
+  "kind": "jacques-adapter-conformance-fixture-manifest",
   "id": "react-vite",
   "surface": "react",
   "framework": "vite",
@@ -9,55 +9,55 @@
   "fixtureFiles": [
     {
       "path": "fixtures/react-vite-bindings/index.html",
-      "sha256": "sha256:dd97e19161f0a562ca8eef933e2b4cd9741354c2c025d2a5e47a07efae1c3718"
+      "sha256": "sha256:ff891b555e7a4dba07d7c8f991199fd789b1143deec0978fd2e24ca58d76464a"
     },
     {
       "path": "fixtures/react-vite-bindings/package-lock.json",
-      "sha256": "sha256:5f17d641403bc25f98ecc0b9738188da761cd4090f64e1757090a89795c39447"
+      "sha256": "sha256:b1bbbb55f6877528be2810aa219ef38d6fc3085d0a7048b0f4b176771ceaf9b0"
     },
     {
       "path": "fixtures/react-vite-bindings/package.json",
-      "sha256": "sha256:8db161f4c01daacf7593ecb388a44510c45150f0fb770e405c94db5b50d42168"
+      "sha256": "sha256:b79324a6b854d08c59487983bf39bcc3d9b655e354e0a90c2fa27e5fd5485ccb"
     },
     {
       "path": "fixtures/react-vite-bindings/server.mjs",
-      "sha256": "sha256:adf8ee651c0a6a943f502ca0af60873837c27018441ef9382b9abf6a681b11bb"
+      "sha256": "sha256:72aaaa372cc4fae64bb68b625542c162f64a6561cfe373eb33e0cf0c60cae678"
     },
     {
       "path": "fixtures/react-vite-bindings/src/App.jsx",
-      "sha256": "sha256:ac27eeb5c077dd916aca3a7fa6d222b65077b7cf12bfdefc14ad19a92b951795"
+      "sha256": "sha256:0c8aec36f20f09ef01c657cda8b89f3927bade498c32aeb84efcba2f2ea0048d"
     },
     {
       "path": "fixtures/react-vite-bindings/src/App.module.css",
-      "sha256": "sha256:8443608fc305290ebb775a0d2249b0ef9ce4c5ff52532b713b3449fe74f48104"
+      "sha256": "sha256:a0317dc0fb5994926b2354d31b3841b871306242ee028df29462bd79c90a633f"
     },
     {
       "path": "fixtures/react-vite-bindings/src/BehaviorFrame.jsx",
-      "sha256": "sha256:3330786e87fc8c36382ec1419b9873cc3679fa2f47fd85a9ee3e882f290007eb"
+      "sha256": "sha256:7f1fd5c8af6ef06707d01ad8dac72d3127e43120732296cc58923de10cd4b770"
     },
     {
       "path": "fixtures/react-vite-bindings/src/BehaviorFrame.module.css",
-      "sha256": "sha256:2c5b108e42a19a02e99f8dbefe08df433131dcb18e2b0947b3e0d57a8faabaea"
+      "sha256": "sha256:17b938395a0ece2bc4d0d1fdead2c8bde11245232ba293eb3cd16a3aca591acf"
     },
     {
       "path": "fixtures/react-vite-bindings/src/entry-client.jsx",
-      "sha256": "sha256:727365ad8cf60518f843eecf308d160c6ce749cffd3c4a28be71debde9b6ea9d"
+      "sha256": "sha256:405438dd25da5b7a43eb512a2786b0ebc132261f1e7b375c2e74b1e72cc54ac1"
     },
     {
       "path": "fixtures/react-vite-bindings/src/entry-server.jsx",
       "sha256": "sha256:b3ab3935c4fe44c6d0b45207e9b05f001e223f34663e40c958a4f8e538c5d394"
     },
     {
-      "path": "fixtures/react-vite-bindings/src/jaques.dev-bridge.ts",
-      "sha256": "sha256:b9da350ac41a9a302b95c06d76ce93b3c62d0a331b5176b4415baa525f67ffbf"
+      "path": "fixtures/react-vite-bindings/src/jacques.dev-bridge.ts",
+      "sha256": "sha256:d4e6b7c65c1176859072ce833a07157ae6b668f3c2f6e2071de7132160c216d5"
     },
     {
-      "path": "fixtures/react-vite-bindings/src/jaques.presentation.generated.css",
-      "sha256": "sha256:91172ab58b3af791224063895cd3c5df5e4afd6435eb6f5d2b2e86ca5317417d"
+      "path": "fixtures/react-vite-bindings/src/jacques.presentation.generated.css",
+      "sha256": "sha256:61f19d7713134ac562601dee13cb4824a92a8a067b1728ddbc99cd1e442eef1f"
     },
     {
       "path": "fixtures/react-vite-bindings/src/main.jsx",
-      "sha256": "sha256:0208e8f770b77af94f482d0861d9b2266c0e668daf0d12608a22b80e32401833"
+      "sha256": "sha256:b1f77e5cb97133eae89b1979120df52dd297a4be43921e4da9e30129f6003bc4"
     },
     {
       "path": "fixtures/react-vite-bindings/ssr.html",
@@ -71,27 +71,27 @@
   "sourceFacts": [
     {
       "path": "fixtures/react-vite-bindings/index.html",
-      "sha256": "sha256:dd97e19161f0a562ca8eef933e2b4cd9741354c2c025d2a5e47a07efae1c3718",
+      "sha256": "sha256:ff891b555e7a4dba07d7c8f991199fd789b1143deec0978fd2e24ca58d76464a",
       "syntax": "html-module-root"
     },
     {
       "path": "fixtures/react-vite-bindings/package.json",
-      "sha256": "sha256:8db161f4c01daacf7593ecb388a44510c45150f0fb770e405c94db5b50d42168",
+      "sha256": "sha256:b79324a6b854d08c59487983bf39bcc3d9b655e354e0a90c2fa27e5fd5485ccb",
       "syntax": "vite-package"
     },
     {
       "path": "fixtures/react-vite-bindings/src/App.jsx",
-      "sha256": "sha256:ac27eeb5c077dd916aca3a7fa6d222b65077b7cf12bfdefc14ad19a92b951795",
+      "sha256": "sha256:0c8aec36f20f09ef01c657cda8b89f3927bade498c32aeb84efcba2f2ea0048d",
       "syntax": "react-jsx-component"
     },
     {
       "path": "fixtures/react-vite-bindings/src/BehaviorFrame.jsx",
-      "sha256": "sha256:3330786e87fc8c36382ec1419b9873cc3679fa2f47fd85a9ee3e882f290007eb",
+      "sha256": "sha256:7f1fd5c8af6ef06707d01ad8dac72d3127e43120732296cc58923de10cd4b770",
       "syntax": "react-jsx-component"
     },
     {
       "path": "fixtures/react-vite-bindings/src/main.jsx",
-      "sha256": "sha256:0208e8f770b77af94f482d0861d9b2266c0e668daf0d12608a22b80e32401833",
+      "sha256": "sha256:b1f77e5cb97133eae89b1979120df52dd297a4be43921e4da9e30129f6003bc4",
       "syntax": "react-dom-create-root"
     }
   ],

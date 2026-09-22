@@ -28,13 +28,13 @@ printf '%s' "$json_output" | node -e '
       const report = JSON.parse(input);
       const expected = ["blockers", "checks", "kind", "ready", "target"];
       if (JSON.stringify(Object.keys(report).sort()) !== JSON.stringify(expected)) process.exit(1);
-      if (report.kind !== "jaques-native-runtime-readiness/v1" || report.target !== "all") process.exit(1);
+      if (report.kind !== "jacques-native-runtime-readiness/v1" || report.target !== "all") process.exit(1);
       if (typeof report.ready !== "boolean" || !Array.isArray(report.checks) || !Array.isArray(report.blockers)) process.exit(1);
       const required = [
-        "JAQUES-NATIVE-READY-IOS-001",
-        "JAQUES-NATIVE-READY-IOS-007",
-        "JAQUES-NATIVE-READY-ANDROID-001",
-        "JAQUES-NATIVE-READY-ANDROID-007",
+        "JACQUES-NATIVE-READY-IOS-001",
+        "JACQUES-NATIVE-READY-IOS-007",
+        "JACQUES-NATIVE-READY-ANDROID-001",
+        "JACQUES-NATIVE-READY-ANDROID-007",
       ];
       const identifiers = new Set(report.checks.map((check) => check.id));
       if (report.checks.some((check) => Object.keys(check).sort().join(",") !== "id,status" || !["pass", "fail"].includes(check.status))) process.exit(1);
@@ -52,7 +52,7 @@ text_output="$(bash "$preflight" --target ios --format text)"
 preflight_status=$?
 set -e
 test "$preflight_status" -eq 0 -o "$preflight_status" -eq 1
-printf '%s\n' "$text_output" | rg -q '^ios JAQUES-NATIVE-READY-IOS-001 (pass|fail)$'
+printf '%s\n' "$text_output" | rg -q '^ios JACQUES-NATIVE-READY-IOS-001 (pass|fail)$'
 if printf '%s\n' "$text_output" | rg -q '/'; then
   exit 1
 fi

@@ -56,6 +56,6 @@ Do show evidence and clear recovery. Do not imply persistence from a preview.
 
 ## Source-of-truth references
 
-- jaques.yaml declares the workspace.
+- jacques.yaml declares the workspace.
 - Component contracts define reusable behavior.
 - This document explains the broad design intent.

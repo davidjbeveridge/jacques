@@ -6,22 +6,22 @@ Accepted for a narrow generated-file persistence slice.
 
 ## Decision
 
-`jaques-adapter-react` remains a pure, in-memory planner. The CLI and runtime add
+`jacques-adapter-react` remains a pure, in-memory planner. The CLI and runtime add
 one distinct host route:
 
 ```text
-jaques generate react-bindings plan|apply|validate
+jacques generate react-bindings plan|apply|validate
 ```
 
-The route accepts only a manifest-declared `jaques/react` surface whose declared
+The route accepts only a manifest-declared `jacques/react` surface whose declared
 semantic-version requirement includes the compiled React adapter version. It
 requires React plus Vite evidence, a `src/` root, and an explicit side-effect
-import of `./jaques.presentation.generated.css` from `src/main.tsx` or
+import of `./jacques.presentation.generated.css` from `src/main.tsx` or
 `src/main.jsx`. The host reads only `package.json`, optional Vite config files,
 and those fixed entry files; symbolic links and inputs outside the declared
 surface are refused.
 
-The adapter emits only `src/jaques.presentation.generated.css`. Planning binds its
+The adapter emits only `src/jacques.presentation.generated.css`. Planning binds its
 exact CSS to the validated manifest and registry source digests, the fixed
 input candidate states (including required absent files) and their ordered-record digest, the declared surface and adapter identity/version requirement,
 one manifest-owned generated root, and the target's prior state. A root surface
@@ -31,7 +31,7 @@ paths beneath that surface.
 On Unix, application is descriptor-relative, worktree-lock protected, and
 atomic. It descriptor-safely rereads and verifies every declared adapter input
 under that lock before a write, then performs a final name-based target check
-immediately before rename. `apply.lock` protects cooperating JAQUES writers.
+immediately before rename. `apply.lock` protects cooperating JACQUES writers.
 POSIX has no portable content-conditional rename, so a noncooperating same-UID
 writer can race any source or authority check; only the target gets the final
 immediately-pre-rename recheck. That race is outside this cooperative model
@@ -43,7 +43,7 @@ this persistence route until equivalent safety is demonstrated. The CSS route
 also writes a canonical durable intent journal before its deterministic
 same-directory temporary file. Its persistent exact-marker advisory lock is
 accepted only in descriptor-relative current-user, no-group/other-write state.
-After interruption, `jaques apply recover` only reopens and reconciles
+After interruption, `jacques apply recover` only reopens and reconciles
 before/after evidence; malformed, noncanonical, orphan-staging, unsafe, or
 ambiguous state becomes a no-overwrite conflict. Rename is the commit point,
 post-rename `fsync` keeps the journal, and recovery never restores previous CSS

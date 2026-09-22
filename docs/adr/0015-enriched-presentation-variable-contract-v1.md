@@ -34,6 +34,6 @@ it does not invent profile-specific values.
 - Studio and adapters have typed inspection metadata without becoming a
   permissive configuration interpreter.
 - Existing serialized registries and mode resolution remain stable.
-- DTCG remains a restricted exchange projection; richer JAQUES metadata still
+- DTCG remains a restricted exchange projection; richer JACQUES metadata still
   needs explicit loss reporting or an extended exchange profile.
 - Generated bindings and Studio preview/persistence are separate slices.

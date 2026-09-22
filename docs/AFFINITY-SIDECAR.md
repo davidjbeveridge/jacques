@@ -10,15 +10,15 @@ implementation.
 ## Commands
 
 ```text
-jaques design inspect affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
-jaques design validate affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
+jacques design inspect affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
+jacques design validate affinity --workspace <dir> --sidecar <repository-relative-path> [--json]
 ```
 
-These use the command order in the JAQUES specification. The earlier nested forms
-`jaques design affinity inspect|validate` remain supported as compatibility
+These use the command order in the JACQUES specification. The earlier nested forms
+`jacques design affinity inspect|validate` remain supported as compatibility
 aliases.
 
-`--sidecar` is mandatory. JAQUES has no manifest field or implicit location for an
+`--sidecar` is mandatory. JACQUES has no manifest field or implicit location for an
 Affinity sidecar, so it never searches for one or guesses a default. `inspect`
 returns a sanitized typed sidecar summary plus observed, repository-relative
 source/export evidence; arbitrary `x-*` extension values are not echoed.
@@ -34,7 +34,7 @@ The v1 file is UTF-8 YAML with this fixed identity:
 
 ```yaml
 schemaVersion: 1
-kind: jaques-affinity-sidecar
+kind: jacques-affinity-sidecar
 source:
   file: ../../sources/brand-system.afdesign
   application: affinity
@@ -61,7 +61,7 @@ assets:
 `source.file` and export `path` values resolve from the selected sidecar's
 directory. Parent segments are allowed only when they remain inside the
 workspace. They are never resolved from the process directory. Source files
-are opaque bytes: JAQUES checks their safe local presence and optional digest, but
+are opaque bytes: JACQUES checks their safe local presence and optional digest, but
 does not parse their native Affinity format.
 
 V1 supports SVG and PNG exports. An SVG may declare its `viewBox`, allowed
@@ -96,12 +96,12 @@ same-user filesystem mutator.
 
 | Codes | Meaning |
 |---|---|
-| `JAQUES-AFF-001`–`004` | YAML, v1 structure, semantic IDs/relationships, or digest declarations are invalid. |
-| `JAQUES-AFF-101` | A selected, source, or export path is not a contained relative path. |
-| `JAQUES-AFF-102` | A sidecar/source/export is missing, symbolic-linked, non-regular, or has an unsafe parent. |
-| `JAQUES-AFF-103`–`104` | The declared opaque-source or export digest differs from observed bytes. |
-| `JAQUES-AFF-105`–`113` | Portable SVG/PNG evidence does not meet its declared format, geometry, ID, font, raster, resource-reference, color, or accessibility policy. |
-| `JAQUES-AFF-114` | A sidecar, source, or export exceeds a fixed bounded-intake limit. |
+| `JACQUES-AFF-001`–`004` | YAML, v1 structure, semantic IDs/relationships, or digest declarations are invalid. |
+| `JACQUES-AFF-101` | A selected, source, or export path is not a contained relative path. |
+| `JACQUES-AFF-102` | A sidecar/source/export is missing, symbolic-linked, non-regular, or has an unsafe parent. |
+| `JACQUES-AFF-103`–`104` | The declared opaque-source or export digest differs from observed bytes. |
+| `JACQUES-AFF-105`–`113` | Portable SVG/PNG evidence does not meet its declared format, geometry, ID, font, raster, resource-reference, color, or accessibility policy. |
+| `JACQUES-AFF-114` | A sidecar, source, or export exceeds a fixed bounded-intake limit. |
 
 ## Not implemented
 

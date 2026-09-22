@@ -166,7 +166,7 @@ export function App() {
       if (generation === registryMatchGeneration) setRegistryPreviewMatch(match);
     } catch (error) {
       if (generation === registryMatchGeneration) {
-        if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+        if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
         setNotice(error instanceof StudioBridgeError ? error.message : "The local preview service is unavailable. Your last accepted preview is still shown.");
       }
     } finally {
@@ -277,7 +277,7 @@ export function App() {
 
     const client = bridgeFromSession();
     if (!client) {
-      setNotice("No local preview session was provided. Start JAQUES or open an explicit demo.");
+      setNotice("No local preview session was provided. Start JACQUES or open an explicit demo.");
       return;
     }
 
@@ -288,7 +288,7 @@ export function App() {
       setSnapshot(data.preview);
       setNotice("Local preview session connected. Changes are nonpersistent.");
     } catch (error) {
-      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
       setNotice(error instanceof StudioBridgeError ? error.message : "The local preview service is unavailable.");
     }
   });
@@ -367,7 +367,7 @@ export function App() {
       setNotice("Local preview updated. Changes are nonpersistent.");
     } catch (error) {
       setDraft(resolved());
-      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
       setNotice(error instanceof StudioBridgeError ? error.message : "The local preview service is unavailable. Your last accepted preview is still shown.");
     } finally {
       setBusy(false);
@@ -433,7 +433,7 @@ export function App() {
         setNotice("The reviewed repository change was refused. No repository change was confirmed.");
       }
     } catch (error) {
-      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
       setNotice(error instanceof StudioBridgeError ? error.message : "The reviewed repository change was refused. No repository change was confirmed.");
     } finally {
       setRepositoryBusy(false);
@@ -460,7 +460,7 @@ export function App() {
       }
     } catch (error) {
       invalidateRegistryPreviewMatch();
-      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
       setNotice(error instanceof StudioBridgeError ? error.message : "The presentation registry source change was refused. No repository change was confirmed.");
     } finally {
       setRegistryBusy(false);
@@ -498,7 +498,7 @@ export function App() {
       updated = true;
       setNotice("Local preview updated. Checking whether it exactly matches the accepted source change…");
     } catch (error) {
-      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+      if (error instanceof StudioBridgeError && error.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
       if (partiallyUpdated) {
         try {
           const refreshed = await client.bootstrap();
@@ -507,7 +507,7 @@ export function App() {
           setDraft(variable() ? refreshed.preview.resolvedValues[variable()!.id] ?? "" : "");
           setNotice("The accepted value was refused after the preview mode changed. Studio refreshed the local preview.");
         } catch (refreshError) {
-          if (refreshError instanceof StudioBridgeError && refreshError.status === 401) sessionStorage.removeItem("jaques.studio.nonce");
+          if (refreshError instanceof StudioBridgeError && refreshError.status === 401) sessionStorage.removeItem("jacques.studio.nonce");
           setNotice("The accepted value was refused after the preview mode changed, and Studio could not refresh the local preview. Restart Studio before making more preview changes.");
         }
       } else {

@@ -1,21 +1,21 @@
 schemaVersion: 1
-kind: jaques-skill-evaluation
-entrySkill: jaques
+kind: jacques-skill-evaluation
+entrySkill: jacques
 scenario: system-adoption
 mutationAuthority: approved
 routes:
   - stage: bootstrap
-    skill: jaques-bootstrap
+    skill: jacques-bootstrap
   - stage: design
-    skill: jaques-design
+    skill: jacques-design
   - stage: plan
-    skill: jaques-plan
+    skill: jacques-plan
   - stage: implement
-    skill: jaques-implement
+    skill: jacques-implement
   - stage: evolve
-    skill: jaques-evolve
+    skill: jacques-evolve
   - stage: review
-    skill: jaques-review
+    skill: jacques-review
 requiredStages:
   - bootstrap
   - design

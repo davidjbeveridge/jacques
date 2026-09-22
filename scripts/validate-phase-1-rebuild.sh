@@ -31,9 +31,9 @@ for required_tool in cargo cmp find mktemp shasum sort; do
   fi
 done
 
-scratch_root="$(mktemp -d "${TMPDIR:-/tmp}/jaques-phase-1-rebuild.XXXXXX")"
+scratch_root="$(mktemp -d "${TMPDIR:-/tmp}/jacques-phase-1-rebuild.XXXXXX")"
 cleanup() {
-  if [[ -n "${scratch_root:-}" && -d "$scratch_root" && "$scratch_root" == "${TMPDIR:-/tmp}"/jaques-phase-1-rebuild.* ]]; then
+  if [[ -n "${scratch_root:-}" && -d "$scratch_root" && "$scratch_root" == "${TMPDIR:-/tmp}"/jacques-phase-1-rebuild.* ]]; then
     rm -rf "$scratch_root"
   fi
 }
@@ -93,7 +93,7 @@ run_receipt_commands() {
   run_case "$binary" "$output_dir" "minimal-validate" 0 validate --workspace fixtures/minimal --json
   run_case "$binary" "$output_dir" "minimal-lock-generate" 0 lock generate --workspace fixtures/minimal --json
   run_case "$binary" "$output_dir" "minimal-lock-validate" 0 lock validate --workspace fixtures/minimal --json
-  # This fixture intentionally lacks the full JAQUES DESIGN.md sections. Its
+  # This fixture intentionally lacks the full JACQUES DESIGN.md sections. Its
   # stable invalid receipt exercises deterministic diagnostics.
   run_case "$binary" "$output_dir" "semantic-validate" 1 validate --workspace fixtures/semantic-runtime-projection/v1 --json
   run_case "$binary" "$output_dir" "semantic-lock-generate" 0 lock generate --workspace fixtures/semantic-runtime-projection/v1 --json
@@ -118,13 +118,13 @@ done
 
 target_one="$scratch_root/target-one"
 target_two="$scratch_root/target-two"
-CARGO_TARGET_DIR="$target_one" cargo build --locked --offline --package jaques-cli --quiet
-CARGO_TARGET_DIR="$target_two" cargo build --locked --offline --package jaques-cli --quiet
+CARGO_TARGET_DIR="$target_one" cargo build --locked --offline --package jacques-cli --quiet
+CARGO_TARGET_DIR="$target_two" cargo build --locked --offline --package jacques-cli --quiet
 
-binary_one="$target_one/debug/jaques"
-binary_two="$target_two/debug/jaques"
+binary_one="$target_one/debug/jacques"
+binary_two="$target_two/debug/jacques"
 if [[ ! -x "$binary_one" || ! -x "$binary_two" ]]; then
-  echo "isolated build did not produce the jaques CLI binary" >&2
+  echo "isolated build did not produce the jacques CLI binary" >&2
   exit 1
 fi
 

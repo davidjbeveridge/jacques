@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: jaques-brand-snapshot
+kind: jacques-brand-snapshot
 id: example-brand
 version: 0.1.0
 provenance:

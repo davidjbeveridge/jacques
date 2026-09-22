@@ -3,14 +3,14 @@ set -euo pipefail
 
 workspace_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fixture_source="$workspace_root/fixtures/react-native-expo"
-fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/jaques-react-native-expo.XXXXXX")"
+fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/jacques-react-native-expo.XXXXXX")"
 
 cleanup() {
   rm -rf "$fixture_copy"
 }
 trap cleanup EXIT
 
-cargo test -q -p jaques-adapter-react-native checked_in_expo_fixture_generated_sources_match_adapter_projection
+cargo test -q -p jacques-adapter-react-native checked_in_expo_fixture_generated_sources_match_adapter_projection
 
 cp -R "$fixture_source/." "$fixture_copy"
 cd "$fixture_copy"
@@ -28,8 +28,8 @@ if (result.status !== 0) {
 }
 const config = JSON.parse(result.stdout);
 if (
-  config.name !== "JAQUES Native Fixture" ||
-  config.slug !== "jaques-native-fixture" ||
+  config.name !== "JACQUES Native Fixture" ||
+  config.slug !== "jacques-native-fixture" ||
   config.userInterfaceStyle !== "light" ||
   config.ios?.bundleIdentifier !== "com.example.uisnativefixture" ||
   config.ios?.supportsTablet !== true
@@ -40,8 +40,8 @@ if (
 npm run prebuild:ios
 
 test -f ios/Podfile
-test -f ios/JAQUESNativeFixture.xcodeproj/project.pbxproj
-test -f ios/JAQUESNativeFixture/Info.plist
+test -f ios/JACQUESNativeFixture.xcodeproj/project.pbxproj
+test -f ios/JACQUESNativeFixture/Info.plist
 rg -q 'com\.example\.uisnativefixture' ios
 npm run export:ios
 

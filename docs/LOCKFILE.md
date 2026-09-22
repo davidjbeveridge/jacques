@@ -1,6 +1,6 @@
-# JAQUES local lockfile
+# JACQUES local lockfile
 
-`jaques.lock.json` is the generated resolution snapshot for a JAQUES
+`jacques.lock.json` is the generated resolution snapshot for a JACQUES
 workspace. The exact artifact requirement is in specification section 6.2.
 
 The current implementation is deliberately local-only and has two immutable
@@ -24,19 +24,19 @@ For a graph-bound v1.1 lockfile, generation and validation reopen every
 declared repository, system, and surface root through the workspace's
 no-follow boundary before resolving the lockfile. A missing or symlinked root
 refuses rather than being followed. A supplied v1.0 lockfile for a declared
-graph is rejected with `JAQUES-LOCK-009`; regenerate it instead of editing its
+graph is rejected with `JACQUES-LOCK-009`; regenerate it instead of editing its
 schema version.
 
 Generate a proposed canonical file without writing:
 
 ```sh
-jaques lock generate --workspace .
+jacques lock generate --workspace .
 ```
 
 Validate the fixed root file:
 
 ```sh
-jaques lock validate --workspace .
+jacques lock validate --workspace .
 ```
 
 The validator requires byte-for-byte canonical JSON as well as matching

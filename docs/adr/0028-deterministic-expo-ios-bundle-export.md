@@ -7,15 +7,15 @@ locked-fixture checkpoint.
 
 ## Decision
 
-`jaques-adapter-react-native` remains a pure in-memory planner. It does not start
+`jacques-adapter-react-native` remains a pure in-memory planner. It does not start
 Expo, write source, or advertise runtime capability. A separate managed Expo
 fixture, `fixtures/react-native-expo`, provides the smallest executable native
 evidence route.
 
 The fixture has a fixed Expo/React/React Native/TypeScript dependency set and
 committed lockfile. Its checked-in
-`src/jaques.native.presentation.generated.ts` token projection and
-`src/jaques.native.fixtures.generated.ts` four-state fixture contract must
+`src/jacques.native.presentation.generated.ts` token projection and
+`src/jacques.native.fixtures.generated.ts` four-state fixture contract must
 byte-match the current adapter projection. The fixture's only generated-source
 consumer is `src/App.tsx`; `BalanceCard` receives resolved values through props.
 The static adapter rejects generated token or fixture-contract imports from
@@ -41,5 +41,5 @@ accessibility, interactions, visual conformance, release packaging, or full
 React Native adapter conformance.
 
 The fixture's pinned external dependencies are development evidence only; the
-JAQUES Rust binary does not embed, install, or distribute them. This expensive
+JACQUES Rust binary does not embed, install, or distribute them. This expensive
 networked export gate remains separate from the fast foundation gate.

@@ -1,0 +1,14 @@
+schemaVersion: "1.0"
+kind: jacques-manifest
+id: html-screenshot-evidence-fixture
+version: 0.1.0
+repository:
+  role: application-system
+  topology: embedded
+design:
+  entryPoints: []
+policy:
+  profile: jacques
+  releaseChannel: development
+surfaces: []
+generated: []

@@ -6,10 +6,10 @@ Accepted for one Phase-4 fixture-only observation slice.
 
 ## Decision
 
-JAQUES adds this exact command:
+JACQUES adds this exact command:
 
 ```text
-jaques adapter conformance run-svelte-vite --workspace <dir> --report fixtures/adapter-conformance/v1/svelte-vite-report.json [--json]
+jacques adapter conformance run-svelte-vite --workspace <dir> --report fixtures/adapter-conformance/v1/svelte-vite-report.json [--json]
 ```
 
 It accepts no alternate report scope. Before analysis it requires the existing
@@ -26,7 +26,7 @@ deterministic in-memory replanning. It also creates an owned unsupported
 Svelte/Vite-like snapshot and requires the binding planner to refuse it before
 recording the safe-failure observation.
 
-The output is the fixed, path-free `jaques-adapter-conformance-run/v1` schema.
+The output is the fixed, path-free `jacques-adapter-conformance-run/v1` schema.
 Its Svelte profile cannot be paired with React, Vue, or Solid scope, runner, or
 receipt values. It is always `nonConformant` and `releaseEligible: false`.
 Browser/runtime/inspection/screenshot/build/actual installation work remains

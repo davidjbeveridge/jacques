@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/jacques-lockfile/1.0/schema.json",
+  "title": "JACQUES generated workspace lockfile",
+  "description": "The generated, committed resolution snapshot for a JACQUES workspace. It MUST NOT be manually edited.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "kind",
+    "workspace",
+    "resolvedSystems",
+    "resolvedRepositories",
+    "packageVersions",
+    "contractVersions",
+    "adapterVersions",
+    "brandSnapshot",
+    "presentationRegistry",
+    "consumerRelationships",
+    "compatibleSurfaceVersions",
+    "lastSuccessfulSynchronization"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "const": "jacques-lockfile" },
+    "workspace": { "$ref": "#/$defs/workspace" },
+    "resolvedSystems": { "type": "array", "items": { "$ref": "#/$defs/resolvedSystem" } },
+    "resolvedRepositories": { "type": "array", "items": { "$ref": "#/$defs/resolvedRepository" } },
+    "packageVersions": { "type": "array", "items": { "$ref": "#/$defs/packageVersion" } },
+    "contractVersions": { "$ref": "#/$defs/contractVersions" },
+    "adapterVersions": { "type": "array", "items": { "$ref": "#/$defs/adapterVersion" } },
+    "brandSnapshot": { "anyOf": [{ "$ref": "#/$defs/brandSnapshot" }, { "type": "null" }] },
+    "presentationRegistry": { "anyOf": [{ "$ref": "#/$defs/presentationRegistry" }, { "type": "null" }] },
+    "consumerRelationships": { "type": "array", "items": { "$ref": "#/$defs/consumerRelationship" } },
+    "compatibleSurfaceVersions": { "type": "array", "items": { "$ref": "#/$defs/compatibleSurfaceVersion" } },
+    "lastSuccessfulSynchronization": { "anyOf": [{ "$ref": "#/$defs/synchronizationRecord" }, { "type": "null" }] }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "relativePath": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$)).+$" },
+    "workspace": {
+      "type": "object", "required": ["id", "version", "manifestDigest"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "version": { "$ref": "#/$defs/semver" }, "manifestDigest": { "$ref": "#/$defs/digest" } },
+      "additionalProperties": false
+    },
+    "resolvedSystem": {
+      "type": "object", "required": ["id", "version", "source"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "version": { "$ref": "#/$defs/semver" }, "source": { "const": "self-system" } },
+      "additionalProperties": false
+    },
+    "resolvedRepository": {
+      "type": "object", "required": ["id", "role", "topology", "source"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "role": { "enum": ["application-system", "design-system", "surface", "mixed"] },
+        "topology": { "enum": ["embedded", "monorepo", "separate-system", "separate-surface", "mixed", "microfrontend"] },
+        "source": { "const": "self-repository" }
+      },
+      "additionalProperties": false
+    },
+    "packageVersion": {
+      "type": "object", "required": ["name", "version"],
+      "properties": { "name": { "type": "string", "minLength": 1 }, "version": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "contractVersions": {
+      "type": "object", "required": ["manifest", "presentationRegistry"],
+      "properties": { "manifest": { "enum": ["1.0", "1.1"] }, "presentationRegistry": { "type": ["string", "null"], "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "adapterVersion": {
+      "type": "object", "required": ["surfaceId", "adapterId", "versionRequirement"],
+      "properties": {
+        "surfaceId": { "$ref": "#/$defs/identifier" },
+        "adapterId": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}/[a-z][a-z0-9-]{1,63}$" },
+        "versionRequirement": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "brandSnapshot": {
+      "type": "object", "required": ["path", "hash"],
+      "properties": { "path": { "$ref": "#/$defs/relativePath" }, "hash": { "$ref": "#/$defs/digest" } },
+      "additionalProperties": false
+    },
+    "presentationRegistry": {
+      "type": "object", "required": ["path", "schemaVersion", "digest"],
+      "properties": { "path": { "$ref": "#/$defs/relativePath" }, "schemaVersion": { "type": "string", "minLength": 1 }, "digest": { "$ref": "#/$defs/digest" } },
+      "additionalProperties": false
+    },
+    "consumerRelationship": {
+      "type": "object", "required": ["consumerId", "systemId", "versionRequirement"],
+      "properties": { "consumerId": { "$ref": "#/$defs/identifier" }, "systemId": { "$ref": "#/$defs/identifier" }, "versionRequirement": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "compatibleSurfaceVersion": {
+      "type": "object", "required": ["surfaceId", "versionRequirement"],
+      "properties": { "surfaceId": { "$ref": "#/$defs/identifier" }, "versionRequirement": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "synchronizationRecord": {
+      "type": "object", "required": ["synchronizedAt", "manifestDigest"],
+      "properties": { "synchronizedAt": { "type": "string", "format": "date-time" }, "manifestDigest": { "$ref": "#/$defs/digest" } },
+      "additionalProperties": false
+    }
+  }
+}

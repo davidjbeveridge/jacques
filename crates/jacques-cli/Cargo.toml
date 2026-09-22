@@ -1,0 +1,38 @@
+[package]
+name = "jacques-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "jacques"
+path = "src/main.rs"
+
+[dependencies]
+ctrlc.workspace = true
+jacques-core = { path = "../jacques-core" }
+jacques-runtime = { path = "../jacques-runtime" }
+jacques-daemon = { path = "../jacques-daemon" }
+jacques-mcp = { path = "../jacques-mcp" }
+jacques-adapter-react = { path = "../jacques-adapter-react" }
+jacques-adapter-web = { path = "../jacques-adapter-web" }
+jacques-adapter-native = { path = "../jacques-adapter-native" }
+jacques-adapter-react-native = { path = "../jacques-adapter-react-native" }
+jacques-adapter-tauri = { path = "../jacques-adapter-tauri" }
+jacques-adapter-api = { path = "../jacques-adapter-api" }
+jacques-types = { path = "../jacques-types" }
+semver.workspace = true
+serde_json.workspace = true
+yaml_serde.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+getrandom.workspace = true
+rustix.workspace = true
+
+[dev-dependencies]
+jsonschema.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

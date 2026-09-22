@@ -1,7 +1,7 @@
 schemaVersion: "1"
-kind: jaques-mcp-design-source-intake
+kind: jacques-mcp-design-source-intake
 id: example-source
 provenance: external-mcp-declared-unverified
 snapshot:
   path: design/mcp/source.snapshot.json
-  sha256: sha256:9149e8900b5984944b726816e835fd1558d4dfd62f5eb7e8c9df5b5e5fee2c3d
+  sha256: sha256:79a2e1955d095e43bc3b3a1d38186246d3149c369e0db3ea4a40a890d36c16d9

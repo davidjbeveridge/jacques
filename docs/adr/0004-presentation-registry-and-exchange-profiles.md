@@ -7,38 +7,38 @@ Phase-0 normativity classification before public-contract freezing.
 
 ## Context
 
-JAQUES needs exact, semantic presentation values with modes, capability mappings,
+JACQUES needs exact, semantic presentation values with modes, capability mappings,
 constraints, provenance, and editability. `DESIGN.md` is deliberately a broad
 human and agent design constitution, while the Design Tokens Community Group
 (DTCG) format is deliberately an exchange format for design tokens. Neither
-alone represents JAQUES component behavior, accessibility, repository scope, or
+alone represents JACQUES component behavior, accessibility, repository scope, or
 review evidence.
 
 Google Stitch's `DESIGN.md` format and DTCG are useful interoperability
-targets, but both evolve independently. JAQUES must remain usable without a paid
+targets, but both evolve independently. JACQUES must remain usable without a paid
 Figma API, a Stitch service, or any proprietary agent harness.
 
 ## Decision
 
-The local, versioned JAQUES presentation registry is the canonical exact-value
+The local, versioned JACQUES presentation registry is the canonical exact-value
 authority. It is semantic: a variable has a stable intent-oriented identifier,
 type, values by mode, constraints, editability, and optional projection rules.
 Platform-specific source syntax is a projection, never the only representation
 of a shared decision.
 
-JAQUES will expose three distinct, explicit exchange profiles:
+JACQUES will expose three distinct, explicit exchange profiles:
 
 1. **Strict Stitch-compatible DESIGN.md** emits only the compatible core and
-   does not claim to preserve JAQUES-only semantics in that output.
-2. **Extended JAQUES DESIGN.md** retains a Stitch-compatible core where possible
-   and puts JAQUES data under `x-jaques`; foreign keys and untouched Markdown remain
+   does not claim to preserve JACQUES-only semantics in that output.
+2. **Extended JACQUES DESIGN.md** retains a Stitch-compatible core where possible
+   and puts JACQUES data under `x-jacques`; foreign keys and untouched Markdown remain
    preserved.
 3. **DTCG 2025.10** is a token-only projection using standard token fields and
-   aliases. JAQUES-only information may be represented under
-   `$extensions["dev.jaques"]` only when that profile explicitly allows it.
+   aliases. JACQUES-only information may be represented under
+   `$extensions["dev.jacques"]` only when that profile explicitly allows it.
 
-The initial portable DTCG profile does not use a JAQUES extension. Even when it
-can emit every selected token value, it deliberately omits JAQUES
+The initial portable DTCG profile does not use a JACQUES extension. Even when it
+can emit every selected token value, it deliberately omits JACQUES
 `schemaVersion`, `kind`, registry `id` and `version`, `defaultMode`, and the
 selected mode identifier. It therefore reports **lossy** with one precise loss
 record per omission; it must never call that result lossless.
@@ -65,7 +65,7 @@ rule that those conformance fixtures do not also exercise through the core.
   specific editor or framework.
 - `DESIGN.md` remains an accessible entry point without becoming an overloaded
   canonical database.
-- JAQUES can interoperate with Stitch and token tooling while making loss and
+- JACQUES can interoperate with Stitch and token tooling while making loss and
   unsupported semantics visible.
 - A later interop implementation must add strict/extended/DTCG golden fixtures,
   foreign-content round trips, alias-cycle tests, and loss-report fixtures

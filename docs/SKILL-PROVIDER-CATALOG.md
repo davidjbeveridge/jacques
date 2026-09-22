@@ -1,11 +1,11 @@
 # Skill provider catalog v1
 
 The external skill-provider catalog is an explicit, versioned input. It names
-candidate providers and binds both `SKILL.md` and `jaques-skill.yaml` by normalized
+candidate providers and binds both `SKILL.md` and `jacques-skill.yaml` by normalized
 relative path and SHA-256 digest. A catalog entry is usable only when its skill
 document and descriptor both match the declared digests.
 
-This is catalog verification, not host discovery. JAQUES does not search a home
+This is catalog verification, not host discovery. JACQUES does not search a home
 directory, installed-host locations, environment-derived paths, networks, or
 arbitrary directories for providers. A `user`, `bundled`, or `fallback` source
 is considered only when the caller explicitly supplies it in the catalog.
@@ -26,8 +26,8 @@ Pass each trusted catalog deliberately; its path is an input only and is not
 included in discovery or resolution output:
 
 ```text
-jaques skills discover --workspace . --provider-catalog /chosen/catalog.yaml --json
-jaques skills resolve review.novice-usability --workspace . \
+jacques skills discover --workspace . --provider-catalog /chosen/catalog.yaml --json
+jacques skills resolve review.novice-usability --workspace . \
   --provider-catalog /chosen/catalog.yaml --host codex --json
 ```
 

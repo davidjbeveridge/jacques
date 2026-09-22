@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1",
-  "kind": "jaques-semantic-resolution-matrix",
+  "kind": "jacques-semantic-resolution-matrix",
   "inputIdentities": {
     "color.canvas": "brand.color.canvas",
     "color.content": null,

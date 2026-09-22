@@ -2,7 +2,7 @@
 
 ## Decision
 
-JAQUES v1 accepts a versioned promotion request with repository-relative, digest-bound candidate, registry, change-packet, and search-evidence inputs. The core consumes caller-supplied bytes only. The CLI requires a declared workspace root and `--dry-run`, reads only declared normalized paths beneath that root, and returns a deterministic `planned`, `blocked`, or `invalid` proposal.
+JACQUES v1 accepts a versioned promotion request with repository-relative, digest-bound candidate, registry, change-packet, and search-evidence inputs. The core consumes caller-supplied bytes only. The CLI requires a declared workspace root and `--dry-run`, reads only declared normalized paths beneath that root, and returns a deterministic `planned`, `blocked`, or `invalid` proposal.
 
 ## Consequences
 

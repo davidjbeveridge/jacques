@@ -10,7 +10,7 @@ readonly receipt_root="fixtures/phase-4a-receipts/v1"
 
 for target in react-vite vue-vite solid-vite svelte-vite tauri-react; do
   receipt="$receipt_root/$target.json"
-  cargo run -q -p jaques-cli -- adapter phase4a validate \
+  cargo run -q -p jacques-cli -- adapter phase4a validate \
     --workspace . \
     --receipt "$receipt" \
     --json >/dev/null

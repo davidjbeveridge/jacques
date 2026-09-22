@@ -1,5 +1,5 @@
 schemaVersion: 1
-kind: jaques-figma-export-bundle
+kind: jacques-figma-export-bundle
 x-fixture: true
 source:
   file: ../../sources/figma-export.json

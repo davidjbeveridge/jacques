@@ -1,31 +1,31 @@
 {
-  "schemaVersion": "jaques-phase-4a-receipt/v1",
-  "kind": "jaques-phase-4a-receipt",
+  "schemaVersion": "jacques-phase-4a-receipt/v1",
+  "kind": "jacques-phase-4a-receipt",
   "target": "svelte-vite",
   "adapter": {
-    "id": "jaques/svelte",
+    "id": "jacques/svelte",
     "version": "0.1.0"
   },
   "surface": "web",
   "fixture": {
     "id": "svelte-vite",
     "root": "fixtures/svelte-css-modules",
-    "inputDigest": "sha256:6a7121dd36296a72c696461d00118303d5e30297c41a81843651f66c41471074"
+    "inputDigest": "sha256:67f6f98ad781e973de36bbb3fbf6e5ea0b9df69ce19b773200d80ef68815e2d0"
   },
   "execution": {
     "commandId": "phase-4a.receipt.svelte-vite.v1",
     "command": "bash scripts/validate-svelte-vite-ssr-fixture.sh",
     "runner": "scripts/validate-svelte-vite-ssr-fixture.sh",
-    "runnerSha256": "sha256:261998e013e3be431223f78414d203be5fdd3d4e53675467d91cea7d35d78322",
+    "runnerSha256": "sha256:6689be21af8a587c37be901273d547fda87151e62f4bb13c268ab018b9c59655",
     "hostProfile": "vite",
     "runtimeEvidence": {
       "result": {
-        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "svelte-vite",
-        "runId": "18dffdaa7deeb83f28d43d7f75a760a3",
+        "runId": "a250e7360a73bbb8f1658324d518f64e",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:01927a3c396e51a04fc387ce48b593051265aa648ac53f0a7c7ff1e6b2417f85",
+      "resultTranscriptSha256": "sha256:444f8e6cde976bc08f8b627fd37ca79c512af0e89b6dfd808b83cadebcd79bf3",
       "hostPlatform": "darwin"
     }
   },

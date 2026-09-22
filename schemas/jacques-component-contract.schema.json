@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/jacques-component-contract/schema.json",
+  "title": "JACQUES component contract",
+  "description": "Authored framework-independent component contract. The deterministic JACQUES core is the authority for cross-field semantic validation, registry resolution, lifecycle checks, and extension policy.",
+  "type": "object",
+  "required": ["schemaVersion", "kind", "id", "version", "semanticName", "ownership", "layer", "purpose", "contentSlots", "behavior", "states", "events", "accessibility", "responsive", "platformBehavior", "fixtures", "presentationVariables", "implementations", "consumers", "deprecation"],
+  "properties": {
+    "schemaVersion": { "enum": ["1.0", "1.1"] },
+    "kind": { "const": "jacques-component-contract" },
+    "id": { "$ref": "#/$defs/identifier" },
+    "version": { "$ref": "#/$defs/semver" },
+    "semanticName": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "ownership": { "enum": ["shared", "application", "feature"] },
+    "layer": { "enum": ["foundation", "layout-primitive", "interactive-primitive", "application-pattern", "feature-component"] },
+    "purpose": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "applicationPolicy": { "$ref": "#/$defs/applicationPolicy" },
+    "contentSlots": { "type": "array", "items": { "$ref": "#/$defs/contentSlot" } },
+    "behavior": { "$ref": "#/$defs/behavior" },
+    "states": { "type": "array", "items": { "$ref": "#/$defs/state" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "accessibility": { "$ref": "#/$defs/accessibility" },
+    "responsive": { "$ref": "#/$defs/responsive" },
+    "platformBehavior": { "type": "array", "items": { "$ref": "#/$defs/platformBehavior" } },
+    "fixtures": { "type": "array", "items": { "$ref": "#/$defs/fixture" } },
+    "presentationVariables": { "type": "array", "items": { "$ref": "#/$defs/semanticIdentifier" } },
+    "implementations": { "type": "array", "items": { "$ref": "#/$defs/implementation" } },
+    "consumers": { "type": "array", "items": { "$ref": "#/$defs/consumer" } },
+    "deprecation": { "$ref": "#/$defs/deprecation" },
+    "x-jacques": { "type": "object", "additionalProperties": { "$ref": "#/$defs/extensionMetadata" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schemaVersion": { "const": "1.0" } }, "required": ["schemaVersion"] },
+      "then": { "not": { "required": ["applicationPolicy"] } }
+    },
+    {
+      "if": { "properties": { "schemaVersion": { "const": "1.1" } }, "required": ["schemaVersion"] },
+      "then": { "required": ["applicationPolicy"] }
+    }
+  ],
+  "patternProperties": { "^x-(?:[abcdefghiklmnopqrstuvwxyz][a-z0-9-]*|j(?:[b-z0-9-][a-z0-9-]*|$)|ja(?:[a-bd-z0-9-][a-z0-9-]*|$)|jac(?:[a-pr-z0-9-][a-z0-9-]*|$)|jacq(?:[a-tv-z0-9-][a-z0-9-]*|$)|jacqu(?:[a-df-z0-9-][a-z0-9-]*|$)|jacque(?:[a-rt-z0-9-][a-z0-9-]*|$)|jacques[a-z0-9-]+)$": { "$ref": "#/$defs/extensionMetadata" } },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$" },
+    "semanticIdentifier": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}(?:\\.[a-z][a-z0-9-]{1,63})*$" },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$" },
+    "extensionMetadata": {
+      "type": "object", "required": ["note"],
+      "properties": {
+        "note": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "references": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+        "tags": { "type": "array", "items": { "$ref": "#/$defs/identifier" } }
+      },
+      "additionalProperties": false
+    },
+    "applicationPolicy": {
+      "type": "object",
+      "required": ["ruleSet", "control", "content", "form", "visual"],
+      "properties": {
+        "ruleSet": { "const": "jacques-application-contract-policy/v1" },
+        "control": { "$ref": "#/$defs/controlPolicy" },
+        "content": { "$ref": "#/$defs/contentPolicy" },
+        "form": { "$ref": "#/$defs/formPolicy" },
+        "visual": { "$ref": "#/$defs/visualPolicy" }
+      },
+      "allOf": [
+        { "if": { "properties": { "content": { "properties": { "technicalDetailSlotIds": { "minItems": 1 } }, "required": ["technicalDetailSlotIds"] } }, "required": ["content"] }, "then": { "properties": { "control": { "properties": { "role": { "const": "technical-details" } }, "required": ["role"] } } } }
+      ],
+      "additionalProperties": false
+    },
+    "controlPolicy": {
+      "type": "object",
+      "required": ["applicability", "icon", "visibleText", "accessibleName", "pointerTooltip"],
+      "properties": {
+        "applicability": { "enum": ["applicable", "not-applicable"] },
+        "role": { "enum": ["button", "link", "text-field", "text-area-field", "select-field", "combobox-field", "checkbox", "radio-group", "switch", "dialog", "alert-dialog", "menu", "popover", "tooltip", "tabs", "toast", "disclosure", "status", "technical-details"] },
+        "boundary": { "enum": ["native-first", "private-headless-wrapper"] },
+        "icon": { "enum": ["none", "supplemental", "icon-only"] },
+        "visibleText": { "enum": ["required", "not-applicable"] },
+        "accessibleName": { "enum": ["required", "not-applicable"] },
+        "pointerTooltip": { "enum": ["required", "not-applicable"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "applicability": { "const": "applicable" } }, "required": ["applicability"] }, "then": { "required": ["role", "boundary"], "properties": { "accessibleName": { "const": "required" } } }, "else": { "not": { "anyOf": [{ "required": ["role"] }, { "required": ["boundary"] }] } } },
+        { "if": { "properties": { "applicability": { "const": "applicable" }, "icon": { "enum": ["none", "supplemental"] } }, "required": ["applicability", "icon"] }, "then": { "properties": { "visibleText": { "const": "required" } } } },
+        { "if": { "properties": { "applicability": { "const": "applicable" }, "icon": { "const": "icon-only" } }, "required": ["applicability", "icon"] }, "then": { "properties": { "visibleText": { "const": "not-applicable" }, "accessibleName": { "const": "required" }, "pointerTooltip": { "const": "required" } } } }
+      ],
+      "additionalProperties": false
+    },
+    "contentPolicy": {
+      "type": "object",
+      "required": ["source", "ordinaryRawOutput", "essentialCssGeneratedText", "technicalDetailSlotIds"],
+      "properties": {
+        "source": { "const": "semantic-model" },
+        "ordinaryRawOutput": { "const": "forbidden" },
+        "essentialCssGeneratedText": { "const": "forbidden" },
+        "technicalDetailSlotIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/identifier" } }
+      },
+      "additionalProperties": false
+    },
+    "formPolicy": {
+      "type": "object",
+      "required": ["applicability"],
+      "properties": {
+        "applicability": { "enum": ["not-applicable", "field", "group"] },
+        "labelSlotId": { "$ref": "#/$defs/identifier" },
+        "errorSlotId": { "$ref": "#/$defs/identifier" }
+      },
+      "allOf": [
+        { "if": { "properties": { "applicability": { "enum": ["field", "group"] } }, "required": ["applicability"] }, "then": { "required": ["labelSlotId", "errorSlotId"] }, "else": { "not": { "anyOf": [{ "required": ["labelSlotId"] }, { "required": ["errorSlotId"] }] } } }
+      ],
+      "additionalProperties": false
+    },
+    "visualPolicy": {
+      "type": "object",
+      "required": ["motion", "colorStatus"],
+      "properties": {
+        "motion": { "enum": ["none", "meaningful"] },
+        "colorStatus": { "enum": ["not-status", "non-color-cue-required"] }
+      },
+      "additionalProperties": false
+    },
+    "contentSlot": {
+      "type": "object", "required": ["id", "semanticKind", "required", "overflowPolicy"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "semanticKind": { "enum": ["label", "title", "description", "formatted-value", "unit", "status-text", "error-explanation", "semantic-importance", "semantic-consequence", "semantic-status"] },
+        "required": { "type": "boolean" },
+        "overflowPolicy": { "enum": ["wrap", "truncate-lines", "scroll", "expand", "collapse-summary-detail"] },
+        "maxLines": { "type": "integer", "minimum": 1, "maximum": 100 }
+      },
+      "allOf": [
+        { "if": { "properties": { "overflowPolicy": { "const": "truncate-lines" } }, "required": ["overflowPolicy"] }, "then": { "required": ["maxLines"] }, "else": { "not": { "required": ["maxLines"] } } }
+      ],
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "behavior": {
+      "type": "object", "required": ["variants", "sizes", "polymorphism"],
+      "properties": {
+        "variants": { "type": "array", "items": { "enum": ["primary", "secondary", "quiet", "danger"] } },
+        "sizes": { "type": "array", "items": { "enum": ["compact", "default", "large"] } },
+        "polymorphism": { "const": "forbidden" }
+      }, "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "state": {
+      "type": "object", "required": ["id", "kind"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "kind": { "enum": ["initial", "loading", "background-refresh", "empty", "filtered-empty", "ready", "submitting", "success", "recoverable-error", "terminal-error", "partial-data", "stale-data", "offline", "reconnecting", "retrying", "disabled", "permission-denied", "cancelled"] } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "event": {
+      "type": "object", "required": ["id", "intent"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "intent": { "type": "string", "minLength": 1, "maxLength": 500 } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "accessibility": {
+      "type": "object", "required": ["requirements"],
+      "properties": { "requirements": { "type": "array", "items": { "enum": ["keyboard-navigation", "visible-focus", "correct-semantics", "programmatic-labels", "accessible-errors", "accessible-icon-button-names", "dialog-focus-management", "focus-restoration", "escape-and-dismissal", "reduced-motion", "sufficient-contrast", "non-color-status-communication", "zoom-and-text-resizing", "practical-hit-areas", "screen-reader-announcements", "logical-heading-order", "logical-tab-order", "accessible-tables", "accessible-disclosures"] } } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "responsive": {
+      "type": "object", "required": ["capabilityProfiles", "collapseOrder"],
+      "properties": {
+        "capabilityProfiles": { "type": "array", "items": { "enum": ["authoring", "compact", "companion"] } },
+        "collapseOrder": { "type": "array", "items": { "enum": ["remove-decoration", "reduce-nonessential-metadata", "use-approved-short-labels", "move-infrequent-actions-to-overflow", "recompose-multi-column-layouts", "reduce-density-within-approved-limits", "preserve-primary-content", "preserve-critical-context", "preserve-primary-action", "preserve-accessible-names"] } }
+      }, "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "platformBehavior": {
+      "type": "object", "required": ["platform"],
+      "properties": {
+        "platform": { "enum": ["web", "react-native", "swift-ui", "compose"] },
+        "behaviors": { "type": "array", "items": { "enum": ["native-focus", "native-dismissal", "native-text-scaling", "native-size-class", "native-accessibility"] } }
+      }, "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "fixture": {
+      "type": "object", "required": ["id", "stressModes"],
+      "properties": {
+        "id": { "$ref": "#/$defs/identifier" },
+        "stressModes": { "type": "array", "items": { "enum": ["empty", "normal", "long", "unbroken-long", "missing", "large-positive", "large-negative", "zero", "long-decimal", "pseudo-localized", "unusual-punctuation", "long-word"] } },
+        "states": { "type": "array", "items": { "$ref": "#/$defs/identifier" } }
+      }, "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "implementation": {
+      "type": "object", "required": ["surfaceId", "status"],
+      "properties": { "surfaceId": { "$ref": "#/$defs/identifier" }, "status": { "enum": ["planned", "implemented", "deprecated"] } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "consumer": {
+      "type": "object", "required": ["id", "versionRequirement"],
+      "properties": { "id": { "$ref": "#/$defs/identifier" }, "versionRequirement": { "type": "string", "minLength": 1 } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    },
+    "deprecation": {
+      "type": "object", "required": ["status"],
+      "properties": { "status": { "enum": ["active", "deprecated"] }, "replacement": { "$ref": "#/$defs/identifier" }, "message": { "type": "string", "minLength": 1, "maxLength": 1000 } },
+      "patternProperties": { "^x-[a-z][a-z0-9-]*$": { "$ref": "#/$defs/extensionMetadata" } }, "additionalProperties": false
+    }
+  }
+}

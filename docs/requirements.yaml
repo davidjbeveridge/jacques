@@ -1,6 +1,6 @@
 schemaVersion: "1.0"
-kind: jaques-requirements
-source: docs/JAQUES-SPEC.md
+kind: jacques-requirements
+source: docs/JACQUES-SPEC.md
 coverage: reconciled-blocks
 requirements:
   - id: SPEC-001
@@ -22,7 +22,7 @@ requirements:
     status: planned
     sourceStartLine: 123
     sourceEndLine: 158
-    sourceHash: sha256:f476de1524c573f09c102195e8b885ef1b714ff59ae5f0c21383eb07f06aa4c0
+    sourceHash: sha256:51723e3cedf691462e20c00692148ab5f34ed5dea5d89447b70bcdcd60c436ca
     acceptance:
       - id: phase-0-acceptance
         evidence: phase-0-deterministic-evidence
@@ -35,7 +35,7 @@ requirements:
     status: planned
     sourceStartLine: 164
     sourceEndLine: 194
-    sourceHash: sha256:70910ce820e0bb53ada3f1a152e000869bad22193832edf2ce55c0165fc3efee
+    sourceHash: sha256:332720d34f41e5630e77152d768644465f56010288da22488df53eafa081f608
     acceptance:
       - id: phase-0-acceptance
         evidence: phase-0-deterministic-evidence
@@ -100,7 +100,7 @@ requirements:
     status: planned
     sourceStartLine: 322
     sourceEndLine: 322
-    sourceHash: sha256:80ea96eb8f14e1adff6a15a083faea52bc6180c08a21fd1c65fa97271e1d28dd
+    sourceHash: sha256:f61a8118a882eff228289c553ebbb9f142ab377f2394fa6c358ed688020f7193
     acceptance:
       - id: phase-0-acceptance
         evidence: phase-0-deterministic-evidence
@@ -152,7 +152,7 @@ requirements:
     status: planned
     sourceStartLine: 597
     sourceEndLine: 597
-    sourceHash: sha256:877fd143d2d0dbe169d75e156ae0daa69bec199830060f3c9cc34b32a6f92460
+    sourceHash: sha256:083f11f190ec7b90f85c3d870a593cb2066ed5c9ae08f76a8c5ee559531da0ba
     acceptance:
       - id: phase-2-acceptance
         evidence: phase-2-deterministic-evidence
@@ -165,7 +165,7 @@ requirements:
     status: planned
     sourceStartLine: 650
     sourceEndLine: 650
-    sourceHash: sha256:7da8b5029738885327bd198e9c19a1d2712206500d50759cbc6f6d84300fbaea
+    sourceHash: sha256:7cd0c47ca13b69755c51fb5e1ce807adf135bb1dd769a56de9cc8ecfde371f0a
     acceptance:
       - id: phase-2-acceptance
         evidence: phase-2-deterministic-evidence
@@ -178,7 +178,7 @@ requirements:
     status: planned
     sourceStartLine: 668
     sourceEndLine: 668
-    sourceHash: sha256:7828a1e381b7f1cbe54f12ef09f0852ffb978706b574871efeae2916c0b38d20
+    sourceHash: sha256:ba409ca89ef4d50fbc9571bc8ce1e4315ab4b01f48714603db09919e472b9707
     acceptance:
       - id: phase-2-acceptance
         evidence: phase-2-deterministic-evidence
@@ -191,7 +191,7 @@ requirements:
     status: planned
     sourceStartLine: 672
     sourceEndLine: 672
-    sourceHash: sha256:71e6db766961d102d88753aa4a87603c5dece7ade589a168b9275a232ec7f64d
+    sourceHash: sha256:2c31715cd1d10614ddcbbdab1cb258be5500403d7660bf18e25e76fece61c0af
     acceptance:
       - id: phase-2-acceptance
         evidence: phase-2-deterministic-evidence
@@ -230,7 +230,7 @@ requirements:
     status: planned
     sourceStartLine: 772
     sourceEndLine: 772
-    sourceHash: sha256:d4a60a18d851559fd5bd01527ca56498f80faa3e69d86844dea47e18373e86c3
+    sourceHash: sha256:1aad8ba27de200ababafd550dfae8e06181a16bf8974ee934f50d780ff537332
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -243,7 +243,7 @@ requirements:
     status: planned
     sourceStartLine: 778
     sourceEndLine: 778
-    sourceHash: sha256:38ff0e78cfe802d51046966488eb68cd1d4c647c782c51a80495a600a5094e3a
+    sourceHash: sha256:9cbd8b1ac2ee33140abd2f21869101d2e1db0e7fe3e86a59969fdfc92048610b
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -256,7 +256,7 @@ requirements:
     status: planned
     sourceStartLine: 845
     sourceEndLine: 852
-    sourceHash: sha256:ebb4bd290a8114bfbaf2bcfc03fa87428cc6f6d6adbe53c38d3b7a2bb6afee18
+    sourceHash: sha256:715a5cb232016d1f75449f7da1adb45d3b37eacad68470f2c542879b15ddd97c
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -360,7 +360,7 @@ requirements:
     status: planned
     sourceStartLine: 1371
     sourceEndLine: 1378
-    sourceHash: sha256:60ee021c62dbc07488e67515557a5df79f852f8ccef07ee184e9e96b95c2e365
+    sourceHash: sha256:481f2437b4c969d1f07dde1fd016a7d199281e2e6c39039e9003954416be0762
     acceptance:
       - id: phase-4-acceptance
         evidence: phase-4-deterministic-evidence
@@ -373,7 +373,7 @@ requirements:
     status: planned
     sourceStartLine: 1459
     sourceEndLine: 1471
-    sourceHash: sha256:bfa2577005f2f1acf89e596111d3da9ea6c9bf54213b42fd582cbf8edc8cf992
+    sourceHash: sha256:7364163833899d6e026eb3a2962d32e3ed51984b226511c44b9b9bc2368fa50e
     acceptance:
       - id: phase-9-acceptance
         evidence: phase-9-deterministic-evidence
@@ -477,7 +477,7 @@ requirements:
     status: planned
     sourceStartLine: 1672
     sourceEndLine: 1672
-    sourceHash: sha256:3287949e960b7653cd0770454c686e626f0c056f97452ae943cfd0f9893cddf8
+    sourceHash: sha256:7cf3df6074ccc47c740fca0ca5b76435c30fdb6970f9cb67f4f2eff9eccb2727
     acceptance:
       - id: phase-9-acceptance
         evidence: phase-9-deterministic-evidence
@@ -667,7 +667,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-052
-    owner: jaques-mcp
+    owner: jacques-mcp
     modality: must
     status: planned
     sourceStartLine: 2203
@@ -680,7 +680,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-053
-    owner: jaques-mcp
+    owner: jacques-mcp
     modality: must
     status: planned
     sourceStartLine: 2207
@@ -693,7 +693,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-054
-    owner: jaques-mcp
+    owner: jacques-mcp
     modality: must
     status: planned
     sourceStartLine: 2276
@@ -706,7 +706,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-055
-    owner: jaques-cli
+    owner: jacques-cli
     modality: must
     status: planned
     sourceStartLine: 2302
@@ -719,7 +719,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-056
-    owner: jaques-cli
+    owner: jacques-cli
     modality: must
     status: planned
     sourceStartLine: 2313
@@ -732,7 +732,7 @@ requirements:
           - docs/BUILD-PLAN.md
           - docs/RELEASE-GATES.md
   - id: SPEC-057
-    owner: jaques-cli
+    owner: jacques-cli
     modality: must
     status: planned
     sourceStartLine: 2320
@@ -789,7 +789,7 @@ requirements:
     status: planned
     sourceStartLine: 2741
     sourceEndLine: 2741
-    sourceHash: sha256:9bd3691466e4451e6b7d3ce6bcfa278fac4492cec254ac86e3193f00b74209e3
+    sourceHash: sha256:fd9b13e3a05733af29d24c55a604836af9c89a20a957a3d99c19c46dfe59197b
     acceptance:
       - id: phase-3-acceptance
         evidence: phase-3-deterministic-evidence
@@ -997,7 +997,7 @@ requirements:
     status: planned
     sourceStartLine: 4092
     sourceEndLine: 4105
-    sourceHash: sha256:17adf89cbbb6a114cdd1e17780de48ec8664a3aa8bc68a9ec231dfdb8e8ee860
+    sourceHash: sha256:459e7e2d15eacfcbbd3739f4c4bf1faa23eaf27f8f7d237425ba3f73851ab509
     acceptance:
       - id: phase-2-acceptance
         evidence: phase-2-deterministic-evidence
@@ -1088,7 +1088,7 @@ requirements:
     status: planned
     sourceStartLine: 4450
     sourceEndLine: 4450
-    sourceHash: sha256:ede713292e508015d8a0010042e5ccfa69df27c4cc02b3637fdb2d6f69393f55
+    sourceHash: sha256:21bb7ef966696eedd07a256fc9d8b603ab42107035c452db3a2bbf3b980c0d7a
     acceptance:
       - id: phase-3-acceptance
         evidence: phase-3-deterministic-evidence
@@ -1114,7 +1114,7 @@ requirements:
     status: planned
     sourceStartLine: 4533
     sourceEndLine: 4540
-    sourceHash: sha256:7635d6f3c4dedfd3af96bcdbe8a76d1f842f41dc277f4f3c6c2d03639a038ee0
+    sourceHash: sha256:b53c08381e2ac22cfb8ab578cc1028bd8dc823ef9e01051108287cb53aa1a157
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -1166,7 +1166,7 @@ requirements:
     status: planned
     sourceStartLine: 4581
     sourceEndLine: 4590
-    sourceHash: sha256:09122651485a9318fd40b3e32391484a7b060ee6b7ad1c8ce14d08a9de4e5112
+    sourceHash: sha256:255a0930cac4ce8fa55f1a3298e0f671ffa8ba2545f0468546db8c7c9ebabdb6
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -1192,7 +1192,7 @@ requirements:
     status: planned
     sourceStartLine: 4637
     sourceEndLine: 4643
-    sourceHash: sha256:90a1cec0ba7c2d06c56056ec0be4be73e663cf574dce4188663b089a62e0bd00
+    sourceHash: sha256:47d1ad8b2d31fbd67cfd7f1adf5d1ac987f2df7bc11d8401866d3347fd7278f8
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -1244,7 +1244,7 @@ requirements:
     status: planned
     sourceStartLine: 4705
     sourceEndLine: 4716
-    sourceHash: sha256:9eb6e17033c989a86a1765cd349d59c66ad107f97e7881a582ad17710a6a38dd
+    sourceHash: sha256:b027e2c72ed3653a6b315e15ffb84c95e6cb3d7e7f10c4a512c2f77ff51149bb
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -1257,7 +1257,7 @@ requirements:
     status: planned
     sourceStartLine: 4729
     sourceEndLine: 4736
-    sourceHash: sha256:c87e6c0098f7605b4ba22a77019c47005ebfbcc0f68514b4af2488b119f9844e
+    sourceHash: sha256:99e13ee832bf942d3b0afd32713289f5c982bc691c6e11f24981a71d21aa8bde
     acceptance:
       - id: phase-1-acceptance
         evidence: phase-1-deterministic-evidence
@@ -1270,7 +1270,7 @@ requirements:
     status: planned
     sourceStartLine: 4785
     sourceEndLine: 4785
-    sourceHash: sha256:bcdb1af500519fdb9a2c44d8c490ccb63293de9c722d5be8aaa10eafa19957eb
+    sourceHash: sha256:8dba7acbc274f6d212475a07b7a38ad0e410f0d241c5f232e2f220f2f284b402
     acceptance:
       - id: phase-11-acceptance
         evidence: phase-11-deterministic-evidence

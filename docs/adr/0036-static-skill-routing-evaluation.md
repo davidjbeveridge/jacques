@@ -6,9 +6,9 @@ Accepted for a bounded foundation.
 
 ## Decision
 
-Add a versioned `jaques-skill-evaluation` fixture format and an in-memory Rust
+Add a versioned `jacques-skill-evaluation` fixture format and an in-memory Rust
 validator. A case supplies only checked-in descriptors to the evaluator. It
-proves that the exact canonical `jaques` entry point, the fixed
+proves that the exact canonical `jacques` entry point, the fixed
 scenario-specific specialist stage-to-skill mapping and full route sequence,
 and descriptor-declared repository mutation capability agree with a static
 expected route. Duplicate supplied descriptor identities and duplicate external
@@ -30,7 +30,7 @@ simulate arbitrary user prompts, execute instructions, inspect a repository,
 scan a home directory or host/user/bundled installation, discover an installed
 provider, prove a handoff was followed, or authorize a mutation. External
 providers enter only through an explicitly supplied catalog or test descriptor;
-catalog verification binds both `SKILL.md` and `jaques-skill.yaml` by digest.
+catalog verification binds both `SKILL.md` and `jacques-skill.yaml` by digest.
 
 ## Consequences
 

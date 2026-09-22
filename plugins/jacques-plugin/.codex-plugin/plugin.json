@@ -1,0 +1,23 @@
+{
+  "name": "jacques-plugin",
+  "version": "0.1.0",
+  "description": "Codex-first distribution of the JACQUES orchestration and specialist skills.",
+  "author": { "name": "JACQUES maintainers" },
+  "license": "MIT",
+  "keywords": ["jacques", "jacques", "design-system"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Interface System",
+    "shortDescription": "Plan, build, and review interface systems.",
+    "longDescription": "A Codex-first, local distribution of the deterministic JACQUES workflow skills and optional local MCP bridge.",
+    "developerName": "JACQUES maintainers",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": [
+      "Help me adopt JACQUES in this repository.",
+      "Plan a safe UI change with JACQUES.",
+      "Review this interface change with JACQUES."
+    ]
+  }
+}

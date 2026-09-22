@@ -43,7 +43,7 @@ function captureManifestEntry(key) {
   }
 }
 captureManifestEntry('ssr.html');
-const html = () => `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>JAQUES React/Vite SSR fixture</title>${(entry.css || []).map((asset) => `<link rel="stylesheet" href="/${asset}" />`).join('')}</head><body><div id="root">${render()}</div><script type="module" src="/${entry.file}"></script></body></html>`;
+const html = () => `<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>JACQUES React/Vite SSR fixture</title>${(entry.css || []).map((asset) => `<link rel="stylesheet" href="/${asset}" />`).join('')}</head><body><div id="root">${render()}</div><script type="module" src="/${entry.file}"></script></body></html>`;
 
 const server = createServer((request, response) => {
   if (request.url === '/' || request.url === '/index.html') {
@@ -71,5 +71,5 @@ const server = createServer((request, response) => {
 server.listen(0, '127.0.0.1', () => {
   const address = server.address();
   if (!address || typeof address === 'string') throw new Error('SSR server did not bind a TCP address.');
-  process.stdout.write(`JAQUES_SSR_READY ${address.port}\n`);
+  process.stdout.write(`JACQUES_SSR_READY ${address.port}\n`);
 });

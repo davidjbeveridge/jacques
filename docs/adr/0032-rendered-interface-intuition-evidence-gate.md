@@ -7,10 +7,10 @@ Accepted for a bounded audit-only rendered-evidence slice.
 ## Decision
 
 `fixtures/presentation-studio-intuition-audit/` declares one safe target: the
-explicit, nonpersistent Presentation Studio `#jaques-demo=1` fixture. It has no
+explicit, nonpersistent Presentation Studio `#jacques-demo=1` fixture. It has no
 repository, daemon, network, or host-scan authority.
 
-`schemas/jaques-interface-intuition-evidence.schema.json` defines the persisted
+`schemas/jacques-interface-intuition-evidence.schema.json` defines the persisted
 evidence shape and `scripts/validate-interface-intuition-evidence.mjs` verifies
 complete evidence deterministically. A passing record requires a true cold
 visual-pass artifact, all five journey gates (Discover, Understand, Act,

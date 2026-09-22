@@ -1,20 +1,20 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-report/v1",
-  "kind": "jaques-adapter-conformance-report",
+  "schemaVersion": "jacques-adapter-conformance-report/v1",
+  "kind": "jacques-adapter-conformance-report",
   "scope": {
     "id": "solid-vite",
     "surfaceFamily": "web",
     "hostProfile": "vite",
     "fixtureManifest": {
       "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-      "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2"
+      "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d"
     }
   },
   "adapter": {
-    "id": "jaques/solid",
+    "id": "jacques/solid",
     "version": "0.1.0",
     "descriptorPath": "fixtures/adapter-conformance/v1/solid-vite-adapter-descriptor.json",
-    "descriptorSha256": "sha256:e752584b2bffbd3fff5192afa22eef73ab23411f8cd9c093821a203abb329398",
+    "descriptorSha256": "sha256:85bfbc3e0550e6b2f7d6132de34bd497a65c704aab81f77d92f0179018c0286b",
     "surface": "solid",
     "framework": "vite"
   },
@@ -33,7 +33,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -45,7 +45,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -57,7 +57,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -75,7 +75,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -87,7 +87,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -111,7 +111,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -123,7 +123,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -135,7 +135,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -153,7 +153,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]
@@ -171,7 +171,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/solid-vite-fixture-manifest.json",
-          "sha256": "sha256:833c5c8209436dd05480dfab7ccf0734e029e6ff6f908f9031ea92e6ac6382e2",
+          "sha256": "sha256:76e2ac37c1128af217ab59e8eb982063cf0decf0661d9f736f7617f708f0238d",
           "sanitization": "notRequired"
         }
       ]

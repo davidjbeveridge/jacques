@@ -8,20 +8,20 @@ release-evidence classification.
 
 ## Context
 
-JAQUES must work across multiple repository topologies and user surfaces without
+JACQUES must work across multiple repository topologies and user surfaces without
 discovering hidden mutable state or letting each host invent its own response
 shape. A command-line result, Studio view, MCP response, CI annotation, and
 skill report need one explicit workspace boundary and one exchange contract.
 
 ## Decision
 
-`jaques.yaml` is the workspace discovery document. It declares identity,
+`jacques.yaml` is the workspace discovery document. It declares identity,
 repository role/topology, DESIGN.md entry points, policy, surfaces, generated
 roots, and declarative validation metadata. The checked-in Draft 2020-12 JSON
 Schema is a structural exchange contract; the typed Rust model and pure core are
 the validation authority. Core checks path safety, root conflicts, generated
 root ownership, semantic-version requirements, extension handling, and
-secret-like fields. Consumers that need a conformance verdict use `jaques validate`,
+secret-like fields. Consumers that need a conformance verdict use `jacques validate`,
 not the JSON Schema alone.
 
 Only documented keys and `x-<vendor>` extensions are accepted. Vendor

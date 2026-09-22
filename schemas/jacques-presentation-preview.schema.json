@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.invalid/schemas/jacques-presentation-preview.schema.json",
+  "title": "JACQUES daemon-owned presentation preview",
+  "oneOf": [
+    { "$ref": "#/$defs/snapshot" },
+    { "$ref": "#/$defs/changeSet" }
+  ],
+  "$defs": {
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "activeMode", "overrides", "resolvedValues", "hasChanges", "canUndo", "canRedo", "diagnostics"],
+      "properties": {
+        "schemaVersion": { "const": "jacques-presentation-preview/v1" },
+        "activeMode": { "type": "string", "minLength": 1 },
+        "activeProfile": { "type": "string", "minLength": 1 },
+        "overrides": { "type": "array", "items": { "$ref": "#/$defs/override" } },
+        "resolvedValues": { "type": "object", "additionalProperties": { "type": "string" } },
+        "hasChanges": { "type": "boolean" },
+        "canUndo": { "type": "boolean" },
+        "canRedo": { "type": "boolean" },
+        "diagnostics": { "$ref": "#/$defs/validationReport" }
+      }
+    },
+    "changeSet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "change", "before", "after"],
+      "properties": {
+        "schemaVersion": { "const": "jacques-presentation-preview-change-set/v1" },
+        "change": { "$ref": "#/$defs/change" },
+        "before": { "$ref": "#/$defs/snapshot" },
+        "after": { "$ref": "#/$defs/snapshot" }
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modeId", "variableId", "value"],
+      "properties": {
+        "modeId": { "type": "string", "minLength": 1 },
+        "profileId": { "type": "string", "minLength": 1 },
+        "variableId": { "type": "string", "minLength": 1 },
+        "value": { "type": "string" }
+      }
+    },
+    "change": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "variable_id", "value"],
+          "properties": {
+            "kind": { "const": "set-variable" },
+            "variable_id": { "type": "string", "minLength": 1 },
+            "value": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "mode_id"],
+          "properties": {
+            "kind": { "const": "set-mode" },
+            "mode_id": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "profile_id"],
+          "properties": {
+            "kind": { "const": "set-profile" },
+            "profile_id": { "type": ["string", "null"], "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "validationReport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["diagnostics"],
+      "properties": {
+        "diagnostics": { "type": "array", "items": { "$ref": "#/$defs/diagnostic" } }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "severity", "message"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["error", "warning", "note"] },
+        "message": { "type": "string" },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["line", "column"],
+          "properties": {
+            "path": { "type": "string" },
+            "line": { "type": "integer", "minimum": 1 },
+            "column": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "pointer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "remediation": { "type": "string" }
+      }
+    }
+  }
+}

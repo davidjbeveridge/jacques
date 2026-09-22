@@ -5,15 +5,15 @@ browser-testing system. It reads exactly one explicitly selected,
 repository-relative descriptor and one declared PNG or JPEG.
 
 ```text
-jaques design inspect screenshot --workspace <dir> --descriptor <repository-relative-path> [--json]
-jaques design validate screenshot --workspace <dir> --descriptor <repository-relative-path> [--json]
+jacques design inspect screenshot --workspace <dir> --descriptor <repository-relative-path> [--json]
+jacques design validate screenshot --workspace <dir> --descriptor <repository-relative-path> [--json]
 ```
 
 The earlier nested forms remain accepted. The descriptor has this fixed shape:
 
 ```yaml
 schemaVersion: 1
-kind: jaques-screenshot-intake
+kind: jacques-screenshot-intake
 screenshot:
   path: artifacts/local-preview.jpg
   format: jpeg # png is also supported
@@ -29,7 +29,7 @@ On Unix the descriptor and image are read through no-follow,
 descriptor-relative handles and fixed limits (256 KiB descriptor; 32 MiB
 image). The result includes only repository-relative path, container format,
 digest, declared local provenance, and dimensions parsed from PNG IHDR or JPEG
-SOF metadata. `capturedAt` and `origin` are declarations; JAQUES does not verify
+SOF metadata. `capturedAt` and `origin` are declarations; JACQUES does not verify
 them.
 
 This route does not search files, scan a home directory, write anything,

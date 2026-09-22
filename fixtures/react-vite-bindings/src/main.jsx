@@ -1,11 +1,11 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 
-import './jaques.presentation.generated.css';
-import { installJaquesReactDevBridge } from './jaques.dev-bridge';
+import './jacques.presentation.generated.css';
+import { installJacquesReactDevBridge } from './jacques.dev-bridge';
 import { App } from './App.jsx';
 
 if (import.meta.env.DEV) {
-  installJaquesReactDevBridge('web');
+  installJacquesReactDevBridge('web');
 }
 createRoot(document.getElementById('root')).render(<App />);

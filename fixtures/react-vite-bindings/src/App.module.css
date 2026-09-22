@@ -1,10 +1,10 @@
 .surface {
-  background: var(--jaques-color-surface);
-  color: var(--jaques-color-text-primary);
-  font-family: var(--jaques-typography-ui-family);
-  padding: var(--jaques-space-layout-default);
+  background: var(--jacques-color-surface);
+  color: var(--jacques-color-text-primary);
+  font-family: var(--jacques-typography-ui-family);
+  padding: var(--jacques-space-layout-default);
 }
 
 .title {
-  color: var(--jaques-color-action-primary);
+  color: var(--jacques-color-action-primary);
 }

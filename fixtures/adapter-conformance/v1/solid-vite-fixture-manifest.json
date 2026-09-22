@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-fixture-manifest/v1",
-  "kind": "jaques-adapter-conformance-fixture-manifest",
+  "schemaVersion": "jacques-adapter-conformance-fixture-manifest/v1",
+  "kind": "jacques-adapter-conformance-fixture-manifest",
   "id": "solid-vite",
   "surface": "solid",
   "framework": "vite",
@@ -9,55 +9,55 @@
   "fixtureFiles": [
     {
       "path": "fixtures/solid-css-modules/index.html",
-      "sha256": "sha256:8357628048028f8fabb16f2c99c6ef3484f6947aecbb4dbe541c5ab75684fde1"
+      "sha256": "sha256:bd8249672d5c0dcf418dc30d8f2aec36482c05e4c0aa67473c790909984d8b67"
     },
     {
       "path": "fixtures/solid-css-modules/package-lock.json",
-      "sha256": "sha256:ea24b842c11655a6014caabc70de1bb193509fd085a3546b57b68ab1ae0bc920"
+      "sha256": "sha256:fa957a4375aaf520abfc61d32aaf6ab2570a9fbfa898499699b1926049c0dd47"
     },
     {
       "path": "fixtures/solid-css-modules/package.json",
-      "sha256": "sha256:1a024e50e263ae48a21b366c378d06f31403f1d2a01dc36196b7e2c2b50becf8"
+      "sha256": "sha256:ab10b6d9e5d2cda38202e1b645624ddf0d67e330e376ccaf55822f6fc7b2b456"
     },
     {
       "path": "fixtures/solid-css-modules/server.mjs",
-      "sha256": "sha256:a46981ff243ba9992dbe5ba7233a2fcd641b26762c57d38bba53f57c9ae0688f"
+      "sha256": "sha256:97c2581add884a04d0b0bd83f4fc2716272774847f6e8a02a367a6b56e77dca9"
     },
     {
       "path": "fixtures/solid-css-modules/src/App.tsx",
-      "sha256": "sha256:c53bde10c6f34f22c2705458472399494a84c93e108b1b3ce638ce0a8e1eab55"
+      "sha256": "sha256:0f51712a1e819eb6b69bb8e0c32242e49db9d50f9223afc5b91e0955d5347089"
     },
     {
       "path": "fixtures/solid-css-modules/src/components/AccountSummary.module.css",
-      "sha256": "sha256:dbf9dc459adf0f263528bf05c2425a6b0ffd2a17ada87d1c4e5dd040ed95f314"
+      "sha256": "sha256:8e0336e1969c20a37134cbb1048afa4245724edaa9d225c88af31f51b675d42b"
     },
     {
       "path": "fixtures/solid-css-modules/src/components/AccountSummary.tsx",
-      "sha256": "sha256:3cc1aac4ce160bdd3c4032202d7777820449a693fec4f8e17c91e566010dff92"
+      "sha256": "sha256:9de4bff2c525f917fa9af18ed9b21557649e311a8b31d3bff4146aa090af4e8e"
     },
     {
       "path": "fixtures/solid-css-modules/src/components/BehaviorBoundary.tsx",
-      "sha256": "sha256:dd57c3fd37b40c35213a8e82c372a5d87431e9178a0ab0ca1e048eb0fac0e63c"
+      "sha256": "sha256:d2b3cbd66c71751483b2159543e7ccbdc8a3bc96b05f86141c39f6d20788ec52"
     },
     {
       "path": "fixtures/solid-css-modules/src/entry-client.tsx",
-      "sha256": "sha256:9597adefed7a24d6d0676dba22d286b30ce0d80b8f7103fbca022fb427a6cc4c"
+      "sha256": "sha256:ffccd98170e2dcfbac3c7a3e76030e33e1717139eec716cd1dc9ccd6e1c3da5c"
     },
     {
       "path": "fixtures/solid-css-modules/src/entry-server.tsx",
       "sha256": "sha256:6b8c35de13644a5d6fff6afdeb93837e8b3e351253d547bf0e994c3e7a338cd5"
     },
     {
-      "path": "fixtures/solid-css-modules/src/jaques.dev-bridge.ts",
-      "sha256": "sha256:f4a57a10b42a17d9caabcc512d2eb7479582de6119884edb0a26b169b65762d1"
+      "path": "fixtures/solid-css-modules/src/jacques.dev-bridge.ts",
+      "sha256": "sha256:fd730b637aeab3ca89e00ed68ff0a3b3c8ab0c389deb5c333889cba2fb3cca3f"
     },
     {
-      "path": "fixtures/solid-css-modules/src/jaques.presentation.generated.css",
-      "sha256": "sha256:87155c32c7861b5f441a0e86d810569b2c06ebffdf407b6ad9effe40a4d17895"
+      "path": "fixtures/solid-css-modules/src/jacques.presentation.generated.css",
+      "sha256": "sha256:1a91d863121a02c4d6d318414fc1fa95d9109d0d4dbf1794ee8d90aca814442a"
     },
     {
       "path": "fixtures/solid-css-modules/src/main.tsx",
-      "sha256": "sha256:5e8e90b5c7e50d38315b3dd1c8171214ca0de84503f8ba548109884d2ac58077"
+      "sha256": "sha256:cf78796c419ec100224def72932e3aa3b5870c973b2b5d0dd8885ed6753640d4"
     },
     {
       "path": "fixtures/solid-css-modules/ssr.html",
@@ -79,12 +79,12 @@
   "sourceFacts": [
     {
       "path": "fixtures/solid-css-modules/package.json",
-      "sha256": "sha256:1a024e50e263ae48a21b366c378d06f31403f1d2a01dc36196b7e2c2b50becf8",
+      "sha256": "sha256:ab10b6d9e5d2cda38202e1b645624ddf0d67e330e376ccaf55822f6fc7b2b456",
       "syntax": "vite-package"
     },
     {
       "path": "fixtures/solid-css-modules/src/App.tsx",
-      "sha256": "sha256:c53bde10c6f34f22c2705458472399494a84c93e108b1b3ce638ce0a8e1eab55",
+      "sha256": "sha256:0f51712a1e819eb6b69bb8e0c32242e49db9d50f9223afc5b91e0955d5347089",
       "syntax": "solid-jsx-component"
     }
   ],

@@ -1,5 +1,5 @@
 ---
-x-jaques:
+x-jacques:
   extends: ../../design/shared.md
   surface: web
 components:

@@ -1,20 +1,20 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-report/v1",
-  "kind": "jaques-adapter-conformance-report",
+  "schemaVersion": "jacques-adapter-conformance-report/v1",
+  "kind": "jacques-adapter-conformance-report",
   "scope": {
     "id": "vue-vite",
     "surfaceFamily": "web",
     "hostProfile": "vite",
     "fixtureManifest": {
       "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-      "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec"
+      "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd"
     }
   },
   "adapter": {
-    "id": "jaques/vue",
+    "id": "jacques/vue",
     "version": "0.1.0",
     "descriptorPath": "fixtures/adapter-conformance/v1/vue-vite-adapter-descriptor.json",
-    "descriptorSha256": "sha256:9440a2ad32fc83f6451ff5f34ca81b9459e543e4be57d1d84c8e4efa5fb61cf4",
+    "descriptorSha256": "sha256:3e99c417fd65dd500deb7e531dd950cebe76855ba6f7bebbf34b2ab85f5f5ab2",
     "surface": "vue",
     "framework": "vite"
   },
@@ -33,7 +33,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -45,7 +45,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -57,7 +57,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -75,7 +75,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -87,7 +87,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -111,7 +111,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -123,7 +123,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -135,7 +135,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -153,7 +153,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]
@@ -171,7 +171,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/vue-vite-fixture-manifest.json",
-          "sha256": "sha256:cf556e5e4137c977f60a8859a2a791104e53a19d14144de5948da37533cd28ec",
+          "sha256": "sha256:a15951629b06d7e3b315a8f8902ae3c9262b22f62df2a45806fc01e37a49d7cd",
           "sanitization": "notRequired"
         }
       ]

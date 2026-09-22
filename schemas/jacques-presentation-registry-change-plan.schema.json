@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JACQUES reviewed presentation registry value change plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "id", "changePacket", "manifest", "registry", "operation"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "kind": {"const": "jacques-presentation-registry-value-change-plan"},
+    "id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "changePacket": {"$ref": "#/$defs/material"},
+    "manifest": {"$ref": "#/$defs/material"},
+    "registry": {"$ref": "#/$defs/material"},
+    "operation": {"$ref": "#/$defs/replacePresentationRegistryValue"}
+  },
+  "$defs": {
+    "digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "replacePresentationRegistryValue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "path", "beforeDigest", "afterDigest", "variableId", "mode", "beforeValue", "afterValue", "contents"],
+      "properties": {
+        "kind": {"const": "replace-presentation-registry-value"},
+        "path": {"type": "string", "minLength": 1},
+        "beforeDigest": {"$ref": "#/$defs/digest"},
+        "afterDigest": {"$ref": "#/$defs/digest"},
+        "variableId": {"type": "string", "minLength": 1},
+        "mode": {"type": "string", "minLength": 1},
+        "beforeValue": {"type": "string"},
+        "afterValue": {"type": "string"},
+        "contents": {"type": "string"}
+      }
+    }
+  }
+}

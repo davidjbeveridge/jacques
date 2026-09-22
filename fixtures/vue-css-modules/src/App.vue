@@ -10,38 +10,38 @@ const childEvents = ref(0);
 
 onMounted(() => {
   hydrated.value = true;
-  globalThis.__JAQUES_VUE_VITE_SSR_HYDRATED__ = true;
+  globalThis.__JACQUES_VUE_VITE_SSR_HYDRATED__ = true;
 });
 </script>
 
 <template>
-  <main data-jaques-render="server" :data-jaques-hydrated="hydrated">
-    <h1>JAQUES Vue/Vite fixture</h1>
+  <main data-jacques-render="server" :data-jacques-hydrated="hydrated">
+    <h1>JACQUES Vue/Vite fixture</h1>
     <AccountSummary />
-    <button type="button" :data-jaques-hydrated="hydrated" @click="counter += 1">
+    <button type="button" :data-jacques-hydrated="hydrated" @click="counter += 1">
       Hydration counter: {{ counter }}
     </button>
-    <section data-jaques-behavior-probe>
+    <section data-jacques-behavior-probe>
       <button
         type="button"
-        data-jaques-controlled-toggle
+        data-jacques-controlled-toggle
         aria-label="Toggle controlled state"
         :aria-pressed="controlled"
         @click="controlled = !controlled"
       >
         Controlled: {{ controlled ? 'on' : 'off' }}
       </button>
-      <input data-jaques-uncontrolled-input value="seed" aria-label="Uncontrolled value" />
+      <input data-jacques-uncontrolled-input value="seed" aria-label="Uncontrolled value" />
       <BehaviorFrame @action="childEvents += 1">
-        <span data-jaques-slot-content>Shared slot content</span>
+        <span data-jacques-slot-content>Shared slot content</span>
       </BehaviorFrame>
       <div
-        data-jaques-controlled-status
+        data-jacques-controlled-status
         role="status"
         aria-live="polite"
         aria-atomic="true"
       >Controlled state: {{ controlled ? 'on' : 'off' }}</div>
-      <output data-jaques-event-count>Child events: {{ childEvents }}</output>
+      <output data-jacques-event-count>Child events: {{ childEvents }}</output>
     </section>
   </main>
 </template>

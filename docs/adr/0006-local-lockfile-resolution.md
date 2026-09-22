@@ -7,7 +7,7 @@ artifact contract; it does not claim full cross-repository synchronization.
 
 ## Context
 
-Section 6.2 of the authoritative specification defines `jaques.lock.json`
+Section 6.2 of the authoritative specification defines `jacques.lock.json`
 as a generated, normally committed resolution snapshot. It must eventually
 record resolved systems and repositories, package and contract versions,
 adapter versions, brand and registry hashes, consumer relationships, compatible
@@ -22,7 +22,7 @@ lockfile appear more complete than the implementation actually is.
 
 The first lockfile vertical slice has these properties:
 
-- `jaques.lock.json` has a checked-in Draft 2020-12 schema and a typed Rust
+- `jacques.lock.json` has a checked-in Draft 2020-12 schema and a typed Rust
   model. Canonical JSON is pretty-printed, deterministically ordered, and ends
   in one newline.
 - Its digests are unprefixed, lowercase SHA-256 hexadecimal strings. Internal
@@ -36,10 +36,10 @@ The first lockfile vertical slice has these properties:
 - The generated v1 lockfile accepts no root extensions. Unlike source
   contracts, it is a fully machine-owned snapshot; future extension data needs
   a resolver-owned canonical input before the schema accepts it.
-- `jaques lock generate --workspace <dir>` emits the canonical file to standard
+- `jacques lock generate --workspace <dir>` emits the canonical file to standard
   output only. It performs no write and does not synchronize anything.
-- `jaques lock validate --workspace <dir>` reads only the fixed workspace-root
-  `jaques.lock.json`, after valid manifest authorization. It compares every
+- `jacques lock validate --workspace <dir>` reads only the fixed workspace-root
+  `jacques.lock.json`, after valid manifest authorization. It compares every
   field to the deterministic local resolution and rejects noncanonical JSON,
   including harmless field reordering or formatting changes.
 - A canonical-byte check cannot prove who produced a byte-identical file; it

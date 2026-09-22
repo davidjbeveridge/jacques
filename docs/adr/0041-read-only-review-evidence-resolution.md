@@ -2,8 +2,8 @@
 
 ## Decision
 
-Keep `jaques-review-bundle` v1 an authored reference index. Add the distinct
-`jaques-review-evidence` v1 descriptor only for a caller who explicitly selects a
+Keep `jacques-review-bundle` v1 an authored reference index. Add the distinct
+`jacques-review-evidence` v1 descriptor only for a caller who explicitly selects a
 workspace root and descriptor. The descriptor pins the bundle and every bundle
 reference by normalized relative path and SHA-256. Resolution uses no-follow,
 descriptor-relative reads, verifies the bundle and change packet with existing

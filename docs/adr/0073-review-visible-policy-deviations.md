@@ -6,7 +6,7 @@ Accepted for the bounded Phase-1 contract.
 
 ## Context
 
-JAQUES specification section 34 makes `strict-simple` the first-party default
+JACQUES specification section 34 makes `strict-simple` the first-party default
 architecture policy. It permits a project to declare a documented deviation,
 but requires that deviation to be visible in both the workspace manifest and
 review output. The specification intentionally does not prescribe a field
@@ -20,23 +20,23 @@ state.
 ## Decision
 
 `policy.deviations` is an optional, independently versioned
-`jaques-policy-deviations/v1` child of a JAQUES-profile workspace manifest. It names
+`jacques-policy-deviations/v1` child of a JACQUES-profile workspace manifest. It names
 the `strict-simple` policy and contains one or more items with a stable ID, one
 of the eighteen section-34 rule IDs, nonempty unique declared surface IDs, and
 a trimmed reason of at most 1,000 Unicode characters.
 
 A policy-aware review bundle uses `schemaVersion: "1.1"`. It must include the
 fixed `workspaceManifest` reference `{ id: workspace-manifest, path:
-jaques.yaml }` and an identical policy-deviation collection. That fixed
+jacques.yaml }` and an identical policy-deviation collection. That fixed
 reference is a normal authored review material, so a review-evidence descriptor
 must content-bind it with SHA-256. The runtime opens all named material through
 the existing no-follow workspace boundary, validates the manifest, compares
 the collections after lexical normalization of item IDs and surface IDs, and
-returns a sanitized `jaques-review-evidence-resolution/v2` projection only when
+returns a sanitized `jacques-review-evidence-resolution/v2` projection only when
 they match exactly.
 
 Review bundle and evidence v1 remain byte-compatible and resolve only their
-declared materials. They do not inspect an ambient `jaques.yaml` and cannot
+declared materials. They do not inspect an ambient `jacques.yaml` and cannot
 produce policy-deviation review output.
 
 ## Consequences

@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "kind": "jaques-generic-skill-distribution",
-  "source": "plugins/jaques-plugin/skills",
+  "kind": "jacques-generic-skill-distribution",
+  "source": "plugins/jacques-plugin/skills",
   "skills": [
-    "jaques",
-    "jaques-bootstrap",
-    "jaques-design",
-    "jaques-plan",
-    "jaques-implement",
-    "jaques-evolve",
-    "jaques-review"
+    "jacques",
+    "jacques-bootstrap",
+    "jacques-design",
+    "jacques-plan",
+    "jacques-implement",
+    "jacques-evolve",
+    "jacques-review"
   ],
   "hostEvidence": "fixture-host-only"
 }

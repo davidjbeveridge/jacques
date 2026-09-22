@@ -11,24 +11,24 @@ fi
 
 command -v swift >/dev/null
 swift -e 'import SwiftUI'
-cargo test -p jaques-adapter-native checked_in_swiftui_fixture_matches_adapter_projection
+cargo test -p jacques-adapter-native checked_in_swiftui_fixture_matches_adapter_projection
 
-fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/jaques-swiftui-fixture.XXXXXX")"
+fixture_copy="$(mktemp -d "${TMPDIR:-/tmp}/jacques-swiftui-fixture.XXXXXX")"
 trap 'rm -rf "$fixture_copy"' EXIT
 cp -R fixtures/swiftui/. "$fixture_copy"
 swift run \
   --package-path "$fixture_copy" \
   --scratch-path "$fixture_copy/.build" \
-  JAQUESSwiftUIFixtureVerification
+  JACQUESSwiftUIFixtureVerification
 swift build \
   --package-path "$fixture_copy" \
   --scratch-path "$fixture_copy/.build" \
-  --product JAQUESSwiftUIFixtureApp
+  --product JACQUESSwiftUIFixtureApp
 
 fixture_binary="$(swift build \
   --package-path "$fixture_copy" \
   --scratch-path "$fixture_copy/.build" \
-  --show-bin-path)/JAQUESSwiftUIFixtureApp"
+  --show-bin-path)/JACQUESSwiftUIFixtureApp"
 test -x "$fixture_binary"
 file "$fixture_binary" | rg -q 'Mach-O'
 printf 'swiftui fixture verification and macOS app build passed\n'

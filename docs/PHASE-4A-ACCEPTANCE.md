@@ -9,7 +9,7 @@ web/desktop adapter increment in [`BUILD-PLAN.md`](BUILD-PLAN.md#phase-4a-execut
 gate passed on macOS on 2026-08-28.
 
 Phase 4A covers React, Vue, Solid, Svelte, and Tauri only. It does not cover
-React Native, SwiftUI, or Compose. The static `jaques adapter conformance run-*`
+React Native, SwiftUI, or Compose. The static `jacques adapter conformance run-*`
 observations are evidence-integrity checks; their intentionally nonconformant
 results cannot be used as runtime or release evidence.
 

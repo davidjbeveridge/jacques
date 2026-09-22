@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-fixture-manifest/v1",
-  "kind": "jaques-adapter-conformance-fixture-manifest",
+  "schemaVersion": "jacques-adapter-conformance-fixture-manifest/v1",
+  "kind": "jacques-adapter-conformance-fixture-manifest",
   "id": "vue-vite",
   "surface": "vue",
   "framework": "vite",
@@ -9,27 +9,27 @@
   "fixtureFiles": [
     {
       "path": "fixtures/vue-css-modules/index.html",
-      "sha256": "sha256:4a12aef0441dc9e5cdb28bdef912aef7dd2bc75f38194d9f3235f0775685dff6"
+      "sha256": "sha256:43fdff0f12c36f60f70c0fe79d7f793698181c6f836d7c34ebcddf15678cd586"
     },
     {
       "path": "fixtures/vue-css-modules/package-lock.json",
-      "sha256": "sha256:0d21d4a5e3ca72d275fc66aa4a50894d70d5236649db06b56facc67f859b37b6"
+      "sha256": "sha256:08bea5ccb8f7c7bda4df8775ddd80281d1fe570fb97ef341de9430df77838744"
     },
     {
       "path": "fixtures/vue-css-modules/package.json",
-      "sha256": "sha256:3c0c5036363f501c1c5faaddfe5c9e3b4bde8b7692d6bfb1a9e58ddb87d04c18"
+      "sha256": "sha256:649cf0f0a2dc2a03970bd5e54f9f0c50a1b5bdfab4b8386c600015ae2e06712b"
     },
     {
       "path": "fixtures/vue-css-modules/server.mjs",
-      "sha256": "sha256:e3d5ffdfa05f499371b35345e6213f4b0aeac9ae97f946ca5ec88076e71bd4c0"
+      "sha256": "sha256:c2041ba139161b901c6d7dacb77c3bc2c84d5bfc8b932e504025851a80bef0b0"
     },
     {
       "path": "fixtures/vue-css-modules/src/App.vue",
-      "sha256": "sha256:54900635072650dfa2f42058bd3e70f09e9f108ddd3ac76a5608cbef8c54f3bb"
+      "sha256": "sha256:1917d1cf66a423d40cfca19d69443bc2a49b3d881550b51797c558698c658cae"
     },
     {
       "path": "fixtures/vue-css-modules/src/components/AccountSummary.module.css",
-      "sha256": "sha256:a3194ad5f0ab93c7aabe70ec384fe72dd600d3a7bc7ef7a78ce959faf771c28b"
+      "sha256": "sha256:a8ab515a9502f94dde1b5eff58c7de8b06de0ece818f3e2224c1543dfa877354"
     },
     {
       "path": "fixtures/vue-css-modules/src/components/AccountSummary.vue",
@@ -37,35 +37,35 @@
     },
     {
       "path": "fixtures/vue-css-modules/src/components/BehaviorFrame.module.css",
-      "sha256": "sha256:2c5b108e42a19a02e99f8dbefe08df433131dcb18e2b0947b3e0d57a8faabaea"
+      "sha256": "sha256:17b938395a0ece2bc4d0d1fdead2c8bde11245232ba293eb3cd16a3aca591acf"
     },
     {
       "path": "fixtures/vue-css-modules/src/components/BehaviorFrame.vue",
-      "sha256": "sha256:97bf02b154e47fd948c3a25cb9aefe08b9b1ba93ebaa50c47ca4453ed248cfa4"
+      "sha256": "sha256:93ec8160941a01cb6acda9770782703b70f114ccfc219ee503da15e82ca17a43"
     },
     {
       "path": "fixtures/vue-css-modules/src/entry-client.ts",
-      "sha256": "sha256:d767d6b3fd69ddfa39fa79a3d4592a25b7031a7f5f57864f63cf49931ba43335"
+      "sha256": "sha256:472d54a0bf119d0fbece760d12e82121c8c3caeb9dac9bc66b99ae1472bdaeaf"
     },
     {
       "path": "fixtures/vue-css-modules/src/entry-server.ts",
       "sha256": "sha256:84020e0b506db6eaa2343f4f9a10bd2ec3fe8ab153ebf49f5d6e4e4f96906da4"
     },
     {
-      "path": "fixtures/vue-css-modules/src/jaques.dev-bridge.ts",
-      "sha256": "sha256:7ac152d5b0c34bee0430109702918e6826fe3a5d516a86cf701e49169b0472c8"
+      "path": "fixtures/vue-css-modules/src/jacques.dev-bridge.ts",
+      "sha256": "sha256:276a206019f3ca1d0ba53404f235e110e87b227c64fa8f9e0b431f0905051947"
     },
     {
-      "path": "fixtures/vue-css-modules/src/jaques.presentation.generated.css",
-      "sha256": "sha256:23b4e8f8c085a3a163b4f863ffa5acf59efede06274c68fe675eade485b1f649"
+      "path": "fixtures/vue-css-modules/src/jacques.presentation.generated.css",
+      "sha256": "sha256:aee185aef792a645425aea0d76dd79c7a12a01a867df5d2c7ad89b9a00272bf3"
     },
     {
       "path": "fixtures/vue-css-modules/src/main.ts",
-      "sha256": "sha256:451e133e19d2d94cd9eb5d9ed33c39a3da7fe68e1f79a721c130ab96914a87a5"
+      "sha256": "sha256:b74a43963782a2d25f35028282d8b5ba443a735f07093754f9382ac1e36c0362"
     },
     {
       "path": "fixtures/vue-css-modules/ssr.html",
-      "sha256": "sha256:60e8493dc25f36a070236f6b8b47e8031a1fcf2031492b5dfc6628810c8df37f"
+      "sha256": "sha256:b5c07c207e799b19c4150c929e87a2161a21c35c5a98abd16d02331093a491d1"
     },
     {
       "path": "fixtures/vue-css-modules/vite.config.ts",
@@ -79,17 +79,17 @@
   "sourceFacts": [
     {
       "path": "fixtures/vue-css-modules/package.json",
-      "sha256": "sha256:3c0c5036363f501c1c5faaddfe5c9e3b4bde8b7692d6bfb1a9e58ddb87d04c18",
+      "sha256": "sha256:649cf0f0a2dc2a03970bd5e54f9f0c50a1b5bdfab4b8386c600015ae2e06712b",
       "syntax": "vite-package"
     },
     {
       "path": "fixtures/vue-css-modules/src/App.vue",
-      "sha256": "sha256:54900635072650dfa2f42058bd3e70f09e9f108ddd3ac76a5608cbef8c54f3bb",
+      "sha256": "sha256:1917d1cf66a423d40cfca19d69443bc2a49b3d881550b51797c558698c658cae",
       "syntax": "vue-sfc"
     },
     {
       "path": "fixtures/vue-css-modules/src/components/BehaviorFrame.vue",
-      "sha256": "sha256:97bf02b154e47fd948c3a25cb9aefe08b9b1ba93ebaa50c47ca4453ed248cfa4",
+      "sha256": "sha256:93ec8160941a01cb6acda9770782703b70f114ccfc219ee503da15e82ca17a43",
       "syntax": "vue-sfc"
     }
   ],

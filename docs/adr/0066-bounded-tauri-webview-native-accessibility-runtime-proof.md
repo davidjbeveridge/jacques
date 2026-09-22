@@ -6,12 +6,12 @@ Accepted for one macOS-only Tauri WebView/native-boundary interaction slice.
 
 ## Decision
 
-`jaques-adapter-tauri` remains a pure, in-memory static configuration adapter. It
+`jacques-adapter-tauri` remains a pure, in-memory static configuration adapter. It
 does not launch a Tauri application, issue a native command, inspect runtime
 capabilities, or advertise native execution.
 
 The separate `fixtures/tauri-react-static` fixture adds one exact frontend
-control, `jaques-tauri-webview-activate`, with the accessible name `Activate
+control, `jacques-tauri-webview-activate`, with the accessible name `Activate
 Tauri bridge`, plus a fixed `record_input_retention` fixture receipt. The
 frontend invokes only those two named commands. The pinned Rust code resolves
 only the fixture's `main` window, returns one known bridge acknowledgement,
@@ -36,7 +36,7 @@ inside that temporary app bundle, then uses macOS accessibility APIs to:
   change and returned WebView acknowledgement; and
 - use the fixed `Set persisted input` menu action to mutate the exact fixture
   field inside the running WebView; and
-- confirm the existing `About JAQUES Fixture` native menu action.
+- confirm the existing `About JACQUES Fixture` native menu action.
 
 The validator stops only that exact temporary process before deleting its
 temporary run directory.

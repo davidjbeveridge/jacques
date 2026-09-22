@@ -9,7 +9,7 @@ A bundle is selected explicitly by a repository-relative YAML sidecar:
 
 ```yaml
 schemaVersion: 1
-kind: jaques-penpot-export-bundle
+kind: jacques-penpot-export-bundle
 source:
   file: ../../sources/penpot-export.json
   application: penpot
@@ -30,7 +30,7 @@ assets:
           nodeId: node.redacted
 ```
 
-The source export is semantically opaque at this stage: JAQUES checks only bounded
+The source export is semantically opaque at this stage: JACQUES checks only bounded
 JSON syntax and optional provenance digest, not Penpot's internal project
 model. Portable exports are bounded and checked locally: paths must remain
 inside the selected workspace, regular files are required, and declared
@@ -43,11 +43,11 @@ node, and provider extension identifiers are redacted from inspection output.
 The intended command forms are:
 
 ```text
-jaques design inspect penpot --workspace <dir> --bundle <path> [--json]
-jaques design validate penpot --workspace <dir> --bundle <path> [--json]
+jacques design inspect penpot --workspace <dir> --bundle <path> [--json]
+jacques design validate penpot --workspace <dir> --bundle <path> [--json]
 ```
 
-The earlier nested `jaques design penpot inspect|validate` forms remain accepted
+The earlier nested `jacques design penpot inspect|validate` forms remain accepted
 as compatibility aliases.
 
 These commands are read-only. They do not call Penpot APIs, access the network,

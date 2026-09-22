@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "jaques.fixture"
+    namespace = "jacques.fixture"
     compileSdk = 35
 
     buildFeatures {
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "jaques.fixture"
+        applicationId = "jacques.fixture"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

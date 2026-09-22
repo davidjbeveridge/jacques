@@ -2,10 +2,10 @@
 set -euo pipefail
 
 # This is a focused source-and-manifest boundary check. It deliberately audits
-# only jaques-core production code; test fixtures may perform local file I/O.
+# only jacques-core production code; test fixtures may perform local file I/O.
 workspace_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$workspace_root"
 
-cargo test -p jaques-core --test core_isolation --quiet
+cargo test -p jacques-core --test core_isolation --quiet
 
-echo "jaques-core isolation boundary passed"
+echo "jacques-core isolation boundary passed"

@@ -1,7 +1,7 @@
 # Figma export-bundle intake
 
 This document defines the narrow, local Figma export-bundle foundation. It is
-an optional intake contract, not full Figma integration. A working JAQUES workflow
+an optional intake contract, not full Figma integration. A working JACQUES workflow
 never requires a Figma seat, token, API, MCP server, or hosted service.
 
 ## Bundle shape
@@ -10,7 +10,7 @@ A bundle is selected explicitly by a repository-relative YAML sidecar:
 
 ```yaml
 schemaVersion: 1
-kind: jaques-figma-export-bundle
+kind: jacques-figma-export-bundle
 source:
   file: ../../sources/figma-export.json
   application: figma
@@ -31,7 +31,7 @@ assets:
           nodeId: node.redacted
 ```
 
-The saved JSON export is semantically opaque in v1: JAQUES checks bounded JSON
+The saved JSON export is semantically opaque in v1: JACQUES checks bounded JSON
 syntax and an optional provenance digest, not Figma's internal document model.
 Native `.fig` files, URLs, Figma API responses, and live connections are not
 accepted inputs. Declared SVG, PNG, and PDF exports are checked locally: paths
@@ -43,11 +43,11 @@ output.
 ## Canonical commands
 
 ```text
-jaques design inspect figma --workspace <dir> --bundle <path> [--json]
-jaques design validate figma --workspace <dir> --bundle <path> [--json]
+jacques design inspect figma --workspace <dir> --bundle <path> [--json]
+jacques design validate figma --workspace <dir> --bundle <path> [--json]
 ```
 
-The nested `jaques design figma inspect|validate` forms remain compatibility
+The nested `jacques design figma inspect|validate` forms remain compatibility
 aliases.
 
 These commands are read-only. They do not contact Figma, access the network,

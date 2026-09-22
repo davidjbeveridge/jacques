@@ -1,31 +1,31 @@
 {
-  "schemaVersion": "jaques-phase-4a-receipt/v1",
-  "kind": "jaques-phase-4a-receipt",
+  "schemaVersion": "jacques-phase-4a-receipt/v1",
+  "kind": "jacques-phase-4a-receipt",
   "target": "solid-vite",
   "adapter": {
-    "id": "jaques/solid",
+    "id": "jacques/solid",
     "version": "0.1.0"
   },
   "surface": "web",
   "fixture": {
     "id": "solid-vite",
     "root": "fixtures/solid-css-modules",
-    "inputDigest": "sha256:f924ff606581919967fb44f770594a02c14012553e8cabfa6e53ddfb1a400c15"
+    "inputDigest": "sha256:ad3560b42dc1c2c7bc8c6b8768c60715be84ee463c03ef6d11ef04cf09ff8a41"
   },
   "execution": {
     "commandId": "phase-4a.receipt.solid-vite.v1",
     "command": "bash scripts/validate-solid-vite-ssr-fixture.sh",
     "runner": "scripts/validate-solid-vite-ssr-fixture.sh",
-    "runnerSha256": "sha256:75823943199e80d11dc35aad682567d201202b15b9fb59d0929ecb533de25e25",
+    "runnerSha256": "sha256:f997963021351e33e1b45befc740ff3df7918c9da7ba2c209765573827a4af26",
     "hostProfile": "vite",
     "runtimeEvidence": {
       "result": {
-        "schemaVersion": "jaques-phase-4a-runtime-result/v1",
+        "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "solid-vite",
-        "runId": "2fa6ada12f702c6f905ce630986d6bc6",
+        "runId": "01538ef68491a75002031234cd449040",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:260650d87c3542bdc312c643bbcd5e82412b99700337703a2a4db72de8ce2658",
+      "resultTranscriptSha256": "sha256:de603a03d2cca571e1e6889fc8854d61ec9b895d8514d519b2d0669c936a1ddb",
       "hostPlatform": "darwin"
     }
   },

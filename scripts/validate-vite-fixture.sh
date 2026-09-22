@@ -24,25 +24,25 @@ npm ci
 npm run build
 
 if [[ "$fixture_name" == "react-vite-bindings" ]] \
-  && rg -q --glob '*.js' '__JAQUES_REACT_DEV_BRIDGE__' "$fixture_root/dist"; then
-  echo "production React/Vite build must not install the JAQUES development bridge" >&2
+  && rg -q --glob '*.js' '__JACQUES_REACT_DEV_BRIDGE__' "$fixture_root/dist"; then
+  echo "production React/Vite build must not install the JACQUES development bridge" >&2
   exit 1
 fi
 
 if [[ "$fixture_name" == "vue-css-modules" ]] \
-  && rg -q --glob '*.js' '__JAQUES_VUE_DEV_BRIDGE__' "$fixture_root/dist"; then
-  echo "production Vue/Vite build must not install the JAQUES development bridge" >&2
+  && rg -q --glob '*.js' '__JACQUES_VUE_DEV_BRIDGE__' "$fixture_root/dist"; then
+  echo "production Vue/Vite build must not install the JACQUES development bridge" >&2
   exit 1
 fi
 
 if [[ "$fixture_name" == "solid-css-modules" ]] \
-  && rg -q --glob '*.js' '__JAQUES_SOLID_DEV_BRIDGE__' "$fixture_root/dist"; then
-  echo "production Solid/Vite build must not install the JAQUES development bridge" >&2
+  && rg -q --glob '*.js' '__JACQUES_SOLID_DEV_BRIDGE__' "$fixture_root/dist"; then
+  echo "production Solid/Vite build must not install the JACQUES development bridge" >&2
   exit 1
 fi
 
 if [[ "$fixture_name" == "svelte-css-modules" ]] \
-  && rg -q --glob '*.js' '__JAQUES_SVELTE_DEV_BRIDGE__' "$fixture_root/dist"; then
-  echo "production Svelte/Vite build must not install the JAQUES development bridge" >&2
+  && rg -q --glob '*.js' '__JACQUES_SVELTE_DEV_BRIDGE__' "$fixture_root/dist"; then
+  echo "production Svelte/Vite build must not install the JACQUES development bridge" >&2
   exit 1
 fi

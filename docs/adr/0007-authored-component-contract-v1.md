@@ -21,7 +21,7 @@ capture authored claims without treating them as runtime evidence.
 
 ## Decision
 
-- `jaques-component-contract` version `1.0` is an authored YAML artifact with a
+- `jacques-component-contract` version `1.0` is an authored YAML artifact with a
   checked-in Draft 2020-12 schema and typed Rust model.
 - The v1 contract covers the Section 6.7 field set plus a deliberately narrow
   content API, semantic variants and sizes, explicit state/event declarations,
@@ -36,7 +36,7 @@ capture authored claims without treating them as runtime evidence.
 - Namespaced `x-*` data is constrained descriptive metadata (`note`, optional
   references, optional identifier tags). It may annotate provenance but cannot
   create arbitrary style, render-element, behavior, or content APIs.
-- `jaques component validate <path>` and `jaques component inspect <path>` operate
+- `jacques component validate <path>` and `jacques component inspect <path>` operate
   on one explicit authored file. They neither discover a workspace nor write,
   generate, link to a registry, or infer adapter conformance.
 

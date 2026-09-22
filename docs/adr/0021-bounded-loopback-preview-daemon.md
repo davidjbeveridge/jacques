@@ -6,7 +6,7 @@ Accepted for a bounded local-development slice.
 
 ## Decision
 
-`jaques-daemon` supplies the `jaques serve` foundation. It validates and
+`jacques-daemon` supplies the `jacques serve` foundation. It validates and
 canonicalizes a declared local workspace, reads its declared presentation
 registry, derives opaque workspace/worktree/revision identifiers from those
 validated canonical inputs, and opens one isolated `PreviewStore` session.
@@ -15,8 +15,8 @@ It binds only `127.0.0.1`, defaults to operating-system port selection, and
 creates a fresh 256-bit nonce for each launch. The CLI presents that nonce only
 in the Studio URL fragment; fragments are not transmitted in HTTP requests.
 The fixed embedded Studio bootstrap reads the fragment locally and may send it
-only as the `X-JAQUES-Nonce` request header. `GET /api/studio/bootstrap` returns
-the versioned `jaques-studio-bootstrap/v1` allowlist: the active preview state
+only as the `X-JACQUES-Nonce` request header. `GET /api/studio/bootstrap` returns
+the versioned `jacques-studio-bootstrap/v1` allowlist: the active preview state
 without its internal access identity, registry ID/version/modes, declared
 profiles, and finite variable metadata. It deliberately excludes raw registry
 values, extensions, projections, source paths/text, and arbitrary workspace
@@ -28,7 +28,7 @@ accepted because Chrome may omit that header. There is no CORS response header
 or alternate network bind path.
 
 The daemon serves only fixed embedded Studio assets (`index.html`,
-`/assets/jaques-studio.js`, and `/assets/jaques-studio.css`) and a small same-origin
+`/assets/jacques-studio.js`, and `/assets/jacques-studio.css`) and a small same-origin
 JSON API: bootstrap, inspect, apply a finite `PreviewChange`, undo, redo, and
 reset. `scripts/package-studio-dist.sh` accepts only one Vite HTML document,
 one JavaScript file, and one CSS file, then rewrites their references to those
@@ -66,14 +66,14 @@ service.
 ## Amendment
 
 [ADR 0043](0043-in-process-studio-mcp-preview.md) supersedes this ADR's
-no-MCP-sharing limitation only for the `jaques mcp` co-hosted process. The daemon
+no-MCP-sharing limitation only for the `jacques mcp` co-hosted process. The daemon
 now provides an opaque in-process preview session to MCP there. It does not add
 multiprocess discovery, IPC, lifecycle coordination, or any other capability
 previously excluded by this ADR.
 
 [ADR 0048](0048-studio-reviewed-design-apply.md) and
 [ADR 0049](0049-reviewed-registry-value-apply.md) supersede this ADR's
-no-repository-mutation limitation only for an explicitly configured `jaques serve`
+no-repository-mutation limitation only for an explicitly configured `jacques serve`
 process. That process may apply exactly one launch-bound, accepted reviewed
 `DESIGN.md` plan or one direct registry-value plan after an exact nonce-and-Origin
 confirmation. It does not add preview persistence, an MCP writer, a generic
@@ -82,7 +82,7 @@ writer, or any caller-selected filesystem operation.
 ## Amendment
 
 [ADR 0051](0051-launch-bound-mcp-reviewed-registry-apply.md) adds one narrow
-MCP exception: an opt-in `jaques mcp` launch may receive one already accepted
+MCP exception: an opt-in `jacques mcp` launch may receive one already accepted
 direct registry-value capability. Its caller still cannot select a path or
 value, and it uses the same locked preview proof and reviewed writer rather
 than adding a generic MCP writer.

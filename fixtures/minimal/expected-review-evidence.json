@@ -1,21 +1,21 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-review-evidence",
+  "kind": "jacques-review-evidence",
   "bundle": {
     "id": "strategy-results-review",
     "path": "fixtures/minimal/review-bundle-strategy-results.yaml",
-    "sha256": "63d5bed0fad009f552e8ce27639940eccbfc217776ad151a9729b901ae7e033b"
+    "sha256": "432dc504da98ab2444fe40838069909d83b043c437605b22f0081a1787816830"
   },
   "materials": [
     {
       "id": "packet",
       "path": "fixtures/minimal/ui-change-packet-strategy-results.yaml",
-      "sha256": "0ec090c62da784f944a1c1169d3052fee45494a6b359ff8797c9b1adac3a7e56"
+      "sha256": "475c814f5273371ec594634d50981f09d315a00cd06835dd3f4d37572882f82c"
     },
     {
       "id": "implementation-plan",
       "path": "docs/BUILD-PLAN.md",
-      "sha256": "f8b1192d3faef7b79aeb98457248acd15ce6b86b7060405880cf91bc54c1b448"
+      "sha256": "a462e5e56daced9c8d985a9248b3aa1f27c0a102100562f3de84dcd6ba5ef157"
     },
     {
       "id": "code-diff",

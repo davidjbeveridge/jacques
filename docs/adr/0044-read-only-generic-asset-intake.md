@@ -6,7 +6,7 @@ Accepted for a narrow Phase-9 foundation.
 
 ## Decision
 
-JAQUES adds a closed `jaques-asset-intake` v1 YAML descriptor and explicit,
+JACQUES adds a closed `jacques-asset-intake` v1 YAML descriptor and explicit,
 repository-relative read-only inspection routes for SVG and PDF assets. Paths
 resolve from the workspace root through a pinned descriptor-relative no-follow
 workspace handle; the runtime uses bounded no-follow reads and verifies the

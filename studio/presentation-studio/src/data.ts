@@ -1,11 +1,11 @@
 import type { StudioBootstrap } from "./types";
 
-/** Explicit local-only demo, selected only by #jaques-demo=1. */
+/** Explicit local-only demo, selected only by #jacques-demo=1. */
 export const demoBootstrap: StudioBootstrap = {
-  schemaVersion: "jaques-studio-bootstrap/v1",
+  schemaVersion: "jacques-studio-bootstrap/v1",
   preview: { activeMode: "light", activeProfile: "workstation", overrides: [], resolvedValues: { "color.action.primary": "#0a7f7a", "layout.gap": "8px", "typography.body.family": "Inter, sans-serif", "control.density": "comfortable" }, canUndo: false, canRedo: false, hasChanges: false, diagnostics: { diagnostics: [] } },
-  registry: { id: "demo-jaques", version: "0.1.0", modes: [{ id: "light" }, { id: "dark" }] },
-  presentationInspection: { schemaVersion: "jaques-presentation-inspection/v1", present: true, valid: true, registry: { id: "demo-jaques", version: "0.1.0", defaultMode: "light", modes: [{ id: "light", extends: null }, { id: "dark", extends: null }] }, variables: [
+  registry: { id: "demo-jacques", version: "0.1.0", modes: [{ id: "light" }, { id: "dark" }] },
+  presentationInspection: { schemaVersion: "jacques-presentation-inspection/v1", present: true, valid: true, registry: { id: "demo-jacques", version: "0.1.0", defaultMode: "light", modes: [{ id: "light", extends: null }, { id: "dark", extends: null }] }, variables: [
     { id: "color.action.primary", type: "color", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [], affects: [] },
     { id: "layout.gap", type: "dimension", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [{ kind: "minimum", value: 4 }, { kind: "maximum", value: 32 }, { kind: "step", value: 4 }, { kind: "unit", value: "px" }], affects: [] },
     { id: "typography.body.family", type: "fontFamily", editable: true, allowedModes: ["light", "dark"], allowedScopes: [], constraints: [], affects: [] },

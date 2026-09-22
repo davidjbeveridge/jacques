@@ -1,5 +1,5 @@
 schemaVersion: 1
-kind: jaques-html-intake
+kind: jacques-html-intake
 html:
   path: artifacts/local-capture.html
   contentType: text/html

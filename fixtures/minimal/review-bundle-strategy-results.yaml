@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: jaques-review-bundle
+kind: jacques-review-bundle
 id: strategy-results-review
 version: 0.1.0
 title: Strategy results status review

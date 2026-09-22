@@ -1,0 +1,15 @@
+schemaVersion: 1
+skill: jacques-design
+provides:
+  - design.discovery
+  - design.visual
+  - design.interaction
+accepts:
+  - change-request
+  - design-contract
+produces:
+  - change-packet
+  - review-bundle
+mutatesRepository: false
+supportedHosts:
+  - codex

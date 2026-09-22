@@ -27,6 +27,6 @@ The required profile distinction is `layout.page-gutter`:
 | SwiftUI | `swiftui-ios` | `17px` |
 | Compose | `compose-android` | `19px` |
 
-The committed `jaques.lock.json` binds the manifest, registry, and brand
-snapshot. Regenerate it only through `jaques lock generate` after changing one of
+The committed `jacques.lock.json` binds the manifest, registry, and brand
+snapshot. Regenerate it only through `jacques lock generate` after changing one of
 those inputs.

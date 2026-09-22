@@ -1,20 +1,20 @@
 {
-  "schemaVersion": "jaques-adapter-conformance-report/v1",
-  "kind": "jaques-adapter-conformance-report",
+  "schemaVersion": "jacques-adapter-conformance-report/v1",
+  "kind": "jacques-adapter-conformance-report",
   "scope": {
     "id": "svelte-vite",
     "surfaceFamily": "web",
     "hostProfile": "vite",
     "fixtureManifest": {
       "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-      "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190"
+      "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455"
     }
   },
   "adapter": {
-    "id": "jaques/svelte",
+    "id": "jacques/svelte",
     "version": "0.1.0",
     "descriptorPath": "fixtures/adapter-conformance/v1/svelte-vite-adapter-descriptor.json",
-    "descriptorSha256": "sha256:d02f6e3267ff136c1c002b3a10ef3c4f3da833facb8461144f6f4cabb32ad7a7",
+    "descriptorSha256": "sha256:debe6e80c9cca2ce5030304d3a201b1689b2d2969a14810a6dc17fd4757e283d",
     "surface": "svelte",
     "framework": "vite"
   },
@@ -33,7 +33,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -45,7 +45,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -57,7 +57,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -75,7 +75,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -87,7 +87,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -111,7 +111,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -123,7 +123,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -135,7 +135,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -153,7 +153,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]
@@ -171,7 +171,7 @@
         {
           "kind": "filesystemSnapshot",
           "path": "fixtures/adapter-conformance/v1/svelte-vite-fixture-manifest.json",
-          "sha256": "sha256:2a0e8e6ebd4cb7958d082679b9e99215012b3ba1330aa0cc38521bbd7d7bc190",
+          "sha256": "sha256:42f243f4f701cbd7f389decd6d26c6f9797be47d17851739b1432d3b541ec455",
           "sanitization": "notRequired"
         }
       ]

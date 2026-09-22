@@ -1,5 +1,5 @@
 schemaVersion: "1"
-kind: jaques-context-packet
+kind: jacques-context-packet
 id: local-ui-context
 consumers:
   - stitch

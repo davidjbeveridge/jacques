@@ -13,7 +13,7 @@ const requiredReportHeadings = [
   "## Findings",
   "## Coverage limits",
 ];
-const expectedSchema = "jaques-interface-intuition-evidence/v1";
+const expectedSchema = "jacques-interface-intuition-evidence/v1";
 const requiredGates = ["Discover", "Understand", "Act", "Recover", "Confirm"];
 
 function fail(message) {

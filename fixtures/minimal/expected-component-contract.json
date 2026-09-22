@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-component-contract",
+  "kind": "jacques-component-contract",
   "id": "button",
   "version": "0.1.0",
   "semanticName": "Button",
@@ -135,7 +135,7 @@
   "deprecation": {
     "status": "active"
   },
-  "x-jaques": {},
+  "x-jacques": {},
   "x-example-vendor": {
     "note": "Retained provenance metadata only; not a styling or rendering API.",
     "references": [],

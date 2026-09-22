@@ -1,0 +1,12 @@
+schemaVersion: 1
+skill: jacques
+provides:
+  - workflow.jacques
+accepts:
+  - change-request
+  - repository
+produces:
+  - workflow-plan
+mutatesRepository: false
+supportedHosts:
+  - codex

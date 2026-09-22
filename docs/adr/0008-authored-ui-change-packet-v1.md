@@ -16,14 +16,14 @@ and approval status. Sections 25, 37–38, 45, and 47–50 give the related
 workflow, semantic-API, overflow, responsive, accessibility, state-ownership,
 and async rules.
 
-JAQUES does not yet have a packet repository protocol, workspace component
+JACQUES does not yet have a packet repository protocol, workspace component
 resolver, presentation-variable resolver, plan generator, adapter, fixture
 host, review bundle, or approval service. The initial contract must therefore
 validate authored relationships without implying those systems ran.
 
 ## Decision
 
-- `jaques-ui-change-packet` version `1.0` is a standalone YAML artifact with a
+- `jacques-ui-change-packet` version `1.0` is a standalone YAML artifact with a
   checked-in Draft 2020-12 schema and typed Rust model.
 - Its workflow stage uses the exact Section-25 sequence vocabulary. Approval
   status is authored metadata; `approved` does not authorize a write, a
@@ -41,7 +41,7 @@ validate authored relationships without implying those systems ran.
 - Presentation changes name semantic variable IDs and a requested disposition;
   they cannot contain raw values, CSS, DOM selectors, paths, or patch
   instructions. Root extension metadata is closed and descriptive.
-- `jaques change inspect <path>` and `jaques change validate <path>` read one
+- `jacques change inspect <path>` and `jacques change validate <path>` read one
   explicit packet. They do not discover a workspace, write a packet, apply a
   plan, resolve a component or registry, invoke a skill, or produce review
   evidence.

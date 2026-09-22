@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-review-bundle",
+  "kind": "jacques-review-bundle",
   "id": "strategy-results-review",
   "version": "0.1.0",
   "title": "Strategy results status review",
@@ -90,6 +90,6 @@
     "status": "pending",
     "rationale": "Review material is indexed for a human reviewer; this declaration makes no evidence claim."
   },
-  "x-jaques": {},
+  "x-jacques": {},
   "x-vendor": {}
 }

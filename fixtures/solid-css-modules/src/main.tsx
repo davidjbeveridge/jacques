@@ -1,11 +1,11 @@
 import { render } from 'solid-js/web';
 
-import './jaques.presentation.generated.css';
-import { installJaquesSolidDevBridge } from './jaques.dev-bridge';
+import './jacques.presentation.generated.css';
+import { installJacquesSolidDevBridge } from './jacques.dev-bridge';
 import { App } from './App';
 
 if (import.meta.env.DEV) {
-  installJaquesSolidDevBridge('web');
+  installJacquesSolidDevBridge('web');
 }
 
 render(() => <App />, document.getElementById('root')!);

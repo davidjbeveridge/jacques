@@ -1,20 +1,20 @@
-# JAQUES jaques toolkit
+# JACQUES jacques toolkit
 
 ## Overview
 
-JAQUES helps teams define, inspect, change, generate, and verify an application
+JACQUES helps teams define, inspect, change, generate, and verify an application
 interface system without surrendering source-of-truth control to a design tool,
 agent, or framework.
 
 The primary human task is:
 
-> Starting from a repository with a JAQUES system, an author can understand its
+> Starting from a repository with a JACQUES system, an author can understand its
 > current design rules, propose one bounded change, preview its consequences,
 > and obtain a validated, reviewable changeset before applying it.
 
 ## Brand expression
 
-JAQUES should feel precise, calm, candid, and deliberately non-magical. It makes
+JACQUES should feel precise, calm, candid, and deliberately non-magical. It makes
 authority, scope, uncertainty, side effects, and evidence visible. The product
 avoids a visual language that implies an agent has completed work it only
 previewed or planned.
@@ -42,7 +42,7 @@ the only means of understanding a required action or state.
 
 ## Components
 
-JAQUES uses primitives for interaction mechanics, product patterns for recurring
+JACQUES uses primitives for interaction mechanics, product patterns for recurring
 workbench composition, and domain components for concepts specific to a system.
 Component contracts own states, events, accessibility, responsive behavior,
 and capability/deviation declarations. A component is promoted to a shared
@@ -109,9 +109,9 @@ Do not:
 
 ## Source-of-truth references
 
-- docs/JAQUES-SPEC.md is the product specification.
+- docs/JACQUES-SPEC.md is the product specification.
 - docs/BUILD-PLAN.md is the delivery plan.
-- jaques.yaml identifies the JAQUES workspace.
+- jacques.yaml identifies the JACQUES workspace.
 - design/presentation/registry.yaml is the provisional canonical registry for
   exact semantic presentation values.
 - Canonical contracts and generated artifacts will live in design/, contracts/,

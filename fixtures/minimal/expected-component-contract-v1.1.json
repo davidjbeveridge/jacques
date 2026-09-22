@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1",
-  "kind": "jaques-component-contract",
+  "kind": "jacques-component-contract",
   "id": "button",
   "version": "0.1.0",
   "semanticName": "Button",
@@ -8,7 +8,7 @@
   "layer": "interactive-primitive",
   "purpose": "Performs one clearly labelled semantic action.",
   "applicationPolicy": {
-    "ruleSet": "jaques-application-contract-policy/v1",
+    "ruleSet": "jacques-application-contract-policy/v1",
     "control": {
       "applicability": "applicable",
       "role": "button",
@@ -160,7 +160,7 @@
   "deprecation": {
     "status": "active"
   },
-  "x-jaques": {},
+  "x-jacques": {},
   "x-example-vendor": {
     "note": "Retained provenance metadata only; not a styling or rendering API.",
     "references": [],

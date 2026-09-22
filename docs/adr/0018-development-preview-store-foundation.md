@@ -6,7 +6,7 @@ Accepted for a bounded foundation slice.
 
 ## Decision
 
-`jaques-runtime` owns `PreviewStore`, an in-memory development-preview session
+`jacques-runtime` owns `PreviewStore`, an in-memory development-preview session
 store. A session is created from a parsed presentation registry and an opaque
 `PreviewAccess` tuple of `workspace_id`, `worktree_id`, `session_id`, and
 `expected_revision`. Every inspection or mutation must supply the exact same
@@ -42,6 +42,6 @@ revision observation changes.
 ## Amendment
 
 [ADR 0043](0043-in-process-studio-mcp-preview.md) adds a separate
-`PreviewSession` façade around this pure store. `jaques mcp` injects that
+`PreviewSession` façade around this pure store. `jacques mcp` injects that
 process-local façade into MCP, without adding persistence or changing the
 store's responsibilities. Multiprocess coordination remains excluded.

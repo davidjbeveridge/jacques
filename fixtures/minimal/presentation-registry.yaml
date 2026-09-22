@@ -1,5 +1,5 @@
 schemaVersion: "1.0"
-kind: jaques-presentation-registry
+kind: jacques-presentation-registry
 id: minimal-presentation
 version: 0.1.0
 defaultMode: light
@@ -16,7 +16,7 @@ variables:
     editable: true
     projections:
       css:
-        customProperty: --jaques-color-canvas
+        customProperty: --jacques-color-canvas
   - id: color.text.primary
     type: color
     values:

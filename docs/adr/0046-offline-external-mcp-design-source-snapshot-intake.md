@@ -6,18 +6,18 @@ Accepted for a narrow Phase-9 foundation.
 
 ## Decision
 
-JAQUES adds a closed local descriptor, captured-snapshot, and inspection contract
+JACQUES adds a closed local descriptor, captured-snapshot, and inspection contract
 for one explicitly selected external-MCP design-source snapshot:
 
 ```text
-jaques design inspect mcp-source --workspace <dir> --descriptor <repository-relative-path> [--json]
-jaques design validate mcp-source --workspace <dir> --descriptor <repository-relative-path> [--json]
+jacques design inspect mcp-source --workspace <dir> --descriptor <repository-relative-path> [--json]
+jacques design validate mcp-source --workspace <dir> --descriptor <repository-relative-path> [--json]
 ```
 
-The nested `jaques design mcp-source inspect|validate` forms remain compatibility
-aliases. The descriptor is `jaques-mcp-design-source-intake` v1 and names exactly
+The nested `jacques design mcp-source inspect|validate` forms remain compatibility
+aliases. The descriptor is `jacques-mcp-design-source-intake` v1 and names exactly
 one local JSON snapshot by normalized repository-relative path and SHA-256.
-The snapshot is a closed `jaques-mcp-design-source-snapshot` v1 record. It may
+The snapshot is a closed `jacques-mcp-design-source-snapshot` v1 record. It may
 contain no more than 16 classified artifacts, each with a SHA-256 and either
 bounded base64 evidence or an explicit `manual`/`unavailable` loss state.
 
@@ -40,7 +40,7 @@ conformance, or semantic correctness.
 ## Consequences
 
 This is a safe bridge for manually captured, local external design data without
-requiring a paid MCP service or embedding provider credentials in JAQUES. It does
+requiring a paid MCP service or embedding provider credentials in JACQUES. It does
 not open an MCP connection; launch a provider; use a URL, command, environment,
 credential, or registry; discover configuration; read a manifest; write files;
 import a design; render artifacts; compare designs; generate a change packet;

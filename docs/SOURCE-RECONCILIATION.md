@@ -1,4 +1,4 @@
-# JAQUES source-specification reconciliation
+# JACQUES source-specification reconciliation
 
 ## Status
 
@@ -6,19 +6,19 @@ Closed for the authoritative source revision recorded below.
 
 ## Authoritative source
 
-- File: `agentic-jaques-toolkit-spec.md`
+- File: `agentic-jacques-toolkit-spec.md`
 - Google Drive file ID: `1-2137h6xbpwDlU-dkK7r-p6gwK9YAt8o`
 - Source URL: <https://drive.google.com/file/d/1-2137h6xbpwDlU-dkK7r-p6gwK9YAt8o/view?usp=drivesdk>
 - MIME type: `text/markdown`
 - Drive modified time: 2026-08-27T02:07:08.983Z
 - Retrieved: 2026-08-26 America/Denver
 - Raw byte length reported by Drive: 106,412
-- Checked-in byte length: 106,628
-- Checked-in SHA-256: `b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92`
+- Checked-in byte length: 106,814
+- Checked-in SHA-256: `92816e11f98e1358527cbf206abdf0f0508071a1abb05290d154f34af06c6e01`
 
-`docs/JAQUES-SPEC.md` is the complete user-supplied specification with an authorized
-mechanical naming migration applied on 2026-09-15. Original source bytes remain
-in Git history; the checked-in digest records the renamed version. It is now the authoritative JAQUES specification.
+`docs/JACQUES-SPEC.md` is the complete user-supplied specification with an authorized
+mechanical naming migrations applied on 2026-09-15 and 2026-09-22. Original source bytes remain
+in Git history; the checked-in digest records the renamed version. It is now the authoritative JACQUES specification.
 
 ## Reconciliation result
 

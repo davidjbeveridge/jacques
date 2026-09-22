@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-brand-snapshot",
+  "kind": "jacques-brand-snapshot",
   "id": "semantic-runtime-projection-brand",
   "version": "0.1.0",
   "provenance": {
@@ -45,6 +45,6 @@
     "tone": []
   },
   "semanticRoles": [],
-  "x-jaques": {},
+  "x-jacques": {},
   "x-vendor": {}
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-brand-snapshot",
+  "kind": "jacques-brand-snapshot",
   "id": "example-brand",
   "version": "0.1.0",
   "provenance": {
@@ -102,7 +102,7 @@
       ]
     }
   ],
-  "x-jaques": {},
+  "x-jacques": {},
   "x-vendor": {
     "fixture": {
       "note": "Synthetic fixture provenance only; not a live brand-source assertion.",

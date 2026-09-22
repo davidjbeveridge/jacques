@@ -1,8 +1,13 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-adapter-descriptor",
-  "adapter": {"id": "jaques/svelte", "version": "0.1.0"},
-  "protocolVersions": ["1.0.0"],
+  "kind": "jacques-adapter-descriptor",
+  "adapter": {
+    "id": "jacques/svelte",
+    "version": "0.1.0"
+  },
+  "protocolVersions": [
+    "1.0.0"
+  ],
   "capabilities": [
     "detect",
     "indexComponents",
@@ -12,11 +17,21 @@
     "capturePlan",
     "testPlan"
   ],
-  "surfaces": ["svelte"],
+  "surfaces": [
+    "svelte"
+  ],
   "requiredExecutables": [],
   "paths": {
-    "read": ["package.json", "src", "vite.config.js", "vite.config.ts"],
-    "write": [".jaques", "src"]
+    "read": [
+      "package.json",
+      "src",
+      "vite.config.js",
+      "vite.config.ts"
+    ],
+    "write": [
+      ".jacques",
+      "src"
+    ]
   },
   "discoveryStatus": "declared"
 }

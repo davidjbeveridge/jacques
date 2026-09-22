@@ -1,6 +1,6 @@
 # Check tiers
 
-`jaques check plan|run` plans only caller-supplied normalized
+`jacques check plan|run` plans only caller-supplied normalized
 repository-relative changed paths. It never discovers a VCS state and it never
 executes a manifest-declared command.
 
@@ -13,7 +13,7 @@ executes a manifest-declared command.
   most 512 files, depth 16, 2 MiB total, and 256 KiB per file) and invokes only
   existing in-process adapter planners/validators. Its stable check ID is
   `ui-static-surface:<surface-id>`.
-  A surface may explicitly opt in through `x-jaques.runtimeFixture` to one exact
+  A surface may explicitly opt in through `x-jacques.runtimeFixture` to one exact
   checked-in SSR/hydration fixture. Runtime IDs are
   `ui-runtime-fixture:<fixture-id>`; accepted mappings are React,
   Vue, Solid, and Svelte with their fixed fixture roots and runners.
@@ -23,11 +23,11 @@ surface-path change selects that surface; and a generated-root change selects
 its declared owner. An unclassified path conservatively selects the whole
 implemented UI tier. Unsafe paths refuse without a partial plan.
 
-Only `jaques/react`, `jaques/react-css-modules`, `jaques/vue`, `jaques/solid`, and
-`jaques/svelte` are supported by the current in-process UI tier. A declared
-unsupported adapter fails explicitly; JAQUES does not silently skip it.
+Only `jacques/react`, `jacques/react-css-modules`, `jacques/vue`, `jacques/solid`, and
+`jacques/svelte` are supported by the current in-process UI tier. A declared
+unsupported adapter fails explicitly; JACQUES does not silently skip it.
 
-For JAQUES-profile `jaques/react` and `jaques/react-css-modules` surfaces only, the UI
+For JACQUES-profile `jacques/react` and `jacques/react-css-modules` surfaces only, the UI
 tier also has one strict-simple legacy-baseline detector. It recognizes
 lexically active, direct, one-line ESM imports of `styled-components` in
 production JS/TS source beneath `src/`; it ignores import-looking text inside
@@ -40,7 +40,7 @@ unbaselined finding, new/changed finding, stale baseline finding, or unsafe
 baseline is an error; an exact legacy match is a warning. `policy.deviations`
 remain review-visible declarations, not enforcement waivers in this slice.
 
-`jaques policy baseline propose --workspace <dir>` is separate from the check
+`jacques policy baseline propose --workspace <dir>` is separate from the check
 tiers. It makes a deterministic, read-only candidate for the same narrow
 detector: canonical baseline JSON by default, or a non-authorizing JSON
 envelope with its digest. It neither reads nor writes an existing baseline,
@@ -61,7 +61,7 @@ Tauri, Xcode, Gradle, emulators, or network requests. It does not prove a
 rendered interface, accessibility conformance, screenshots, native behavior,
 adapter conformance, or release readiness.
 
-Opted-in fixture runtime checks run only serially from the compiled JAQUES source
+Opted-in fixture runtime checks run only serially from the compiled JACQUES source
 checkout on macOS or Linux. The CLI reads and privately stages a bounded
 no-follow snapshot of only the fixed runner, shared helper, and declared
 fixture, then starts that staged runner in one supervised process group. The
@@ -73,11 +73,11 @@ conformance, or release.
 
 `compatibility` and `release` remain unavailable and fail closed. Broader
 baseline adoption/authorization, VCS discovery, CI annotations, browser/native wrappers, and
-the full matrix remain separate work. `jaques check run --sarif` emits only a
+the full matrix remain separate work. `jacques check run --sarif` emits only a
 deterministic SARIF 2.1.0 projection of the resulting diagnostics. It is
-unavailable on `jaques check` and `jaques check plan`, and is mutually exclusive with
-the JAQUES-specific `--json` run envelope. The standalone `jaques change validate`,
-`jaques component validate`, and `jaques component registry validate` commands also
+unavailable on `jacques check` and `jacques check plan`, and is mutually exclusive with
+the JACQUES-specific `--json` run envelope. The standalone `jacques change validate`,
+`jacques component validate`, and `jacques component registry validate` commands also
 offer diagnostics-only `--sarif` for one safe CWD-relative regular UTF-8 path;
 their normal JSON validation envelopes stay behind mutually exclusive `--json`.
 They fail closed where descriptor-relative no-follow reading is unavailable.

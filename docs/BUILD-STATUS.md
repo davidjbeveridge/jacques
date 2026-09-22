@@ -1,11 +1,11 @@
-# Jaques checkpoint — 2026-09-15
+# Jacques checkpoint — 2026-09-22
 
 ## Main-branch integration
 
 Repository: `https://github.com/davidjbeveridge/jacques` (private).
 The executable, entry skill, crates, schemas, and generated artifacts now use
-`jaques`. The GitHub repository URL remains unchanged. This breaking naming
-migration starts the 0.2 alpha series; see [migration](RENAMING.md).
+`jacques`. The GitHub repository URL remains unchanged. This spelling
+correction starts the 0.3 alpha series; see [migration](RENAMING.md).
 
 Rename verification: the full foundation gate passed, including clean offline
 rebuild reproducibility and native fixture checks. The complete Rust workspace
@@ -29,7 +29,7 @@ compiler-suggested mechanical cleanup. No lock-safety behavior was weakened.
 Earlier lint-blocker notes below are historical and were resolved in this run.
 This is a verified development checkpoint, not full production certification.
 
-Working repository: `/Users/davidjbeveridge/src/TradeAssembly/jaques`.
+Working repository: `/Users/davidjbeveridge/src/TradeAssembly/jacques`.
 Branch: `main`. Original ChatGPT project mirror preserved.
 
 ## Complete in this run
@@ -47,7 +47,7 @@ Branch: `main`. Original ChatGPT project mirror preserved.
 - React adapter integration suite: 23 passed.
 - Next CLI lifecycle: 1 passed, including repeat application and layout/registry
   drift refusals; Vite lifecycle regression: 1 passed.
-- Targeted `cargo clippy --no-deps -p jaques-adapter-react --lib -p jaques-cli --bin jaques
+- Targeted `cargo clippy --no-deps -p jacques-adapter-react --lib -p jacques-cli --bin jacques
   -- -D warnings`: passed. Six pre-existing redundant iterator conversions in
   the touched CLI were mechanically removed for current Clippy compatibility.
 - Formatting of the four touched Rust files, diff whitespace, package sync
@@ -55,29 +55,29 @@ Branch: `main`. Original ChatGPT project mirror preserved.
 - Routed Codex doctor: config loaded and Terra selected. Overall doctor still
   reports unrelated checks failing; project-config auto-loading is unproven.
 - Dependency-inclusive lint attempt found an existing unnecessary comma in
-  `crates/jaques-core/src/component_registry.rs:426`. Not repaired by this packet.
+  `crates/jacques-core/src/component_registry.rs:426`. Not repaired by this packet.
   Full-workspace/release certification was not performed.
 
 ## A2 complete — local installed Studio adoption
 
-- Installed executable at `~/.local/bin/jaques` and seven canonical skills at `~/.codex/skills` using the deterministic local installer. Repeat installation is unchanged; five installer tests pass.
-- Studio isolated worktree: `/Users/davidjbeveridge/.codex/worktrees/jaques-studio-adoption`, branch `codex/jaques-adoption`.
-- Existing Next.js frontend adopts seven registry colors with unchanged defaults; manifest, design guidance, lock, generated CSS and `just jaques-*` workflow are present.
+- Installed executable at `~/.local/bin/jacques` and seven canonical skills at `~/.codex/skills` using the deterministic local installer. Repeat installation is unchanged; five installer tests pass.
+- Studio isolated worktree: `/Users/davidjbeveridge/.codex/worktrees/jacques-studio-adoption`, branch `codex/jacques-adoption`.
+- Existing Next.js frontend adopts seven registry colors with unchanged defaults; manifest, design guidance, lock, generated CSS and `just jacques-*` workflow are present.
 - Fixed optional absent-parent reads exposed by real Studio layout. Symlink refusal remains intact. All 14 secure-apply unit tests and the Next CLI lifecycle test pass.
-- Installed tool's repeat `just jaques-refresh` passes unchanged; Studio production frontend build passes.
+- Installed tool's repeat `just jacques-refresh` passes unchanged; Studio production frontend build passes.
 - Browser roundtrip passes: original blue button -> registry edit -> generated teal button -> exact file restoration and original blue button. No model calls in generation or checks.
-- Consumer quickstart: `docs/JAQUES-QUICKSTART.md` in the Studio worktree. UI-only preview is the public signed-out page; authenticated workflows and native runtime are not certified.
+- Consumer quickstart: `docs/JACQUES-QUICKSTART.md` in the Studio worktree. UI-only preview is the public signed-out page; authenticated workflows and native runtime are not certified.
 
-- Current runtime-only Clippy attempt is blocked by a pre-existing `map_unwrap_or` warning at `crates/jaques-runtime/src/lib.rs:2887`; no release/lint-clean claim is made.
+- Current runtime-only Clippy attempt is blocked by a pre-existing `map_unwrap_or` warning at `crates/jacques-runtime/src/lib.rs:2887`; no release/lint-clean claim is made.
 
 ## A3 complete — representative Studio screen
 
 - Strategy Library redesigned with reusable labeled controls, local name/symbol search, status filter, semantic rows, count/empty states and collapsed creation controls.
 - Registry now owns panel spacing, surface, radii and control height alongside adopted colors.
 - Same view is wired into the authenticated app and a development-only sample preview; sample mutations disabled.
-- Verified: production build/TypeScript; 90 regression tests across initial and prebuilt API retry; three JAQUES browser tests; four authenticated Rust API/OIDC library tests. Desktop and mobile screenshots inspected.
+- Verified: production build/TypeScript; 90 regression tests across initial and prebuilt API retry; three JACQUES browser tests; four authenticated Rust API/OIDC library tests. Desktop and mobile screenshots inspected.
 - Root integrated one bounded Luna implementation packet; all generation and verification deterministic. No Gemini.
-- Consumer evidence and limits: `docs/JAQUES-A3-CHANGE.md`. A4 is next; no release certification or Tauri claim.
+- Consumer evidence and limits: `docs/JACQUES-A3-CHANGE.md`. A4 is next; no release certification or Tauri claim.
 
 ## Remaining roadmap
 

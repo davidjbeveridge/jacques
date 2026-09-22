@@ -1,0 +1,13 @@
+schemaVersion: 1
+skill: jacques-plan
+provides:
+  - design.information-architecture
+  - implementation.planning
+accepts:
+  - change-packet
+  - repository
+produces:
+  - implementation-plan
+mutatesRepository: false
+supportedHosts:
+  - codex

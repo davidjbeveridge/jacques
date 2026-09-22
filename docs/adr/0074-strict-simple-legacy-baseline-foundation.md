@@ -6,7 +6,7 @@ Accepted for the bounded Phase-1 enforcement foundation.
 
 ## Context
 
-JAQUES specification section 34 permits existing legacy code while a project
+JACQUES specification section 34 permits existing legacy code while a project
 migrates, but requires new legacy usage to be blocked. A static source scan of
 the current tree alone cannot distinguish the two without reading VCS state,
 which the bounded check tier deliberately does not do.
@@ -18,16 +18,16 @@ unlimited source-level bypass.
 
 ## Decision
 
-A JAQUES-profile manifest MAY declare one digest-bound strict-simple legacy
+A JACQUES-profile manifest MAY declare one digest-bound strict-simple legacy
 baseline at the fixed repository-relative path
-`.jaques/policy/strict-simple-baseline.json`:
+`.jacques/policy/strict-simple-baseline.json`:
 
 ```yaml
 policy:
   baseline:
-    schemaVersion: jaques-policy-baseline-binding/v1
+    schemaVersion: jacques-policy-baseline-binding/v1
     policyId: strict-simple
-    path: .jaques/policy/strict-simple-baseline.json
+    path: .jacques/policy/strict-simple-baseline.json
     sha256: sha256:<64-lowercase-hex>
 ```
 
@@ -43,8 +43,8 @@ that source digest. Line, column, and source snippets are not baseline data.
 
 For the initial receipt, detection is intentionally limited to lexically
 active, direct, one-line ESM imports of `styled-components` in production
-JavaScript or TypeScript files beneath `src/` of declared `jaques/react` or
-`jaques/react-css-modules` surfaces. Import-looking text inside block comments,
+JavaScript or TypeScript files beneath `src/` of declared `jacques/react` or
+`jacques/react-css-modules` surfaces. Import-looking text inside block comments,
 continued quoted strings, and template literals is ignored. The lexical guard
 is not a JavaScript parser. It does not cover package presence,
 `require`, dynamic import, aliases, re-exports, other libraries, other rules,
@@ -66,7 +66,7 @@ remains an authored, review-visible change. This Phase-1 foundation supplies
 no automatic adoption, write, approval, expiry, VCS discovery, or policy
 history protocol.
 
-`jaques policy baseline propose --workspace <dir>` is a separate review-only
+`jacques policy baseline propose --workspace <dir>` is a separate review-only
 candidate generator. It uses the same narrow detector but does not read a
 prior baseline, write a candidate, alter the manifest, bind a digest, approve
 findings, grant a deviation, or establish authorization. The default output is

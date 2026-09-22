@@ -6,7 +6,7 @@ Accepted for a narrow local-development slice.
 
 ## Decision
 
-Add a separate `jaques-presentation-registry-value-change-plan` v1 for exactly
+Add a separate `jacques-presentation-registry-value-change-plan` v1 for exactly
 one existing, editable `variables[id].values[mode]` literal in the
 manifest-declared registry. Its planner is pure and uses a conservative,
 lossless patcher: it refuses an inherited, locked, ambiguous, unsupported, or
@@ -20,10 +20,10 @@ requires the live before bytes and direct value, re-derives the patch, and
 requires byte-for-byte equality with the private after source before it may
 write.
 
-CLI apply is the primary persistence route. A `jaques serve` launch may expose
+CLI apply is the primary persistence route. A `jacques serve` launch may expose
 one accepted plan through an exact nonce- and Origin-bound Studio confirmation.
 The browser receives a summary, never raw source or private plan/evidence
-paths. A launch binds at most one reviewed repository capability; `jaques mcp`
+paths. A launch binds at most one reviewed repository capability; `jacques mcp`
 remains read-only.
 
 The Studio route for a direct registry plan has an additional current-preview
@@ -54,7 +54,7 @@ semantics, review evidence, and tests.
 ## Amendment
 
 [ADR 0051](0051-launch-bound-mcp-reviewed-registry-apply.md) adds one narrow
-exception to the original no-MCP-write boundary: a `jaques mcp` launch may receive
+exception to the original no-MCP-write boundary: a `jacques mcp` launch may receive
 this exact already accepted registry capability and apply it only after an
 opaque exact confirmation and the same locked current-preview proof. It does
 not establish general MCP write authority.

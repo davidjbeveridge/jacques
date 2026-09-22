@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "kind": "jaques-plugin-distribution-fixture",
-  "plugin": "plugins/jaques-plugin",
-  "genericSkillSource": "plugins/jaques-plugin/skills",
+  "kind": "jacques-plugin-distribution-fixture",
+  "plugin": "plugins/jacques-plugin",
+  "genericSkillSource": "plugins/jacques-plugin/skills",
   "host": "fixture-host",
   "evaluationMappings": [
     {
       "scenario": "naive-ui-change",
       "source": "fixtures/skill-evaluation/naive-ui-change-approved.yaml",
-      "sha256": "14eb508d53f9034fe508b45e72f6e622b2795700810a33effa8e6fe7b245acb9"
+      "sha256": "48c4e2f0645143ef12a384a81afd0730a18bc9a23ecd69627ae8420ca9eb9ec0"
     },
     {
       "scenario": "system-adoption",
       "source": "fixtures/skill-evaluation/system-adoption-approved.yaml",
-      "sha256": "6984953472e7c09f747e1c87fec4cb0ccaceeab919f79f6b565cab92eb66c6e5"
+      "sha256": "74e70d4664dc2de465ad443ffceede67e6aef23f77ebe56d0aef5e3b091786e0"
     }
   ]
 }

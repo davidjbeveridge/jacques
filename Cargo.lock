@@ -410,7 +410,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
-name = "jaques-adapter-api"
+name = "jacques-adapter-api"
 version = "0.1.0"
 dependencies = [
  "jsonschema",
@@ -422,83 +422,83 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-adapter-conformance"
+name = "jacques-adapter-conformance"
 version = "0.1.0"
 dependencies = [
- "jaques-core",
- "jaques-types",
+ "jacques-core",
+ "jacques-types",
  "jsonschema",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-adapter-native"
+name = "jacques-adapter-native"
 version = "0.1.0"
 dependencies = [
- "jaques-adapter-api",
- "jaques-core",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-core",
+ "jacques-types",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-adapter-react"
+name = "jacques-adapter-react"
 version = "0.1.0"
 dependencies = [
- "jaques-adapter-api",
- "jaques-core",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-core",
+ "jacques-types",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-adapter-react-native"
+name = "jacques-adapter-react-native"
 version = "0.1.0"
 dependencies = [
- "jaques-adapter-api",
- "jaques-core",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-core",
+ "jacques-types",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-adapter-tauri"
+name = "jacques-adapter-tauri"
 version = "0.1.0"
 dependencies = [
- "jaques-adapter-api",
- "jaques-core",
+ "jacques-adapter-api",
+ "jacques-core",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-adapter-web"
+name = "jacques-adapter-web"
 version = "0.1.0"
 dependencies = [
- "jaques-adapter-api",
- "jaques-core",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-core",
+ "jacques-types",
  "semver",
  "serde_json",
 ]
 
 [[package]]
-name = "jaques-cli"
+name = "jacques-cli"
 version = "0.1.0"
 dependencies = [
  "ctrlc",
  "getrandom",
- "jaques-adapter-api",
- "jaques-adapter-native",
- "jaques-adapter-react",
- "jaques-adapter-react-native",
- "jaques-adapter-tauri",
- "jaques-adapter-web",
- "jaques-core",
- "jaques-daemon",
- "jaques-mcp",
- "jaques-runtime",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-adapter-native",
+ "jacques-adapter-react",
+ "jacques-adapter-react-native",
+ "jacques-adapter-tauri",
+ "jacques-adapter-web",
+ "jacques-core",
+ "jacques-daemon",
+ "jacques-mcp",
+ "jacques-runtime",
+ "jacques-types",
  "jsonschema",
  "rustix",
  "semver",
@@ -508,11 +508,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-core"
+name = "jacques-core"
 version = "0.1.0"
 dependencies = [
- "jaques-types",
- "jaques-yaml-safety",
+ "jacques-types",
+ "jacques-yaml-safety",
  "jsonschema",
  "proptest",
  "semver",
@@ -523,13 +523,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-daemon"
+name = "jacques-daemon"
 version = "0.1.0"
 dependencies = [
  "getrandom",
- "jaques-core",
- "jaques-runtime",
- "jaques-types",
+ "jacques-core",
+ "jacques-runtime",
+ "jacques-types",
  "serde",
  "serde_json",
  "sha2",
@@ -537,31 +537,31 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-interop-affinity"
+name = "jacques-interop-affinity"
 version = "0.1.0"
 dependencies = [
- "jaques-types",
+ "jacques-types",
  "serde",
  "serde_json",
  "yaml_serde",
 ]
 
 [[package]]
-name = "jaques-interop-figma"
+name = "jacques-interop-figma"
 version = "0.1.0"
 dependencies = [
- "jaques-types",
+ "jacques-types",
  "serde",
  "serde_json",
  "yaml_serde",
 ]
 
 [[package]]
-name = "jaques-interop-mcp-source"
+name = "jacques-interop-mcp-source"
 version = "0.1.0"
 dependencies = [
- "jaques-core",
- "jaques-types",
+ "jacques-core",
+ "jacques-types",
  "jsonschema",
  "serde",
  "serde_json",
@@ -569,40 +569,40 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-interop-penpot"
+name = "jacques-interop-penpot"
 version = "0.1.0"
 dependencies = [
- "jaques-types",
+ "jacques-types",
  "serde",
  "serde_json",
  "yaml_serde",
 ]
 
 [[package]]
-name = "jaques-mcp"
+name = "jacques-mcp"
 version = "0.1.0"
 dependencies = [
- "jaques-core",
- "jaques-runtime",
- "jaques-types",
+ "jacques-core",
+ "jacques-runtime",
+ "jacques-types",
  "serde",
  "serde_json",
  "sha2",
 ]
 
 [[package]]
-name = "jaques-runtime"
+name = "jacques-runtime"
 version = "0.1.0"
 dependencies = [
  "getrandom",
- "jaques-adapter-api",
- "jaques-adapter-conformance",
- "jaques-core",
- "jaques-interop-affinity",
- "jaques-interop-figma",
- "jaques-interop-mcp-source",
- "jaques-interop-penpot",
- "jaques-types",
+ "jacques-adapter-api",
+ "jacques-adapter-conformance",
+ "jacques-core",
+ "jacques-interop-affinity",
+ "jacques-interop-figma",
+ "jacques-interop-mcp-source",
+ "jacques-interop-penpot",
+ "jacques-types",
  "jsonschema",
  "quick-xml",
  "rustix",
@@ -613,7 +613,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-types"
+name = "jacques-types"
 version = "0.1.0"
 dependencies = [
  "semver",
@@ -622,7 +622,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "jaques-yaml-safety"
+name = "jacques-yaml-safety"
 version = "0.1.0"
 dependencies = [
  "libyaml-rs",

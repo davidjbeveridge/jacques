@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jacques.dev/schemas/structural-migration-input/1.1/schema.json",
+  "title": "JACQUES explicit structural migration input v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "sourceManifest", "targetManifest"],
+  "properties": {
+    "schemaVersion": { "const": "jacques-structural-migration-input/v1.1" },
+    "sourceManifest": { "$ref": "#/$defs/document" },
+    "targetManifest": { "$ref": "#/$defs/document" },
+    "sourceRegistry": { "$ref": "#/$defs/document" },
+    "registry": { "$ref": "#/$defs/document" },
+    "brandSnapshot": { "$ref": "#/$defs/document" }
+  },
+  "$defs": {
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "contents", "expectedDigest"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "contents": { "type": "string" },
+        "expectedDigest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

@@ -6,16 +6,16 @@ Accepted as the second executable change-aware CI slice.
 
 ## Decision
 
-JAQUES adds a `ui` tier to the existing pure `jaques-check-plan/v1` planner. It
+JACQUES adds a `ui` tier to the existing pure `jacques-check-plan/v1` planner. It
 selects typed static-surface checks from explicit changed paths and runs only
 in-process React, Vue, Solid, and Svelte adapter planning/validation against a
 bounded no-follow local source snapshot. The runner adds manifest and
 presentation-registry preconditions, retains deterministic IDs and JSON, and
 fails an unsupported declared adapter rather than omitting it.
 
-An explicit `x-jaques.runtimeFixture` declaration may select one of four closed
+An explicit `x-jacques.runtimeFixture` declaration may select one of four closed
 checked-in Vite SSR/hydration fixtures. This route accepts only an exact
-adapter/root mapping, the compiled JAQUES source checkout, and macOS or Linux.
+adapter/root mapping, the compiled JACQUES source checkout, and macOS or Linux.
 The CLI stages only a bounded no-follow snapshot of its fixed runner, shared
 helper, and declared fixture, then starts that staged runner in one supervised
 process group. The runner may use `npm ci --ignore-scripts`, fixed Vite

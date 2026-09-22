@@ -7,14 +7,14 @@ Accepted for one narrow local-development slice.
 ## Context
 
 ADR 0049 established one accepted direct presentation-registry value plan and
-ADR 0043 let `jaques mcp` share the daemon's transient preview. The CLI and Studio
+ADR 0043 let `jacques mcp` share the daemon's transient preview. The CLI and Studio
 could already apply that reviewed plan, but MCP could only mutate the temporary
 preview. That left a constrained CLI/Studio/MCP parity gap while a generic MCP
-writer would violate JAQUES least-authority boundaries.
+writer would violate JACQUES least-authority boundaries.
 
 ## Decision
 
-`jaques mcp` may accept exactly this all-or-nothing launch pair:
+`jacques mcp` may accept exactly this all-or-nothing launch pair:
 
 ```text
 --presentation-registry-plan-file <repository-relative-private-plan>
@@ -22,7 +22,7 @@ writer would violate JAQUES least-authority boundaries.
 ```
 
 It still rejects `--plan-file` and `--review-evidence` for reviewed
-`DESIGN.md` replacement. Standalone `jaques-mcp`, bare `jaques mcp`, and demo mode
+`DESIGN.md` replacement. Standalone `jacques-mcp`, bare `jacques mcp`, and demo mode
 remain nonpersistent.
 
 The daemon opens the one accepted reviewed registry capability once and shares
@@ -57,6 +57,6 @@ editor, profile editor, multi-file workflow, IPC, remote service, watcher, or
 production claim.
 
 The deterministic evidence includes runtime/daemon seam tests, MCP
-capability/refusal/withdrawal tests, and a child-process `jaques mcp` transcript
+capability/refusal/withdrawal tests, and a child-process `jacques mcp` transcript
 that verifies launch parsing, redaction, exact preview, one source change, and
 post-write withdrawal.

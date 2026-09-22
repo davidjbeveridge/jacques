@@ -7,8 +7,8 @@ cd "$workspace_root"
 cargo fmt --check
 bash scripts/validate-phase-1-kernel-evidence.sh
 cargo test --workspace
-cargo test -p jaques-mcp conformance
-cargo test -p jaques-mcp --test stdio
+cargo test -p jacques-mcp conformance
+cargo test -p jacques-mcp --test stdio
 cargo clippy --workspace --all-targets -- -D warnings
 node scripts/validate-source-integrity.mjs
 node scripts/test-source-integrity.mjs
@@ -27,65 +27,65 @@ bash scripts/test-native-runtime-preflight.sh
 bash scripts/test-interface-intuition-evidence.sh
 node scripts/validate-plugin-distribution-fixture.mjs
 node scripts/test-html-screenshot-evidence.mjs
-cargo run -q -p jaques-cli -- validate --workspace .
-cargo run -q -p jaques-cli -- validate --workspace fixtures/minimal
-cargo run -q -p jaques-cli -- registry validate design/presentation/registry.yaml
-cargo run -q -p jaques-cli -- registry validate fixtures/minimal/presentation-registry.yaml
-cargo run -q -p jaques-cli -- component validate fixtures/minimal/component-contract-button.yaml
-cargo run -q -p jaques-cli -- component registry validate fixtures/minimal/component-registry.yaml
-cargo run -q -p jaques-cli -- component promote --workspace . --request fixtures/minimal/component-promotion-request.yaml --dry-run --json >/dev/null
-cargo run -q -p jaques-cli -- change validate fixtures/minimal/ui-change-packet-strategy-results.yaml
-cargo run -q -p jaques-cli -- review validate fixtures/minimal/review-bundle-strategy-results.yaml
-cargo run -q -p jaques-cli -- review evidence --workspace . --descriptor fixtures/minimal/review-evidence-strategy-results.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- brand validate fixtures/minimal/brand-snapshot.yaml
-cargo run -q -p jaques-cli -- design contract validate fixtures/design-contract/extended-jaques/DESIGN.md
+cargo run -q -p jacques-cli -- validate --workspace .
+cargo run -q -p jacques-cli -- validate --workspace fixtures/minimal
+cargo run -q -p jacques-cli -- registry validate design/presentation/registry.yaml
+cargo run -q -p jacques-cli -- registry validate fixtures/minimal/presentation-registry.yaml
+cargo run -q -p jacques-cli -- component validate fixtures/minimal/component-contract-button.yaml
+cargo run -q -p jacques-cli -- component registry validate fixtures/minimal/component-registry.yaml
+cargo run -q -p jacques-cli -- component promote --workspace . --request fixtures/minimal/component-promotion-request.yaml --dry-run --json >/dev/null
+cargo run -q -p jacques-cli -- change validate fixtures/minimal/ui-change-packet-strategy-results.yaml
+cargo run -q -p jacques-cli -- review validate fixtures/minimal/review-bundle-strategy-results.yaml
+cargo run -q -p jacques-cli -- review evidence --workspace . --descriptor fixtures/minimal/review-evidence-strategy-results.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- brand validate fixtures/minimal/brand-snapshot.yaml
+cargo run -q -p jacques-cli -- design contract validate fixtures/design-contract/extended-jacques/DESIGN.md
 cmp -s \
-  <(cargo run -q -p jaques-cli -- design contract export --profile extended-jaques fixtures/design-contract/extended-jaques/DESIGN.md) \
-  fixtures/design-contract/extended-jaques/DESIGN.md
+  <(cargo run -q -p jacques-cli -- design contract export --profile extended-jacques fixtures/design-contract/extended-jacques/DESIGN.md) \
+  fixtures/design-contract/extended-jacques/DESIGN.md
 cmp -s \
-  <(cargo run -q -p jaques-cli -- design contract export --profile strict-stitch fixtures/design-contract/extended-jaques/DESIGN.md) \
+  <(cargo run -q -p jacques-cli -- design contract export --profile strict-stitch fixtures/design-contract/extended-jacques/DESIGN.md) \
   fixtures/design-contract/strict-stitch/expected-DESIGN.md
 cmp -s \
-  <(cargo run -q -p jaques-cli -- design contract flatten --workspace fixtures/layered-design --surface web) \
+  <(cargo run -q -p jacques-cli -- design contract flatten --workspace fixtures/layered-design --surface web) \
   fixtures/layered-design/expected-DESIGN.md
-cargo run -q -p jaques-cli -- design contract export --target dtcg fixtures/dtcg/simple-presentation-registry.yaml >/dev/null
-cargo run -q -p jaques-cli -- design validate affinity --workspace fixtures/affinity-sidecar --sidecar design/affinity/brand-system.affinity.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate penpot --workspace fixtures/penpot-export --bundle design/penpot/brand-export.penpot.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate figma --workspace fixtures/figma-export --bundle design/figma/brand-export.figma.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design context validate --workspace . --packet fixtures/context-packet/v1/context.packet.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate screenshot --workspace fixtures/screenshot-intake --descriptor design/screenshot/local-preview.screenshot.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate html --workspace fixtures/html-intake --descriptor design/html/local-capture.html.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate asset --workspace fixtures/asset-intake --descriptor design/assets/primary-logo.asset.yaml --json >/dev/null
-cargo run -q -p jaques-cli -- design validate mcp-source --workspace fixtures/mcp-design-source --descriptor design/mcp/source.intake.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design contract export --target dtcg fixtures/dtcg/simple-presentation-registry.yaml >/dev/null
+cargo run -q -p jacques-cli -- design validate affinity --workspace fixtures/affinity-sidecar --sidecar design/affinity/brand-system.affinity.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate penpot --workspace fixtures/penpot-export --bundle design/penpot/brand-export.penpot.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate figma --workspace fixtures/figma-export --bundle design/figma/brand-export.figma.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design context validate --workspace . --packet fixtures/context-packet/v1/context.packet.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate screenshot --workspace fixtures/screenshot-intake --descriptor design/screenshot/local-preview.screenshot.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate html --workspace fixtures/html-intake --descriptor design/html/local-capture.html.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate asset --workspace fixtures/asset-intake --descriptor design/assets/primary-logo.asset.yaml --json >/dev/null
+cargo run -q -p jacques-cli -- design validate mcp-source --workspace fixtures/mcp-design-source --descriptor design/mcp/source.intake.yaml --json >/dev/null
 for projection_surface in react-web vue-web solid-web svelte-web react-native swiftui-ios compose-android; do
-  cargo run -q -p jaques-cli -- adapter projection --workspace fixtures/semantic-runtime-projection/v1 --surface "$projection_surface" --mode dark --json >/dev/null
+  cargo run -q -p jacques-cli -- adapter projection --workspace fixtures/semantic-runtime-projection/v1 --surface "$projection_surface" --mode dark --json >/dev/null
 done
-cargo run -q -p jaques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/react-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance run-react-vite --workspace . --report fixtures/adapter-conformance/v1/react-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/vue-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance run-vue-vite --workspace . --report fixtures/adapter-conformance/v1/vue-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/solid-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance run-solid-vite --workspace . --report fixtures/adapter-conformance/v1/solid-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/svelte-vite-report.json --json >/dev/null
-cargo run -q -p jaques-cli -- adapter conformance run-svelte-vite --workspace . --report fixtures/adapter-conformance/v1/svelte-vite-report.json --json >/dev/null
-if cargo run -q -p jaques-cli -- design contract export --target dtcg fixtures/dtcg/alias-presentation-registry.yaml >/dev/null 2>&1; then
+cargo run -q -p jacques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/react-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance run-react-vite --workspace . --report fixtures/adapter-conformance/v1/react-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/vue-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance run-vue-vite --workspace . --report fixtures/adapter-conformance/v1/vue-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/solid-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance run-solid-vite --workspace . --report fixtures/adapter-conformance/v1/solid-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance validate --workspace . --report fixtures/adapter-conformance/v1/svelte-vite-report.json --json >/dev/null
+cargo run -q -p jacques-cli -- adapter conformance run-svelte-vite --workspace . --report fixtures/adapter-conformance/v1/svelte-vite-report.json --json >/dev/null
+if cargo run -q -p jacques-cli -- design contract export --target dtcg fixtures/dtcg/alias-presentation-registry.yaml >/dev/null 2>&1; then
   echo "expected alias-bearing DTCG projection to be unavailable" >&2
   exit 1
 fi
-cargo run -q -p jaques-cli -- lock validate --workspace .
-cargo run -q -p jaques-cli -- lock validate --workspace fixtures/minimal
-cargo run -q -p jaques-cli -- check run --workspace . --tier ui --changed scripts/validate-vite-keyboard-accessibility.mjs --json >/dev/null
-cargo run -q -p jaques-cli -- check --workspace . --ci
-cargo run -q -p jaques-cli -- check --workspace fixtures/minimal --ci
-cargo run -q -p jaques-cli -- requirements validate docs/JAQUES-SPEC.md docs/requirements.yaml
-cargo run -q -p jaques-cli -- requirements candidates validate \
-  docs/JAQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
+cargo run -q -p jacques-cli -- lock validate --workspace .
+cargo run -q -p jacques-cli -- lock validate --workspace fixtures/minimal
+cargo run -q -p jacques-cli -- check run --workspace . --tier ui --changed scripts/validate-vite-keyboard-accessibility.mjs --json >/dev/null
+cargo run -q -p jacques-cli -- check --workspace . --ci
+cargo run -q -p jacques-cli -- check --workspace fixtures/minimal --ci
+cargo run -q -p jacques-cli -- requirements validate docs/JACQUES-SPEC.md docs/requirements.yaml
+cargo run -q -p jacques-cli -- requirements candidates validate \
+  docs/JACQUES-SPEC.md docs/requirements.yaml docs/RELEASE-GATES.md \
   docs/normativity-classifications.yaml
-cargo run -q -p jaques-cli -- validate DESIGN.md --profile jaques
-cargo run -q -p jaques-cli -- validate fixtures/minimal/DESIGN.md --profile jaques
+cargo run -q -p jacques-cli -- validate DESIGN.md --profile jacques
+cargo run -q -p jacques-cli -- validate fixtures/minimal/DESIGN.md --profile jacques
 
 for required_file in \
-  docs/JAQUES-SPEC.md \
+  docs/JACQUES-SPEC.md \
   docs/BUILD-PLAN.md \
   docs/PHASE-1-ACCEPTANCE.md \
   docs/PHASE-4A-ACCEPTANCE.md \
@@ -109,44 +109,44 @@ for required_file in \
   docs/SOURCE-RECONCILIATION.md \
   scripts/validate-source-integrity.mjs \
   scripts/test-source-integrity.mjs \
-  schemas/jaques-manifest.schema.json \
-  schemas/jaques-design-contract-flatten.schema.json \
-  schemas/jaques-lockfile.schema.json \
-  schemas/jaques-lockfile-v1.1.schema.json \
-  schemas/jaques-structural-migration-input-v1.1.schema.json \
-  schemas/jaques-workspace-graph.schema.json \
-  schemas/jaques-component-contract.schema.json \
-  schemas/jaques-component-registry.schema.json \
-  schemas/jaques-component-promotion-request.schema.json \
-  schemas/jaques-change-plan.schema.json \
-  schemas/jaques-ui-change-packet.schema.json \
-  schemas/jaques-review-bundle.schema.json \
-  schemas/jaques-review-evidence.schema.json \
-  schemas/jaques-brand-snapshot.schema.json \
-  schemas/jaques-presentation-registry.schema.json \
-  schemas/jaques-presentation-inspection.schema.json \
-  schemas/jaques-presentation-preview.schema.json \
-  schemas/jaques-interface-intuition-evidence.schema.json \
-  schemas/jaques-context-packet.schema.json \
-  schemas/jaques-skill-evaluation.schema.json \
-  schemas/jaques-html-intake.schema.json \
-  schemas/jaques-asset-intake.schema.json \
-  schemas/jaques-asset-intake-inspection.schema.json \
-  schemas/jaques-mcp-design-source-intake.schema.json \
-  schemas/jaques-mcp-design-source-snapshot.schema.json \
-  schemas/jaques-mcp-design-source-inspection.schema.json \
-  schemas/jaques-adapter-conformance-report.schema.json \
-  schemas/jaques-adapter-conformance-fixture-manifest.schema.json \
-  schemas/jaques-adapter-conformance-inspection.schema.json \
-  schemas/jaques-adapter-conformance-run.schema.json \
-  schemas/jaques-phase-4a-receipt.schema.json \
-  schemas/jaques-normativity-classifications.schema.json \
+  schemas/jacques-manifest.schema.json \
+  schemas/jacques-design-contract-flatten.schema.json \
+  schemas/jacques-lockfile.schema.json \
+  schemas/jacques-lockfile-v1.1.schema.json \
+  schemas/jacques-structural-migration-input-v1.1.schema.json \
+  schemas/jacques-workspace-graph.schema.json \
+  schemas/jacques-component-contract.schema.json \
+  schemas/jacques-component-registry.schema.json \
+  schemas/jacques-component-promotion-request.schema.json \
+  schemas/jacques-change-plan.schema.json \
+  schemas/jacques-ui-change-packet.schema.json \
+  schemas/jacques-review-bundle.schema.json \
+  schemas/jacques-review-evidence.schema.json \
+  schemas/jacques-brand-snapshot.schema.json \
+  schemas/jacques-presentation-registry.schema.json \
+  schemas/jacques-presentation-inspection.schema.json \
+  schemas/jacques-presentation-preview.schema.json \
+  schemas/jacques-interface-intuition-evidence.schema.json \
+  schemas/jacques-context-packet.schema.json \
+  schemas/jacques-skill-evaluation.schema.json \
+  schemas/jacques-html-intake.schema.json \
+  schemas/jacques-asset-intake.schema.json \
+  schemas/jacques-asset-intake-inspection.schema.json \
+  schemas/jacques-mcp-design-source-intake.schema.json \
+  schemas/jacques-mcp-design-source-snapshot.schema.json \
+  schemas/jacques-mcp-design-source-inspection.schema.json \
+  schemas/jacques-adapter-conformance-report.schema.json \
+  schemas/jacques-adapter-conformance-fixture-manifest.schema.json \
+  schemas/jacques-adapter-conformance-inspection.schema.json \
+  schemas/jacques-adapter-conformance-run.schema.json \
+  schemas/jacques-phase-4a-receipt.schema.json \
+  schemas/jacques-normativity-classifications.schema.json \
   design/presentation/registry.yaml \
-  jaques.lock.json \
-  fixtures/minimal/jaques.lock.json \
-  fixtures/workspace-graph-v11/jaques.yaml \
+  jacques.lock.json \
+  fixtures/minimal/jacques.lock.json \
+  fixtures/workspace-graph-v11/jacques.yaml \
   fixtures/workspace-graph-v11/expected-workspace-graph.json \
-  fixtures/workspace-topologies-v11/jaques.yaml \
+  fixtures/workspace-topologies-v11/jacques.yaml \
   fixtures/minimal/component-contract-button.yaml \
   fixtures/minimal/component-registry.yaml \
   fixtures/minimal/component-promotion-request.yaml \
@@ -155,16 +155,16 @@ for required_file in \
   fixtures/minimal/review-bundle-strategy-results.yaml \
   fixtures/minimal/review-evidence-strategy-results.yaml \
   fixtures/minimal/brand-snapshot.yaml \
-  fixtures/semantic-runtime-projection/v1/jaques.yaml \
-  fixtures/semantic-runtime-projection/v1/jaques.lock.json \
+  fixtures/semantic-runtime-projection/v1/jacques.yaml \
+  fixtures/semantic-runtime-projection/v1/jacques.lock.json \
   fixtures/semantic-runtime-projection/v1/presentation-registry.yaml \
   fixtures/semantic-runtime-projection/v1/brand-snapshot.yaml \
   fixtures/semantic-runtime-projection/v1/DESIGN.md \
   fixtures/semantic-runtime-projection/v1/README.md \
-  fixtures/design-contract/extended-jaques/DESIGN.md \
+  fixtures/design-contract/extended-jacques/DESIGN.md \
   fixtures/design-contract/strict-stitch/expected-DESIGN.md \
-  fixtures/design-contract/invalid-x-jaques.md \
-  fixtures/layered-design/jaques.yaml \
+  fixtures/design-contract/invalid-x-jacques.md \
+  fixtures/layered-design/jacques.yaml \
   fixtures/layered-design/DESIGN.md \
   fixtures/layered-design/design/shared.md \
   fixtures/layered-design/apps/web/DESIGN.md \
@@ -172,11 +172,11 @@ for required_file in \
   fixtures/dtcg/simple-presentation-registry.yaml \
   fixtures/dtcg/multi-mode-presentation-registry.yaml \
   fixtures/dtcg/alias-presentation-registry.yaml \
-  fixtures/affinity-sidecar/jaques.yaml \
+  fixtures/affinity-sidecar/jacques.yaml \
   fixtures/affinity-sidecar/design/affinity/brand-system.affinity.yaml \
   fixtures/affinity-sidecar/sources/brand-system.afdesign \
   fixtures/affinity-sidecar/exports/svg/logo-primary.svg \
-  fixtures/penpot-export/jaques.yaml \
+  fixtures/penpot-export/jacques.yaml \
   fixtures/penpot-export/design/penpot/brand-export.penpot.yaml \
   fixtures/penpot-export/sources/penpot-export.json \
   fixtures/penpot-export/exports/svg/logo-primary.svg \
@@ -192,8 +192,8 @@ for required_file in \
   fixtures/react-vite-bindings/server.mjs \
   fixtures/react-vite-bindings/ssr.html \
   fixtures/react-vite-bindings/vite.ssr-client.config.js \
-  fixtures/react-vite-bindings/src/jaques.dev-bridge.ts \
-  fixtures/react-vite-bindings/src/jaques.presentation.generated.css \
+  fixtures/react-vite-bindings/src/jacques.dev-bridge.ts \
+  fixtures/react-vite-bindings/src/jacques.presentation.generated.css \
   fixtures/vue-css-modules/package.json \
   fixtures/vue-css-modules/package-lock.json \
   fixtures/vue-css-modules/vite.config.ts \
@@ -205,8 +205,8 @@ for required_file in \
   fixtures/vue-css-modules/server.mjs \
   fixtures/vue-css-modules/ssr.html \
   fixtures/vue-css-modules/vite.ssr-client.config.ts \
-  fixtures/vue-css-modules/src/jaques.dev-bridge.ts \
-  fixtures/vue-css-modules/src/jaques.presentation.generated.css \
+  fixtures/vue-css-modules/src/jacques.dev-bridge.ts \
+  fixtures/vue-css-modules/src/jacques.presentation.generated.css \
   fixtures/solid-css-modules/package.json \
   fixtures/solid-css-modules/package-lock.json \
   fixtures/solid-css-modules/index.html \
@@ -222,8 +222,8 @@ for required_file in \
   fixtures/solid-css-modules/src/components/AccountSummary.tsx \
   fixtures/solid-css-modules/src/components/AccountSummary.module.css \
   fixtures/solid-css-modules/src/components/BehaviorBoundary.tsx \
-  fixtures/solid-css-modules/src/jaques.dev-bridge.ts \
-  fixtures/solid-css-modules/src/jaques.presentation.generated.css \
+  fixtures/solid-css-modules/src/jacques.dev-bridge.ts \
+  fixtures/solid-css-modules/src/jacques.presentation.generated.css \
   fixtures/svelte-css-modules/package.json \
   fixtures/svelte-css-modules/package-lock.json \
   fixtures/svelte-css-modules/index.html \
@@ -239,8 +239,8 @@ for required_file in \
   fixtures/svelte-css-modules/src/lib/AccountSummary.svelte \
   fixtures/svelte-css-modules/src/lib/AccountSummary.module.css \
   fixtures/svelte-css-modules/src/lib/BehaviorBoundary.svelte \
-  fixtures/svelte-css-modules/src/jaques.dev-bridge.ts \
-  fixtures/svelte-css-modules/src/jaques.presentation.generated.css \
+  fixtures/svelte-css-modules/src/jacques.dev-bridge.ts \
+  fixtures/svelte-css-modules/src/jacques.presentation.generated.css \
   fixtures/react-native-expo/package.json \
   fixtures/react-native-expo/package-lock.json \
   fixtures/react-native-expo/app.json \
@@ -248,26 +248,26 @@ for required_file in \
   fixtures/react-native-expo/App.tsx \
   fixtures/react-native-expo/src/App.tsx \
   fixtures/react-native-expo/src/components/BalanceCard.tsx \
-  fixtures/react-native-expo/src/jaques.native.presentation.generated.ts \
-  fixtures/react-native-expo/src/jaques.native.fixtures.generated.ts \
+  fixtures/react-native-expo/src/jacques.native.presentation.generated.ts \
+  fixtures/react-native-expo/src/jacques.native.fixtures.generated.ts \
   fixtures/swiftui/Package.swift \
   fixtures/swiftui/Sources/AccountCard.swift \
-  fixtures/swiftui/Sources/JAQUESGeneratedPresentation.swift \
-  fixtures/swiftui/Sources/JAQUESDevBridge.swift \
-  fixtures/swiftui/Sources/JAQUESFixturePlan.swift \
-  fixtures/swiftui/App/JAQUESSwiftUIFixtureApp.swift \
-  fixtures/swiftui/Verification/JAQUESSwiftUIFixtureVerification.swift \
+  fixtures/swiftui/Sources/JACQUESGeneratedPresentation.swift \
+  fixtures/swiftui/Sources/JACQUESDevBridge.swift \
+  fixtures/swiftui/Sources/JACQUESFixturePlan.swift \
+  fixtures/swiftui/App/JACQUESSwiftUIFixtureApp.swift \
+  fixtures/swiftui/Verification/JACQUESSwiftUIFixtureVerification.swift \
   fixtures/compose/build.gradle.kts \
   fixtures/compose/settings.gradle.kts \
   fixtures/compose/app/build.gradle.kts \
   fixtures/compose/app/src/main/AndroidManifest.xml \
   fixtures/compose/app/src/main/java/example/AccountCard.kt \
   fixtures/compose/app/src/main/java/example/MainActivity.kt \
-  fixtures/compose/app/src/main/java/jaques/JAQUESGeneratedPresentation.kt \
-  fixtures/compose/app/src/main/java/jaques/JAQUESDevBridge.kt \
-  fixtures/compose/app/src/main/java/jaques/JAQUESFixturePlan.kt \
-  fixtures/compose/.jaques/plans/compose-preview-plan.json \
-  fixtures/compose/.jaques/plans/compose-test-plan.json \
+  fixtures/compose/app/src/main/java/jacques/JACQUESGeneratedPresentation.kt \
+  fixtures/compose/app/src/main/java/jacques/JACQUESDevBridge.kt \
+  fixtures/compose/app/src/main/java/jacques/JACQUESFixturePlan.kt \
+  fixtures/compose/.jacques/plans/compose-preview-plan.json \
+  fixtures/compose/.jacques/plans/compose-test-plan.json \
   fixtures/tauri-react-static/package.json \
   fixtures/tauri-react-static/package-lock.json \
   fixtures/tauri-react-static/index.html \
@@ -312,19 +312,19 @@ for required_file in \
   scripts/validate-interface-intuition-evidence.mjs \
   scripts/test-interface-intuition-evidence.sh \
   scripts/validate-plugin-distribution-fixture.mjs \
-  plugins/jaques-plugin/.codex-plugin/plugin.json \
-  plugins/jaques-plugin/.mcp.json \
-  plugins/jaques-plugin/STARTER-PROMPTS.md \
-  plugins/jaques-plugin/EVALUATIONS.md \
-  plugins/jaques-plugin/INTEGRATION.md \
+  plugins/jacques-plugin/.codex-plugin/plugin.json \
+  plugins/jacques-plugin/.mcp.json \
+  plugins/jacques-plugin/STARTER-PROMPTS.md \
+  plugins/jacques-plugin/EVALUATIONS.md \
+  plugins/jacques-plugin/INTEGRATION.md \
   distribution/generic-skill-bundle/README.md \
   distribution/generic-skill-bundle/manifest.json \
   fixtures/plugin-distribution/v1/distribution.fixture.json \
   fixtures/plugin-distribution/v1/plugin-manifest.json \
   scripts/package-studio-dist.sh \
-  crates/jaques-daemon/studio-dist/index.html \
-  crates/jaques-daemon/studio-dist/jaques-studio.js \
-  crates/jaques-daemon/studio-dist/jaques-studio.css \
+  crates/jacques-daemon/studio-dist/index.html \
+  crates/jacques-daemon/studio-dist/jacques-studio.js \
+  crates/jacques-daemon/studio-dist/jacques-studio.css \
   docs/adr/0022-bounded-react-vite-generated-bindings.md \
   docs/adr/0023-bounded-vue-vite-generated-bindings.md \
   docs/adr/0024-read-only-affinity-sidecar-intake.md \
@@ -364,21 +364,21 @@ for required_file in \
   docs/CONTEXT-PACKET.md \
   docs/SCREENSHOT-INTAKE.md \
   docs/adr/0035-read-only-local-screenshot-intake.md \
-  fixtures/screenshot-intake/jaques.yaml \
+  fixtures/screenshot-intake/jacques.yaml \
   fixtures/screenshot-intake/design/screenshot/local-preview.screenshot.yaml \
   fixtures/screenshot-intake/artifacts/local-preview.jpg \
-  fixtures/html-intake/jaques.yaml \
+  fixtures/html-intake/jacques.yaml \
   fixtures/html-intake/design/html/local-capture.html.yaml \
   fixtures/html-intake/artifacts/local-capture.html \
   docs/HTML-INTAKE.md \
-  fixtures/html-screenshot-evidence/jaques.yaml \
+  fixtures/html-screenshot-evidence/jacques.yaml \
   fixtures/html-screenshot-evidence/artifacts/local-capture.html \
   fixtures/html-screenshot-evidence/design/html/local-capture.html.yaml \
   fixtures/html-screenshot-evidence/design/html/local-capture.evidence.json \
   scripts/validate-html-screenshot-evidence.mjs \
   scripts/test-html-screenshot-evidence.mjs \
   docs/HTML-SCREENSHOT-EVIDENCE.md \
-  fixtures/figma-export/jaques.yaml \
+  fixtures/figma-export/jacques.yaml \
   fixtures/figma-export/design/figma/brand-export.figma.yaml \
   fixtures/figma-export/sources/figma-export.json \
   fixtures/figma-export/exports/svg/logo-primary.svg \
@@ -445,20 +445,20 @@ for required_file in \
   docs/adr/0071-bounded-static-ui-check-tier.md \
   docs/NATIVE-RUNTIME-READINESS.md \
   docs/adr/0051-launch-bound-mcp-reviewed-registry-apply.md \
-  jaques.yaml; do
+  jacques.yaml; do
   test -f "$required_file"
 done
 
 for required_skill in \
-  jaques \
-  jaques-bootstrap \
-  jaques-design \
-  jaques-plan \
-  jaques-implement \
-  jaques-evolve \
-  jaques-review; do
+  jacques \
+  jacques-bootstrap \
+  jacques-design \
+  jacques-plan \
+  jacques-implement \
+  jacques-evolve \
+  jacques-review; do
   test -f "skills/$required_skill/SKILL.md"
-  test -f "skills/$required_skill/jaques-skill.yaml"
+  test -f "skills/$required_skill/jacques-skill.yaml"
 done
 
 awk '

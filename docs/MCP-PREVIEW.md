@@ -7,12 +7,12 @@ Implemented as a bounded, process-local development slice.
 ## Primary command
 
 ```text
-jaques mcp [--workspace <dir>] [--port <0-65535>] \
+jacques mcp [--workspace <dir>] [--port <0-65535>] \
   [--presentation-registry-plan-file <private-plan.json> \
    --presentation-registry-review-evidence <evidence.yaml>]
 ```
 
-`jaques mcp` opens one loopback Studio daemon and one stdio MCP server in the
+`jacques mcp` opens one loopback Studio daemon and one stdio MCP server in the
 same process. Both hold the exact same opaque `PreviewSession`; a preview
 operation through either surface is immediately visible to the other.
 
@@ -20,24 +20,24 @@ For this co-hosted route, the inspection root is pinned before either service
 starts and its directory identity is checked before and after each inspection.
 If that root is renamed, replaced, or becomes a symlink, MCP returns a safe
 workspace refusal instead of inspecting a different repository. Standalone
-`jaques-mcp` remains the separate read-only compatibility route.
+`jacques-mcp` remains the separate read-only compatibility route.
 
 The Studio launch URL is written only to standard error so MCP standard output
 contains JSON-RPC responses only. The URL contains the existing local Studio
 nonce in its fragment. Treat it as a local bearer capability.
 
 The optional registry-plan pair is all-or-nothing. It is the only reviewed
-repository capability accepted by `jaques mcp`; reviewed `DESIGN.md` flags remain
-refused. Bare `jaques mcp`, demo mode, and standalone `jaques-mcp` stay
+repository capability accepted by `jacques mcp`; reviewed `DESIGN.md` flags remain
+refused. Bare `jacques mcp`, demo mode, and standalone `jacques-mcp` stay
 nonpersistent.
 
-`jaques-mcp` remains a separate read-only inspection-and-validation compatibility binary. It does not
-discover, connect to, or share a `jaques serve` process. Starting `jaques serve` and
-`jaques-mcp` separately therefore creates no shared preview.
+`jacques-mcp` remains a separate read-only inspection-and-validation compatibility binary. It does not
+discover, connect to, or share a `jacques serve` process. Starting `jacques serve` and
+`jacques-mcp` separately therefore creates no shared preview.
 
 ## Bounded operations
 
-When started through `jaques mcp`, MCP exposes these additional typed operations:
+When started through `jacques mcp`, MCP exposes these additional typed operations:
 
 - `ui.presentation.preview.get`
 - `ui.presentation.preview`
@@ -98,9 +98,9 @@ write. A changed or changed-unverified result closes the preview session before
 the mutex is released, so both Studio and MCP require restart and the reviewed
 tools/resource withdraw from later listings.
 
-Results use `jaques-presentation-preview/v1` snapshots and
-`jaques-presentation-preview-change-set/v1` change sets. The checked-in
-[`jaques-presentation-preview.schema.json`](../schemas/jaques-presentation-preview.schema.json)
+Results use `jacques-presentation-preview/v1` snapshots and
+`jacques-presentation-preview-change-set/v1` change sets. The checked-in
+[`jacques-presentation-preview.schema.json`](../schemas/jacques-presentation-preview.schema.json)
 requires an allowlisted shape and rejects the underlying access identity.
 
 ## Safety boundary
@@ -133,11 +133,11 @@ long-running or multi-user service.
 
 The deterministic evidence is:
 
-- `crates/jaques-runtime/tests/preview_session.rs` for redaction, schema, and
+- `crates/jacques-runtime/tests/preview_session.rs` for redaction, schema, and
   store-semantic parity.
-- `crates/jaques-cli/tests/inspection_parity.rs` for MCP-to-Studio and
+- `crates/jacques-cli/tests/inspection_parity.rs` for MCP-to-Studio and
   Studio-to-MCP state parity.
-- `crates/jaques-cli/tests/mcp_host.rs` for the `jaques mcp` stdio transcript and
+- `crates/jacques-cli/tests/mcp_host.rs` for the `jacques mcp` stdio transcript and
   protocol-output isolation.
-- `crates/jaques-cli/tests/cli.rs` for the launch-bound reviewed-registry MCP
+- `crates/jacques-cli/tests/cli.rs` for the launch-bound reviewed-registry MCP
   child-process transcript, source change, redaction, and withdrawal proof.

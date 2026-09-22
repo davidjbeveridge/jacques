@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/** Validate the checked-in JAQUES source against its immutable reconciliation record. */
+/** Validate the checked-in JACQUES source against its immutable reconciliation record. */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const defaultSourcePath = join(repositoryRoot, 'docs', 'JAQUES-SPEC.md');
+const defaultSourcePath = join(repositoryRoot, 'docs', 'JACQUES-SPEC.md');
 const defaultReconciliationPath = join(repositoryRoot, 'docs', 'SOURCE-RECONCILIATION.md');
 
 function fail(message) {

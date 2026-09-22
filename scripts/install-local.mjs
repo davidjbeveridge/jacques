@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = join(repo, 'distribution/generic-skill-bundle/manifest.json');
 const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-const receiptName = '.jaques-local-install.json';
-const binaryName = 'jaques';
+const receiptName = '.jacques-local-install.json';
+const binaryName = 'jacques';
 
 function fail(message) { throw new Error(`Local install refused: ${message}`); }
 function hash(path) { return createHash('sha256').update(readFileSync(path)).digest('hex'); }
@@ -49,7 +49,7 @@ function ensureDir(path, label) {
 function parseArgs(argv) {
   let prefix = join(homedir(), '.local');
   let skillsDir = join(homedir(), '.codex', 'skills');
-  let binary = join(repo, 'target/debug/jaques');
+  let binary = join(repo, 'target/debug/jacques');
   for (let i = 0; i < argv.length; i += 1) {
     const key = argv[i];
     if (!['--prefix', '--skills-dir', '--binary'].includes(key) || !argv[i + 1] || argv[i + 1].startsWith('--')) {
@@ -67,7 +67,7 @@ function readReceipt(path) {
   try { return JSON.parse(readFileSync(path, 'utf8')); } catch { fail(`receipt is not valid JSON: ${path}`); }
 }
 function validateReceipt(receipt, binaryTarget, skills) {
-  if (!receipt || receipt.installer !== 'jaques-local-installer' || receipt.schemaVersion !== 1
+  if (!receipt || receipt.installer !== 'jacques-local-installer' || receipt.schemaVersion !== 1
     || receipt.binary?.path !== binaryTarget || !receipt.skills) fail('installation receipt is invalid');
   const expected = skills.map(item => `${item.name}/${item.file}`).sort();
   const actual = Object.keys(receipt.skills).sort();
@@ -76,18 +76,18 @@ function validateReceipt(receipt, binaryTarget, skills) {
     || !/^[a-f0-9]{64}$/.test(receipt.binary?.sha256 ?? '')) fail('installation receipt is invalid');
 }
 function ownedCurrent(target, receipt, key) {
-  if (!receipt || receipt.installer !== 'jaques-local-installer' || receipt.schemaVersion !== 1) return false;
+  if (!receipt || receipt.installer !== 'jacques-local-installer' || receipt.schemaVersion !== 1) return false;
   const expected = key === 'binary' ? receipt.binary?.sha256 : receipt.skills?.[key];
   return typeof expected === 'string' && hash(target) === expected;
 }
 function stageCopy(source, target, mode) {
-  const temp = `${target}.jaques-local-tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
+  const temp = `${target}.jacques-local-tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
   copyFileSync(source, temp);
   chmodSync(temp, mode);
   return temp;
 }
 function stageText(text, target, mode) {
-  const temp = `${target}.jaques-local-tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
+  const temp = `${target}.jacques-local-tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
   writeFileSync(temp, text, { mode });
   chmodSync(temp, mode);
   return temp;
@@ -101,7 +101,7 @@ function main() {
     fail('generic skill manifest is invalid');
   }
   const sources = [];
-  for (const name of names) for (const file of ['SKILL.md', 'jaques-skill.yaml']) {
+  for (const name of names) for (const file of ['SKILL.md', 'jacques-skill.yaml']) {
     const source = join(repo, 'skills', name, file);
     regular(source, 'skill source');
     checkPathComponents(source, 'skill source');
@@ -140,13 +140,13 @@ function main() {
   }
   const files = {};
   for (const item of sources) files[`${item.name}/${item.file}`] = hash(item.source);
-  const receipt = { installer: 'jaques-local-installer', schemaVersion: 1, binary: { path: binaryTarget, sha256: hash(binary) }, skills: files };
+  const receipt = { installer: 'jacques-local-installer', schemaVersion: 1, binary: { path: binaryTarget, sha256: hash(binary) }, skills: files };
   const receiptText = `${JSON.stringify(receipt, null, 2)}\n`;
   const allTargetsCurrent = present(binaryTarget) && hash(binaryTarget) === receipt.binary.sha256
     && sources.every(item => present(item.target) && hash(item.target) === receipt.skills[`${item.name}/${item.file}`]);
   if (binaryReceipt && skillsReceipt && allTargetsCurrent && JSON.stringify(binaryReceipt) === JSON.stringify(receipt)
     && readFileSync(binaryReceiptPath, 'utf8') === receiptText && readFileSync(skillsReceiptPath, 'utf8') === receiptText) {
-    console.log(`Already installed jaques and ${names.length} skills; unchanged.`);
+    console.log(`Already installed jacques and ${names.length} skills; unchanged.`);
     return;
   }
   ensureDir(dirname(binaryTarget), 'binary target parent');
@@ -164,6 +164,6 @@ function main() {
     // A failed rename can leave staged files, but never remove an unrelated path.
     for (const [temp] of staged) if (existsSync(temp)) { try { unlinkSync(temp); } catch {} }
   }
-  console.log(`Installed jaques and ${names.length} skills.`);
+  console.log(`Installed jacques and ${names.length} skills.`);
 }
 main();

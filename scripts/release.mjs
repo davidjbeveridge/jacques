@@ -44,7 +44,7 @@ export function publish() {
   if (!names.includes(tag)) {
     run('git', ['config', 'user.name', 'github-actions[bot]']);
     run('git', ['config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com']);
-    run('git', ['tag', '-a', tag, sha, '-m', `Jaques ${tag}`]);
+    run('git', ['tag', '-a', tag, sha, '-m', `Jacques ${tag}`]);
     run('git', ['push', 'origin', `refs/tags/${tag}`]);
   }
   const repo = process.env.GITHUB_REPOSITORY;
@@ -52,8 +52,8 @@ export function publish() {
   const releases = JSON.parse(run('gh', ['api', '--paginate', '--slurp', `repos/${repo}/releases?per_page=100`])).flat();
   if (releases.some(r => r.tag_name === tag)) { console.log(`${tag} already published`); return; }
   const prerelease = tag.includes('-');
-  writeFileSync('/tmp/jaques-release-notes.md', `Source snapshot of main at ${sha}.\n\n${prerelease ? 'Development prerelease; not production certification.' : 'Stable source release.'}\n\nSee README.md for source installation and usage. The executable and entry skill are both jaques. No prebuilt or signed binaries are attached. See docs/BUILD-STATUS.md for verification boundaries.\n`);
-  const args = ['release', 'create', tag, '--repo', repo, '--verify-tag', '--title', `Jaques ${tag}`, '--notes-file', '/tmp/jaques-release-notes.md', '--generate-notes'];
+  writeFileSync('/tmp/jacques-release-notes.md', `Source snapshot of main at ${sha}.\n\n${prerelease ? 'Development prerelease; not production certification.' : 'Stable source release.'}\n\nSee README.md for source installation and usage. The executable and entry skill are both jacques. No prebuilt or signed binaries are attached. See docs/BUILD-STATUS.md for verification boundaries.\n`);
+  const args = ['release', 'create', tag, '--repo', repo, '--verify-tag', '--title', `Jacques ${tag}`, '--notes-file', '/tmp/jacques-release-notes.md', '--generate-notes'];
   if (prerelease) args.push('--prerelease');
   console.log(run('gh', args));
 }

@@ -6,7 +6,7 @@ Accepted for a narrow design-source fixture slice.
 
 ## Decision
 
-JAQUES adds one fixture-level local rendered observation that composes, but does
+JACQUES adds one fixture-level local rendered observation that composes, but does
 not alter, the read-only HTML and screenshot intake routes. It validates one
 checked-in UTF-8 HTML descriptor and exact source digest, serves an in-memory
 snapshot only on loopback, opens a private local Chromium CDP session at a fixed

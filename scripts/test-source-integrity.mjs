@@ -7,11 +7,11 @@ import { fileURLToPath } from 'node:url';
 import { validateSourceIntegrity } from './validate-source-integrity.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const sourceRelativePath = 'docs/JAQUES-SPEC.md';
+const sourceRelativePath = 'docs/JACQUES-SPEC.md';
 const reconciliationRelativePath = 'docs/SOURCE-RECONCILIATION.md';
 
 function copyFixture(label) {
-  const root = mkdtempSync(join(tmpdir(), `jaques-source-integrity-${label}-`));
+  const root = mkdtempSync(join(tmpdir(), `jacques-source-integrity-${label}-`));
   cpSync(join(repositoryRoot, 'docs'), join(root, 'docs'), { recursive: true });
   return root;
 }
@@ -37,7 +37,7 @@ function rejects(label, mutation, pattern) {
 const original = readFileSync(join(repositoryRoot, sourceRelativePath));
 assert.deepEqual(validateSourceIntegrity(), {
   byteLength: original.byteLength,
-  sha256: 'b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92',
+  sha256: '92816e11f98e1358527cbf206abdf0f0508071a1abb05290d154f34af06c6e01',
 });
 assert.deepEqual(readFileSync(join(repositoryRoot, sourceRelativePath)), original, 'validator changed the authoritative source');
 
@@ -58,7 +58,7 @@ rejects('duplicate', ({ reconciliationPath }) => {
   appendFileSync(reconciliationPath, '- Checked-in byte length: 106,412\n');
 }, /exactly one checked-in byte length and SHA-256/);
 rejects('format', ({ reconciliationPath }) => {
-  const record = readFileSync(reconciliationPath, 'utf8').replace('`b157924ef6bf585c8a8cc632b1e265cb2d83bcde0a1d5863d358aaa5febe6a92`', '`6156BA0AD729519012C4EB5B91169EA7D35AFD805AEFC043B775E8F6251A6A91`');
+  const record = readFileSync(reconciliationPath, 'utf8').replace('`92816e11f98e1358527cbf206abdf0f0508071a1abb05290d154f34af06c6e01`', '`6156BA0AD729519012C4EB5B91169EA7D35AFD805AEFC043B775E8F6251A6A91`');
   writeFileSync(reconciliationPath, record);
 }, /reconciliation metadata is malformed/);
 

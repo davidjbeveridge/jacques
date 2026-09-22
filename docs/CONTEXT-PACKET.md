@@ -1,14 +1,14 @@
 # Offline vendor-neutral context packet
 
-A `jaques-context-packet` v1 is one explicit, local, digest-bound reference list
-for giving a design or coding assistant approved JAQUES context. It is not a
+A `jacques-context-packet` v1 is one explicit, local, digest-bound reference list
+for giving a design or coding assistant approved JACQUES context. It is not a
 vendor integration, export archive, prompt, or source-of-truth replacement.
 
 ## Packet shape
 
 ```yaml
 schemaVersion: "1"
-kind: jaques-context-packet
+kind: jacques-context-packet
 id: local-ui-context
 consumers:
   - stitch
@@ -32,11 +32,11 @@ compatible.
 ## Commands
 
 ```text
-jaques design context inspect --workspace <dir> --packet <repository-relative-path> [--json]
-jaques design context validate --workspace <dir> --packet <repository-relative-path> [--json]
+jacques design context inspect --workspace <dir> --packet <repository-relative-path> [--json]
+jacques design context validate --workspace <dir> --packet <repository-relative-path> [--json]
 ```
 
-The equivalent `jaques design inspect|validate context` forms are accepted as
+The equivalent `jacques design inspect|validate context` forms are accepted as
 aliases. Both require explicit `--workspace` and `--packet` selection.
 
 The runtime reads only the selected YAML descriptor and its declared local

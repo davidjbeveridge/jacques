@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "jacques-lockfile",
+  "workspace": {
+    "id": "jacques-toolkit",
+    "version": "0.1.0",
+    "manifestDigest": "79d667c88217f15687bfa4a640ea9e161b168adf26af3702b0f139e2a4ea3cad"
+  },
+  "resolvedSystems": [
+    {
+      "id": "jacques-toolkit",
+      "version": "0.1.0",
+      "source": "self-system"
+    }
+  ],
+  "resolvedRepositories": [
+    {
+      "id": "jacques-toolkit",
+      "role": "mixed",
+      "topology": "monorepo",
+      "source": "self-repository"
+    }
+  ],
+  "packageVersions": [],
+  "contractVersions": {
+    "manifest": "1.0",
+    "presentationRegistry": "1.0"
+  },
+  "adapterVersions": [
+    {
+      "surfaceId": "cli",
+      "adapterId": "jacques/rust-cli",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "react-vite-runtime-fixture",
+      "adapterId": "jacques/react-css-modules",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "solid-vite-runtime-fixture",
+      "adapterId": "jacques/solid",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "studio",
+      "adapterId": "jacques/react-vite",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "svelte-vite-runtime-fixture",
+      "adapterId": "jacques/svelte",
+      "versionRequirement": "^0.1"
+    },
+    {
+      "surfaceId": "vue-vite-runtime-fixture",
+      "adapterId": "jacques/vue",
+      "versionRequirement": "^0.1"
+    }
+  ],
+  "brandSnapshot": null,
+  "presentationRegistry": {
+    "path": "design/presentation/registry.yaml",
+    "schemaVersion": "1.0",
+    "digest": "df142742447c96adc37701ef2786e44cb6e1fb4a3d220788ad4f988fd03396cf"
+  },
+  "consumerRelationships": [],
+  "compatibleSurfaceVersions": [
+    {
+      "surfaceId": "cli",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "react-vite-runtime-fixture",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "solid-vite-runtime-fixture",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "studio",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "svelte-vite-runtime-fixture",
+      "versionRequirement": "=0.1.0"
+    },
+    {
+      "surfaceId": "vue-vite-runtime-fixture",
+      "versionRequirement": "=0.1.0"
+    }
+  ],
+  "lastSuccessfulSynchronization": null
+}

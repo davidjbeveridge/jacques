@@ -1,6 +1,6 @@
 schemaVersion: 1
-kind: jaques-html-intake
+kind: jacques-html-intake
 html:
   path: artifacts/local-capture.html
   contentType: text/html
-  digest: sha256:43774b8fc1bfca6b9e9c09bca1fd8ddab42ce21da36b95e81f30c5d8628f058a
+  digest: sha256:4c55ca3d12265432370e2e09364cc20accc796ec2138828b6718b7305fd616aa

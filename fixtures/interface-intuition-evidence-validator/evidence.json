@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "jaques-interface-intuition-evidence/v1",
+  "schemaVersion": "jacques-interface-intuition-evidence/v1",
   "status": "complete",
   "fixture": "validator-only-fixture",
   "mode": "audit",

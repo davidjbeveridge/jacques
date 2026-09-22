@@ -1,6 +1,6 @@
 ---
 version: alpha
-name: JAQUES Exchange Fixture
+name: JACQUES Exchange Fixture
 description: Exact fixture for a bounded DESIGN.md exchange profile.
 colors:
   primary: "#102b3a"
@@ -20,7 +20,7 @@ components:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.accent}"
 ---
-# JAQUES Exchange Fixture
+# JACQUES Exchange Fixture
 
 ## Overview
 

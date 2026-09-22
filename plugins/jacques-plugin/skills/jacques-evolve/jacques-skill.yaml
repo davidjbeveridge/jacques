@@ -1,0 +1,14 @@
+schemaVersion: 1
+skill: jacques-evolve
+provides:
+  - abstraction.component-promotion
+  - abstraction.api-design
+accepts:
+  - component-contract
+  - migration-plan
+produces:
+  - migration-plan
+  - evidence
+mutatesRepository: true
+supportedHosts:
+  - codex

@@ -1,8 +1,0 @@
-{
-  "components": [
-    "AccountCard"
-  ],
-  "execution": "not-implemented",
-  "kind": "jaques-compose-test-plan",
-  "surfaceRoot": "app/src/main"
-}

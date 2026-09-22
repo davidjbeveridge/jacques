@@ -6,9 +6,9 @@ type BehaviorBoundaryProps = ParentProps<{
 
 export function BehaviorBoundary(props: BehaviorBoundaryProps) {
   return (
-    <section data-jaques-slot-boundary>
+    <section data-jacques-slot-boundary>
       <div>{props.children}</div>
-      <button data-jaques-child-action onClick={props.onChildEvent} type="button">
+      <button data-jacques-child-action onClick={props.onChildEvent} type="button">
         Child event
       </button>
     </section>

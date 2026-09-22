@@ -1,0 +1,21 @@
+[package]
+name = "jacques-daemon"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+jacques-core = { path = "../jacques-core" }
+jacques-runtime = { path = "../jacques-runtime" }
+jacques-types = { path = "../jacques-types" }
+
+[dev-dependencies]
+socket2 = "0.5.10"
+
+[lints]
+workspace = true

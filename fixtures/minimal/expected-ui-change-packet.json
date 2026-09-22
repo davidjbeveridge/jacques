@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "kind": "jaques-ui-change-packet",
+  "kind": "jacques-ui-change-packet",
   "id": "strategy-results",
   "version": "0.1.0",
   "title": "Clarify strategy-results status",
@@ -234,7 +234,7 @@
       "requirement": "Compact presentation retains the status, primary action, and accessible names."
     }
   ],
-  "x-jaques": {},
+  "x-jacques": {},
   "x-vendor": {
     "provenance": {
       "note": "Provenance metadata only; not a review result or rendering API.",

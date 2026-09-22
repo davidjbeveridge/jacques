@@ -10,7 +10,7 @@ Do not treat transient Presentation Studio preview overrides as `DESIGN.md`
 source. They have no canonical source transformation or review binding in this
 slice.
 
-Instead, `jaques serve` may receive both a private reviewed-plan path and a
+Instead, `jacques serve` may receive both a private reviewed-plan path and a
 review-evidence descriptor at launch. It opens and validates those inputs
 through one pinned no-follow workspace descriptor, then exposes only a
 content-free summary: plan ID, one target path, before/after digests, and an
@@ -25,14 +25,14 @@ then delegates to the established one-file review-bound DESIGN.md writer.
 
 After `changed` or `changed-unverified`, the daemon invalidates its preview
 session. The user must restart Studio before making more preview changes.
-For reviewed `DESIGN.md` plans, `jaques mcp` and explicit demo mode remain
+For reviewed `DESIGN.md` plans, `jacques mcp` and explicit demo mode remain
 nonpersistent. ADR 0051 separately defines the only MCP exception: one
 launch-bound accepted direct registry-value plan.
 
 ## Consequences
 
 Studio now has a narrow, review-bound repository application surface that uses
-the same runtime route as `jaques change apply`. It does not establish generic
+the same runtime route as `jacques change apply`. It does not establish generic
 Studio persistence, preview-to-source transformation, Git commit creation,
 MCP write authority, multi-file change support, or Phase-5 parity.
 
