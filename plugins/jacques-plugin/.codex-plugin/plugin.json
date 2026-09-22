@@ -1,10 +1,16 @@
 {
   "name": "jacques-plugin",
-  "version": "0.3.0-alpha.3",
+  "version": "0.3.0",
   "description": "Codex-first distribution of the JACQUES orchestration and specialist skills.",
-  "author": { "name": "MakeLark, LLC" },
+  "author": {
+    "name": "MakeLark, LLC"
+  },
   "license": "Proprietary",
-  "keywords": ["jacques", "jacques", "design-system"],
+  "keywords": [
+    "jacques",
+    "jacques",
+    "design-system"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
@@ -13,7 +19,9 @@
     "longDescription": "A Codex-first, local distribution of the deterministic JACQUES workflow skills and optional local MCP bridge.",
     "developerName": "MakeLark, LLC",
     "category": "Productivity",
-    "capabilities": ["Interactive"],
+    "capabilities": [
+      "Interactive"
+    ],
     "defaultPrompt": [
       "Help me adopt JACQUES in this repository.",
       "Plan a safe UI change with JACQUES.",

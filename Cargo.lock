@@ -411,7 +411,7 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "jacques-adapter-api"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jsonschema",
  "semver",
@@ -423,7 +423,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-conformance"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-core",
  "jacques-types",
@@ -434,7 +434,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-native"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-adapter-api",
  "jacques-core",
@@ -444,7 +444,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-react"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-adapter-api",
  "jacques-core",
@@ -454,7 +454,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-react-native"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-adapter-api",
  "jacques-core",
@@ -464,7 +464,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-tauri"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-adapter-api",
  "jacques-core",
@@ -473,7 +473,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-adapter-web"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-adapter-api",
  "jacques-core",
@@ -484,7 +484,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-cli"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "ctrlc",
  "getrandom",
@@ -509,7 +509,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-core"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-types",
  "jacques-yaml-safety",
@@ -524,7 +524,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-daemon"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "getrandom",
  "jacques-core",
@@ -538,7 +538,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-interop-affinity"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-types",
  "serde",
@@ -548,7 +548,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-interop-figma"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-types",
  "serde",
@@ -558,7 +558,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-interop-mcp-source"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-core",
  "jacques-types",
@@ -570,7 +570,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-interop-penpot"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-types",
  "serde",
@@ -580,7 +580,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-mcp"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "jacques-core",
  "jacques-runtime",
@@ -592,7 +592,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-runtime"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "getrandom",
  "jacques-adapter-api",
@@ -614,7 +614,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-types"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "semver",
  "serde",
@@ -623,7 +623,7 @@ dependencies = [
 
 [[package]]
 name = "jacques-yaml-safety"
-version = "0.3.0-alpha.3"
+version = "0.3.0"
 dependencies = [
  "libyaml-rs",
 ]
