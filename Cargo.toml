@@ -25,8 +25,8 @@ resolver = "3"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-license = "Apache-2.0"
-authors = ["JACQUES contributors"]
+license = "LicenseRef-MakeLark-Proprietary"
+authors = ["MakeLark, LLC"]
 repository = "https://github.com/davidjbeveridge/jacques"
 
 [workspace.dependencies]

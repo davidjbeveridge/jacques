@@ -3,7 +3,7 @@
   "kind": "jacques-plugin-manifest",
   "plugin": "plugins/jacques-plugin",
   "files": {
-    ".codex-plugin/plugin.json": "c7e0cb38e99ada710e2dc18595b7ebe3195ea69e67e21bddf28172a4667fcbc7",
+    ".codex-plugin/plugin.json": "bf46a72ad56dbb29ecee9ffa32bcad5cf7eb65b1b78dec8cb0a417134c884e56",
     ".mcp.json": "039ce7c416fa86f89707957ebf85df98f6f79141d0835582fe3e59a2ba819773",
     "EVALUATIONS.md": "d1b65aa5feea63fcb97c909d50d4b44eb09fee6c65e20f62cda32c4eb20f131c",
     "INTEGRATION.md": "60d0c21f99867613d4c4b7ba0aa063bde7da85a7eae8a094365a47fd51aa549f",

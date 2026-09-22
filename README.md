@@ -142,3 +142,8 @@ node --test scripts/install-local.test.mjs
 
 Follow the [execution policy](AGENTS.md) for bounded milestones and verification.
 Crates, configuration formats, generated files, and skills use `jacques` naming.
+
+## License
+
+Jacques is proprietary software. Copyright © 2026 MakeLark, LLC. See
+[LICENSE](LICENSE).
