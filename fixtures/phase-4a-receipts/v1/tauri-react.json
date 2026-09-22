@@ -10,7 +10,7 @@
   "fixture": {
     "id": "tauri-react",
     "root": "fixtures/tauri-react-static",
-    "inputDigest": "sha256:35333e7eee2bf44ad01593d4c4337b11b68ff55b2d8bdbf5231625d4dd3f2194"
+    "inputDigest": "sha256:b6cbb4dd75db34886b1621d87f707fd2c2fa1ae1ce67a61414330f62cb9ba59e"
   },
   "execution": {
     "commandId": "phase-4a.receipt.tauri-react.v1",
@@ -22,10 +22,10 @@
       "result": {
         "schemaVersion": "jacques-phase-4a-runtime-result/v1",
         "target": "tauri-react",
-        "runId": "4a60600f0dc4849adc049fc0f517de01",
+        "runId": "e30b4c09de77e30a439db9adf1513076",
         "outcome": "passed"
       },
-      "resultTranscriptSha256": "sha256:02b01a9b37e0faf8f8e4c898b9d1b7f67ca1f79a5ebc98e7a5619f2ef8277cd6",
+      "resultTranscriptSha256": "sha256:32e46741438462263b09eb3688c66232301835246245991cb3cf675a44ec35f5",
       "hostPlatform": "darwin"
     }
   },
