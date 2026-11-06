@@ -167,6 +167,7 @@ function buildBundle(version) {
     mkdirSync(join(bundle, 'scripts'), { recursive: true });
     mkdirSync(join(bundle, 'distribution/generic-skill-bundle'), { recursive: true });
     cpSync(join(root, 'scripts/install-local.mjs'), join(bundle, 'scripts/install-local.mjs'));
+    cpSync(join(root, 'scripts/skill-files.mjs'), join(bundle, 'scripts/skill-files.mjs'));
     cpSync(join(root, 'distribution/generic-skill-bundle/manifest.json'), join(bundle, 'distribution/generic-skill-bundle/manifest.json'));
     cpSync(join(root, 'LICENSE'), join(bundle, 'LICENSE'));
     writeFileSync(join(bundle, 'INSTALL.md'), `# Jacques ${version}\n\nThis bundle contains a native ${target} executable and the seven Jacques skills.\n\nInstall with:\n\n\`node scripts/install-local.mjs --binary bin/jacques\`\n\nUse \`--skills-dir /path/to/project/.codex/skills\` for a project-local skill installation.\n`);

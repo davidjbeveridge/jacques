@@ -5,6 +5,11 @@ description: Create repository-specific JACQUES implementation plans for an appr
 
 # Plan UI change
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md).
+Map the bounded change to actual site resource IDs and available MCP/API operations.
+Include shared dependencies, content ownership and publication scope only where
+they affect the change. A small repair does not require a new planning artifact.
+
 Use for repository-specific implementation planning, component and state
 mapping, surface and consumer impact, test planning, or migration planning.
 

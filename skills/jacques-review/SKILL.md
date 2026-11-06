@@ -5,6 +5,12 @@ description: Independently review a JACQUES interface change for architecture, u
 
 # Review UI change
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md).
+Review the affected native resources and requested behavior using available
+evidence. Reuse reliable mutation responses and existing observations; expand
+checks only to resolve an actual uncertainty. The topic references are not a
+requirement to audit the whole site, run checkout or repeat browser checks.
+
 Use for architecture, content, accessibility, visual, responsive, state,
 simplification, or compatibility review. Review the declared change scope,
 resolved design contracts, target surfaces, and available evidence before

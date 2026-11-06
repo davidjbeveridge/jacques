@@ -1,6 +1,6 @@
 ---
 name: jacques
-description: Route end-to-end jacques work for users who do not know which JACQUES specialist they need.
+description: Route end-to-end Jacques work, including an explicit Webflow mode for building or fixing native Webflow sites through MCP or the Data API.
 ---
 
 # Interface system
@@ -8,6 +8,28 @@ description: Route end-to-end jacques work for users who do not know which JACQU
 Use this as the default entry point for a request to adopt, change, implement,
 evolve, or review an interface system. It loads only the specialist instructions needed for the current task.
 Specialists are procedures, not a requirement to spawn additional agents.
+
+## Webflow mode
+
+Select this mode when the user explicitly requests Webflow work or the project's
+instructions explicitly select it. Read [Webflow mode](references/webflow-mode.md),
+then continue with the same specialists below. Use the affected Webflow site as
+the implementation target; adapt repository-only inputs when no local repository
+exists. This is an agent mode, not a new CLI flag or adapter.
+
+Load only the references relevant to the current operation:
+
+- [Native implementation](references/webflow-native.md): components, slots, props,
+  variants, selectors, responsive layout, custom code, performance and SEO.
+- [CMS](references/webflow-cms.md): content models, bindings, localization,
+  migrations, queries and publishing.
+- [Ecommerce](references/webflow-ecommerce.md): catalog structure, SKUs, inventory,
+  storefront behavior, orders and synchronization.
+- [Transport](references/webflow-transport.md): MCP discovery, API execution,
+  CLI boundaries, replacement writes and uncertain results.
+
+These are implementation practices and operation-specific caveats, not a
+mandatory audit or completion checklist. Preserve the user's requested scope.
 
 ## Start with evidence
 

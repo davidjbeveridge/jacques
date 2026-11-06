@@ -5,6 +5,11 @@ description: Design a JACQUES change through discovery, interaction and visual w
 
 # Design UI change
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md)
+and the relevant native/CMS/Ecommerce reference linked there. Map the design to
+editable native structure, meaningful component controls and the site's existing
+conventions. Keep discovery and any change packet proportional to the request.
+
 Use for UX discovery, information architecture, visual or interaction design,
 design-tool intake, and creation or revision of a UI change packet.
 

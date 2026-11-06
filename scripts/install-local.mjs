@@ -8,6 +8,7 @@ import {
 } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { skillFiles } from './skill-files.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const manifestPath = join(repo, 'distribution/generic-skill-bundle/manifest.json');
@@ -71,7 +72,9 @@ function validateReceipt(receipt, binaryTarget, skills) {
     || receipt.binary?.path !== binaryTarget || !receipt.skills) fail('installation receipt is invalid');
   const expected = skills.map(item => `${item.name}/${item.file}`).sort();
   const actual = Object.keys(receipt.skills).sort();
-  if (JSON.stringify(expected) !== JSON.stringify(actual)
+  const core = skills.filter(item => ['SKILL.md', 'jacques-skill.yaml'].includes(item.file)).map(item => `${item.name}/${item.file}`).sort();
+  if (!core.every(key => Object.hasOwn(receipt.skills, key))
+    || !actual.every(key => expected.includes(key))
     || Object.values(receipt.skills).some(value => !/^[a-f0-9]{64}$/.test(value))
     || !/^[a-f0-9]{64}$/.test(receipt.binary?.sha256 ?? '')) fail('installation receipt is invalid');
 }
@@ -101,7 +104,7 @@ function main() {
     fail('generic skill manifest is invalid');
   }
   const sources = [];
-  for (const name of names) for (const file of ['SKILL.md', 'jacques-skill.yaml']) {
+  for (const name of names) for (const file of skillFiles(repo, name)) {
     const source = join(repo, 'skills', name, file);
     regular(source, 'skill source');
     checkPathComponents(source, 'skill source');

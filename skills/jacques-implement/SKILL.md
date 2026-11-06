@@ -5,6 +5,13 @@ description: Implement an approved JACQUES interface change with declared contra
 
 # Implement UI change
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md)
+and the topic references needed for the change. The authorized implementation
+target may be a Webflow site rather than a repository. Execute supported MCP/API
+mutations, preserving native editability, shared styles and content bindings.
+Use proportional evidence; do not substitute a local mockup for a requested site
+change or fabricate a Webflow adapter for deterministic local checks.
+
 Use for approved feature implementation: content mapping, component
 composition, state, fixtures, tests, presentation-variable use, and responsive
 behavior.

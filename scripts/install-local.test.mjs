@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { skillFiles } from './skill-files.mjs';
 
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const installer = fileURLToPath(new URL('./install-local.mjs', import.meta.url));
@@ -19,7 +20,7 @@ function fixture() {
 function installedFiles(root) {
   const files = [join(root, 'prefix/bin/jacques'), join(root, 'prefix/.jacques-local-install.json'), join(root, 'skills/.jacques-local-install.json')];
   for (const name of ['jacques', 'jacques-bootstrap', 'jacques-design', 'jacques-plan', 'jacques-implement', 'jacques-evolve', 'jacques-review']) {
-    files.push(join(root, 'skills', name, 'SKILL.md'), join(root, 'skills', name, 'jacques-skill.yaml'));
+    files.push(...skillFiles(repo, name).map(file => join(root, 'skills', name, file)));
   }
   return files;
 }
@@ -79,6 +80,93 @@ test('refuses foreign and locally modified skill files without changing targets'
   const second = run(clean.root, clean.binary);
   assert.notEqual(second.status, 0);
   assert.equal(readFileSync(modified, 'utf8'), 'locally edited');
+});
+
+test('upgrades a legacy core-only receipt and installs added references', () => {
+  const sourceRefs = skillFiles(repo, 'jacques').filter(file => file.startsWith('references/'));
+  assert.ok(sourceRefs.length > 0, 'Webflow references must be bundled');
+  const { root, binary } = fixture();
+  assert.equal(run(root, binary).status, 0);
+  const receiptPath = join(root, 'skills/.jacques-local-install.json');
+  const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'));
+  for (const key of Object.keys(receipt.skills)) if (key.includes('/references/')) {
+    unlinkSync(join(root, 'skills', key));
+    delete receipt.skills[key];
+  }
+  const text = `${JSON.stringify(receipt, null, 2)}\n`;
+  writeFileSync(receiptPath, text);
+  writeFileSync(join(root, 'prefix/.jacques-local-install.json'), text);
+  const result = run(root, binary);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(sourceRefs.every(file => statSync(join(root, 'skills/jacques', file)).isFile()), true);
+});
+
+test('refuses modified reference resources and reference symlink targets', () => {
+  const sourceRefs = skillFiles(repo, 'jacques').filter(file => file.startsWith('references/'));
+  assert.ok(sourceRefs.length > 0, 'Webflow references must be bundled');
+  const { root, binary } = fixture();
+  assert.equal(run(root, binary).status, 0);
+  const target = join(root, 'skills/jacques', sourceRefs[0]);
+  writeFileSync(target, 'user edit');
+  const result = run(root, binary);
+  assert.notEqual(result.status, 0);
+  assert.equal(readFileSync(target, 'utf8'), 'user edit');
+  const linked = fixture();
+  assert.equal(run(linked.root, linked.binary).status, 0);
+  const linkedTarget = join(linked.root, 'skills/jacques', sourceRefs[0]);
+  unlinkSync(linkedTarget);
+  symlinkSync(linked.binary, linkedTarget);
+  assert.notEqual(run(linked.root, linked.binary).status, 0);
+});
+
+test('adds a reference to a receipt that already owns other references', () => {
+  const { root, binary } = fixture();
+  assert.equal(run(root, binary).status, 0);
+  const receipt = JSON.parse(readFileSync(join(root, 'skills/.jacques-local-install.json'), 'utf8'));
+  const refs = Object.keys(receipt.skills).filter(key => key.includes('/references/'));
+  assert.ok(refs.length > 1);
+  unlinkSync(join(root, 'skills', refs[0]));
+  delete receipt.skills[refs[0]];
+  for (const directory of ['prefix', 'skills']) writeFileSync(join(root, directory, '.jacques-local-install.json'), `${JSON.stringify(receipt, null, 2)}\n`);
+  const result = run(root, binary);
+  assert.equal(result.status, 0, result.stderr);
+  assert.ok(existsSync(join(root, 'skills', refs[0])));
+});
+
+test('legacy upgrade refuses an unowned reference before writing any targets', () => {
+  const { root, binary } = fixture();
+  assert.equal(run(root, binary).status, 0);
+  const receipt = JSON.parse(readFileSync(join(root, 'skills/.jacques-local-install.json'), 'utf8'));
+  const refs = Object.keys(receipt.skills).filter(key => key.includes('/references/'));
+  assert.ok(refs.length > 0);
+  for (const key of refs) {
+    unlinkSync(join(root, 'skills', key));
+    delete receipt.skills[key];
+  }
+  for (const directory of ['prefix', 'skills']) writeFileSync(join(root, directory, '.jacques-local-install.json'), `${JSON.stringify(receipt, null, 2)}\n`);
+  const collision = join(root, 'skills', refs[0]);
+  writeFileSync(collision, 'unrelated local reference');
+  const binaryBefore = readFileSync(join(root, 'prefix/bin/jacques'));
+  writeFileSync(binary, '#!/bin/sh\nprintf newer\n');
+  const result = run(root, binary);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /unrelated or modified skill/);
+  assert.equal(readFileSync(collision, 'utf8'), 'unrelated local reference');
+  assert.deepEqual(readFileSync(join(root, 'prefix/bin/jacques')), binaryBefore);
+});
+
+test('installed mode and specialist links resolve within the installed skill bundle', () => {
+  const { root, binary } = fixture();
+  assert.equal(run(root, binary).status, 0);
+  for (const path of installedFiles(root).filter(path => path.endsWith('.md'))) {
+    for (const match of readFileSync(path, 'utf8').matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
+      const link = match[1];
+      if (/^(?:https?:|#)/.test(link)) continue;
+      const target = resolve(dirname(path), link.split('#')[0]);
+      assert.ok(target.startsWith(`${join(root, 'skills')}/`), `link escapes installed skills: ${link}`);
+      assert.ok(existsSync(target), `missing installed link: ${path} -> ${link}`);
+    }
+  }
 });
 
 function awaitImportMkdir(root, path) {
