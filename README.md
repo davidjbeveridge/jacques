@@ -137,13 +137,12 @@ unchanged installer-owned files upgrade without overwriting local edits.
 ## Current status
 
 Ready for local development and testing: the seven skills, local installer,
-deterministic toolkit, and explicit Webflow agent mode. TradeAssembly Studio is
-the first consumer proof,
-with Next.js token bindings and a tested Strategy Library iteration. Studio is
-an example consumer, not a dependency.
+deterministic toolkit, and explicit Webflow agent mode. The first consumer proof
+uses Next.js token bindings and a tested Strategy Library iteration. The example
+application is not a dependency.
 
 This is not a finished production release. Second-project reuse, the visual
-editor, and broader platform/runtime proof remain on the roadmap. The Studio
+editor, and broader platform/runtime proof remain on the roadmap. The consumer
 proof does not establish complete React/Tauri runtime support.
 
 - [Build status and verification](docs/BUILD-STATUS.md)
