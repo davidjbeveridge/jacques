@@ -95,6 +95,33 @@ accessibility, or native runtime verification. Generation uses explicit
 plan/apply steps; see the [Next.js adoption guide](docs/NEXTJS-ADOPTION.md)
 and `jacques --help` for commands.
 
+## Webflow mode
+
+Select Webflow explicitly in your request:
+
+> Use jacques in Webflow mode to fix [issue] on [site ID or URL]. Use the
+> connected Webflow MCP or Data API. Preserve the site's existing design system,
+> native editability and content bindings. Keep the change scoped to the issue.
+
+Or for a new capability:
+
+> Use jacques in Webflow mode to add a blog to [site ID or URL]. Reuse the site's
+> components and classes, design an appropriate CMS model, and implement the
+> listing and article template in Webflow.
+
+The same seven skills and workflow apply. The mode adds native component/class,
+CMS, Ecommerce, performance, SEO and transport practices, loaded only when relevant.
+It uses available Webflow MCP/API access; it does not add a CLI flag, install a
+Webflow connection or claim a deterministic Webflow adapter. Local Jacques checks
+retain their existing coverage. A remote-only site does not need a fabricated
+local manifest to use the mode.
+
+Verification is proportional to the requested change: use the cheapest reliable
+evidence, investigate actual uncertainty and stop when the result is established.
+See the [mode instructions](skills/jacques/references/webflow-mode.md). Re-run the
+existing installer after updating this checkout to include the bundled references;
+unchanged installer-owned files upgrade without overwriting local edits.
+
 ## Included skills
 
 | Skill | Purpose |
@@ -110,12 +137,12 @@ and `jacques --help` for commands.
 ## Current status
 
 Ready for local development and testing: the seven skills, local installer,
-and deterministic toolkit. TradeAssembly Studio is the first consumer proof,
-with Next.js token bindings and a tested Strategy Library iteration. Studio is
-an example consumer, not a dependency.
+deterministic toolkit, and explicit Webflow agent mode. The first consumer proof
+uses Next.js token bindings and a tested Strategy Library iteration. The example
+application is not a dependency.
 
 This is not a finished production release. Second-project reuse, the visual
-editor, and broader platform/runtime proof remain on the roadmap. The Studio
+editor, and broader platform/runtime proof remain on the roadmap. The consumer
 proof does not establish complete React/Tauri runtime support.
 
 - [Build status and verification](docs/BUILD-STATUS.md)
@@ -138,7 +165,7 @@ seven skills; then creates an immutable Git tag and GitHub Release. See the
 cargo test --locked --workspace
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
-node --test scripts/install-local.test.mjs
+node --test scripts/install-local.test.mjs scripts/skill-files.test.mjs scripts/sync-skill-package.test.mjs
 ```
 
 Follow the [execution policy](AGENTS.md) for bounded milestones and verification.

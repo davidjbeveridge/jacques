@@ -18,6 +18,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { skillFiles } from './skill-files.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const maxFileBytes = 256 * 1024;
@@ -200,7 +201,7 @@ assertList(generic.skills, canonicalSkills, 'generic skill list');
 assertEqual(generic.hostEvidence, 'fixture-host-only', 'generic host evidence label');
 
 for (const skill of canonicalSkills) {
-  for (const filename of ['SKILL.md', 'jacques-skill.yaml']) {
+  for (const filename of skillFiles(root, skill)) {
     const canonical = safeRead(absolute(`skills/${skill}/${filename}`));
     const packaged = safeRead(join(pluginRoot, `skills/${skill}/${filename}`));
     assertEqual(digest(packaged), digest(canonical), `canonical packaged ${skill}/${filename}`);
@@ -212,7 +213,7 @@ if (basename(fixtureRoot).startsWith('jacques-plugin-fixture-') === false) fail(
 try {
   writeStaged(fixtureRoot, 'jacques.yaml', safeRead(absolute('fixtures/minimal/jacques.yaml')));
   for (const skill of canonicalSkills) {
-    for (const filename of ['SKILL.md', 'jacques-skill.yaml']) {
+    for (const filename of skillFiles(root, skill)) {
       writeStaged(fixtureRoot, `skills/${skill}/${filename}`, safeRead(join(pluginRoot, `skills/${skill}/${filename}`)));
     }
   }

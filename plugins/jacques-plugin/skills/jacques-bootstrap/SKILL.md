@@ -5,6 +5,11 @@ description: Adopt or audit JACQUES in a repository, including manifest, harness
 
 # Bootstrap UI system
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md).
+Use the site's instructions, existing design system and affected native resources
+as the baseline. Record reusable site conventions when setup is requested; do not
+invent a local manifest or adapter just to satisfy repository-oriented steps.
+
 Use for new JACQUES adoption, an existing-repository audit, manifest setup,
 harness integration, initial design-system setup, or migration planning.
 

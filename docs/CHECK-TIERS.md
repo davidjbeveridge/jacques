@@ -55,6 +55,11 @@ before `ui`-tier enforcement.
 
 ## Boundaries
 
+Webflow mode is an agent workflow using connected Webflow MCP/Data API tools.
+It does not add an in-process Webflow adapter or remote-site coverage to these
+tiers. Use task-appropriate tool responses or observations for Webflow changes;
+do not declare `jacques/webflow` merely to run a local check against a remote site.
+
 Static UI checks are source/generation evidence, not runtime proof. They do
 not execute `validation.commands`, shell commands, package managers, browsers,
 Tauri, Xcode, Gradle, emulators, or network requests. It does not prove a

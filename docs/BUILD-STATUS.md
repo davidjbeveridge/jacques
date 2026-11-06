@@ -29,7 +29,7 @@ compiler-suggested mechanical cleanup. No lock-safety behavior was weakened.
 Earlier lint-blocker notes below are historical and were resolved in this run.
 This is a verified development checkpoint, not full production certification.
 
-Working repository: `/Users/davidjbeveridge/src/TradeAssembly/jacques`.
+Working repository: the durable Jacques source checkout.
 Branch: `main`. Original ChatGPT project mirror preserved.
 
 ## Complete in this run

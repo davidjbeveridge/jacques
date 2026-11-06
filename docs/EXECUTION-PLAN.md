@@ -2,7 +2,7 @@
 
 ## Objective
 
-First consumer: TradeAssembly Studio, React/Next.js in `webapp/`. Tauri remains
+First consumer: an example React/Next.js application in `webapp/`. Tauri remains
 later desktop scope. Install JACQUES, adopt it, complete one visible UI iteration,
 then prove reuse in a second project. Full JACQUES-SPEC.md scope remains committed;
 this intermediate milestone is not product completion. BUILD-PLAN and release

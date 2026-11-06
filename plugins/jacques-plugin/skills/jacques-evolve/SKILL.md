@@ -5,6 +5,12 @@ description: Evolve JACQUES primitives, shared components, contracts, versions, 
 
 # Evolve UI system
 
+For explicit Webflow work, read [Webflow mode](../jacques/references/webflow-mode.md).
+Treat main components, props, slots, variables, selectors, libraries and CMS schemas
+as shared contracts. Preserve their identities and existing instance content;
+inspect relevant consumers before changing a shared definition. Do not turn a
+local repair into a site-wide naming or component migration.
+
 Use for primitive or pattern creation, shared-component changes, component
 promotion, cross-surface contracts, upstream contribution, API versioning, or
 consumer migration.
